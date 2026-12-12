@@ -8,7 +8,7 @@
  let recent=[];try{const raw=JSON.parse(localStorage.getItem(STORE)||"[]");if(Array.isArray(raw))recent=raw.filter(x=>x&&typeof x.groupId==="string"&&typeof x.signature==="string").slice(0,40)}catch{}
  let draft=null, target="home", lastGroup="", currentMode="balanced";
  function remember(d){recent=[{groupId:d.groupId,template:d.template,signature:d.signature},...recent].slice(0,40);try{localStorage.setItem(STORE,JSON.stringify(recent))}catch{}}
- function findGroup(t){if(!t)return null;return groups.find(g=>t.id===g.id||t.id.startsWith("smart-"+g.id+"-")||g.titles.some(x=>norm(x)===norm(t.title)))||null}
+ function findGroup(t){if(!t)return null;const id=String(t.topicId||t.id||"");return groups.find(g=>id===g.id||id.startsWith("smart-"+g.id+"-")||g.titles.some(x=>norm(x)===norm(t.title)))||null}
  function groupOptions(category){return '<option value="">全部主題・智慧隨機</option>'+groups.filter(g=>!category||g.category===category).map(g=>`<option value="${escSmart(g.id)}">${escSmart(g.label)}</option>`).join("")}
  function renderDraft(){
   const el=document.getElementById("smart-draft"),b=document.getElementById("smart-apply");if(!el||!b)return;
@@ -44,6 +44,23 @@
   const d=engine.generate({groupId:g.id,recent:[{groupId:g.id,template:-1,signature:engine.signature(g.id,edit.slots)},...recent],history:state.history});if(!d)return;
   remember(d);edit.slots=[...d.options];edit.topic.pool=unique([...edit.topic.pool,...d.pool]);edit.target=-1;renderEditor();toast("已更新 16 個相關選項");
  };
+ const oldMatch=matchOption;
+ matchOption=function(t,value,fuzzy=false){
+  const g=findGroup(t);if(!g||!newGroups.some(x=>x.id===g.id))return oldMatch(t,value,fuzzy);
+  // Only reuse an existing catalog entry from a compatible source; do not match life values to song titles, etc.
+  if(g.category==="美食"){const key=matchKey(value);return catalogRows.find(r=>r.t.id==="food"&&r.key===key)||null;}
+  return null;
+ };
+ const oldArt=illustration;
+ illustration=function(t,name="",topic=false){
+  const g=findGroup(t);if(!g||!newGroups.some(x=>x.id===g.id))return oldArt(t,name,topic);
+  const local=!topic&&safeData(mediaLocal[mediaKey(t,name)]);
+  const row=topic?null:matchOption(t,name,false);
+  const base=g.category==="美食"?baseIllustration({...t,id:"food",topicId:"food"},name,topic):baseIllustration(t,name,topic);
+  if(local)return mediaImage(t,name,base);
+  if(row)return mediaImage(row.t,row.name,base);
+  return base;
+ };
  const oldHome=renderHome;renderHome=function(){oldHome();const el=app.querySelector(".landingactions");if(el&&!el.querySelector("[data-smart]"))el.insertAdjacentHTML("beforeend",'<button class="homeaction" data-smart onclick="pickSmartOpen()"><span class="actionicon">✦</span><b>智慧生成</b><span class="arrow">→</span></button>')};
  const oldTopics=renderTopics;renderTopics=function(){oldTopics();const el=app.querySelector(".pagebar");if(el&&!el.querySelector("[data-smart]"))el.insertAdjacentHTML("beforeend",'<button class="secondary small" data-smart onclick="pickSmartOpen()">✦ 智慧生成</button>')};
  const oldCreate=newTopic;newTopic=function(){oldCreate();if(screen!=="create")return;const el=document.getElementById("newtitle");if(el&&!app.querySelector("[data-smart]"))el.insertAdjacentHTML("afterend",'<div class="actions" data-smart style="margin-top:8px"><button class="secondary small" onclick="pickSmartOpen(\'create\')">✦ 智慧靈感（免費）</button></div>')};
@@ -59,7 +76,7 @@
   if(!eligible.length)return null;
   let previous=recent.slice(0,40), recentGroups=new Set(previous.slice(0,3).map(r=>r.groupId));
   if(!groupId){let other=eligible.filter(g=>!recentGroups.has(g.id));if(other.length)eligible=other;}
-  const weight=g=>1+(personal?Math.min(4,history.slice(0,30).filter(r=>r.topicId===g.id||String(r.topicId||"").startsWith("smart-"+g.id+"-")).length)*0.65:0);
+  const weight=g=>1+(personal?Math.min(4,history.slice(0,30).filter(r=>r.topicId===g.id||String(r.topicId||"").startsWith("smart-"+g.id+"-")||g.titles.includes(r.title)).length)*0.65:0);
   let total=eligible.reduce((n,g)=>n+weight(g),0),u=rng()*total,g=eligible[eligible.length-1];for(const v of eligible){u-=weight(v);if(u<0){g=v;break}}
   let templates=g.titles.map((title,i)=>({title,i})),unused=templates.filter(t=>!previous.slice(0,12).some(r=>r.groupId===g.id&&r.template===t.i));if(unused.length)templates=unused;
   const t=templates[Math.floor(rng()*templates.length)], usedSets=new Set(previous.map(r=>r.signature));
