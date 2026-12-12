@@ -131,6 +131,10 @@ def anime_bulk_matches(rows, records):
  """Match a pinned MAL ID AND an exact title; do not guess if multiple entries conflict."""
  targets=defaultdict(list)
  for r in rows:targets[str(r['mal_id'])].append(r)
+ # These five titles were rejected because the original MAL ID mapping did not match.
+ # Recover only a unique exact title + original TV release year, never a fuzzy title.
+ corrections={'anime|封神演義':1999,'anime|烏龍派出所':1996,'anime|我們這一家':2002,'anime|花田少年史':2002,'anime|機動戰士鋼彈seed':2002}
+ repair=[r for r in rows if r['key'] in corrections]
  candidates=defaultdict(list)
  for record in records:
   if not isinstance(record,dict) or record.get('type') not in ('TV','MOVIE','ONA','OVA','SPECIAL'):continue
@@ -143,10 +147,13 @@ def anime_bulk_matches(rows, records):
    for r in targets.get(m.group(1),[]):
     if titles & {title_norm(t) for t in r['titles'] if t}:
      candidates[r['key']].append((url,source))
+   for r in repair:
+    if record.get('type')=='TV' and str((record.get('animeSeason') or {}).get('year'))==str(corrections[r['key']]) and titles & {title_norm(t) for t in r['titles'] if t}:
+     candidates[r['key']].append((url,source))
  out={}
  for k,values in candidates.items():
   values=set(values)
-  if len({v[0] for v in values})!=1:continue
+  if len(values)!=1:continue
   url,source=sorted(values)[0]
   out[k]=dict(kind='anime',url=url,source=source,credit='MyAnimeList; metadata: manami-project/anime-offline-database (2026-27)',license='宣傳圖著作權歸權利人；未取得公開使用授權',status='作品 ID 與標題機器比對；待人工視覺與授權核對',label='動畫宣傳圖',metadata_source=ANIME_DATA_SOURCE,metadata_license='ODbL 1.0 / DbCL 1.0')
  return out
@@ -214,6 +221,122 @@ def song(c,r):
  if cover(c,'release-group',gid):return entry('release-group',gid,label,date[:4])
  if cover(c,'release',rid):return entry('release',rid,label,date[:4])
  return None
+
+def song_known_albums(c, rows, entries):
+ """Reuse an already checked cover ONLY after confirming the exact track on an official release."""
+ by_topic=defaultdict(list)
+ for r in rows:by_topic[r['topic']].append(r)
+ candidates=defaultdict(dict)
+ for topic,need in by_topic.items():
+  artist=need[0]['artist_id']
+  sources={}
+  for e in entries.values():
+   if e.get('topic')==topic and e.get('kind')=='song' and e.get('http_check')=='image_response_ok':
+    m=re.match(r'^https://musicbrainz.org/(release|release-group)/([0-9a-f-]{36})(?:/cover-art)?
+ c=client or Client(); entries={k:dict(v) for k,v in SEED['entries'].items()}
+ # Reuse prior successful fixed URLs; avoid re-querying when unchanged. Source verification is not visual review.
+ if previous and Path(previous).exists():
+  try:
+   old=json.loads(Path(previous).read_text(encoding='utf-8'))['entries']
+   for k,v in old.items():
+    if k in entries and v.get('id')==entries[k]['id'] and safe_url(v.get('url'),{'upload.wikimedia.org','thumb.wikimedia.org','cdn.myanimelist.net','coverartarchive.org'}) and v.get('kind') in ('person','song','anime') and v.get('source') and v.get('credit') and v.get('license') and (not entries[k].get('url') or v.get('http_check')=='image_response_ok'):entries[k].update(v)
+  except (ValueError,KeyError,OSError):pass
+ # Remove proven 404/410 URLs and retry by source identity. Keep transient 429 URLs for revalidation.
+ for k,e in list(entries.items()):
+  if e.get('http_check') in ('http_404','http_410'):
+   entries[k]={field:e[field] for field in ('id','name','topic')}
+   entries[k].update(kind='fallback',status='原圖失效；重新取得固定網址')
+ # The first run confirmed this shared seed file returned 404; use a different verified source filename.
+ for r in PLAN:
+  if r['type']=='person' and r['name']=='許光漢' and not entries[r['key']].get('http_check')=='image_response_ok':
+   e=entries[r['key']]
+   if e.get('url'):
+    entries[r['key']]={**{field:e[field] for field in ('id','name','topic')},'kind':'fallback','status':'舊原圖失效；重新取得固定網址'}
+   r['candidate_file']='第60屆金馬獎星光大道 許光漢 04.png'
+ # Explicit exclusions override prior and seed URLs.
+ disabled={r['key'] for r in PLAN if r.get('disabled')}
+ for k in disabled:
+  entries[k]={**{field:entries[k][field] for field in ('id','name','topic')},'kind':'fallback','status':'管理者已排除'}
+ # Reuse known same-name portrait across actor/singer only when exact biography title also matches.
+ by_bio={}
+ for r in PLAN:
+  e=entries[r['key']]
+  if r['type']=='person' and e.get('url') and r.get('wiki_title'):by_bio[(norm(r['name']),norm(r['wiki_title']))]=e
+ for r in PLAN:
+  if r['type']=='person' and not entries[r['key']].get('url') and r['key'] not in disabled:
+   e=by_bio.get((norm(r['name']),norm(r.get('wiki_title'))))
+   if e:entries[r['key']].update({k:v for k,v in e.items() if k not in ('id','topic','name')})
+ need=[r for r in PLAN if r['type']=='person' and r['key'] not in disabled and not entries[r['key']].get('url')]
+ print('人物待處理',len(need),flush=True)
+ for k,v in people(c,need).items():entries[k].update(v)
+ for t in ('anime','song'):
+  need=[r for r in PLAN if r['type']==t and r['key'] not in disabled and not entries[r['key']].get('url')];need.sort(key=lambda r:not r['default'])
+  print(t,'待處理',len(need),flush=True)
+  if t=='anime' and not isinstance(c,OfflineClient):
+   for k,v in anime_bulk(need).items():entries[k].update(v)
+  if t=='song' and not isinstance(c,OfflineClient):
+   for k,v in song_known_albums(c,need,entries).items():entries[k].update(v)
+  need=[r for r in need if not entries[r['key']].get('url')]
+  for i,r in enumerate(need):
+   if t=='anime' and c.fail['api.jikan.moe']>=4 or t=='song' and c.fail['musicbrainz.org']>=4:break
+   try:v=anime(c,r) if t=='anime' else song(c,r)
+   except (ValueError,TypeError,KeyError,AttributeError):v=None
+   if v:entries[r['key']].update(v)
+   if i%25==0:print(t,i+1,'/',len(need),flush=True)
+ assert len(entries)==1591
+ result={'version':16,'entries':entries};output=Path(output);output.parent.mkdir(parents=True,exist_ok=True);output.write_text(json.dumps(result,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
+ report=output.with_name('image-status.csv')
+ with report.open('w',encoding='utf-8-sig',newline='') as f:
+  w=csv.writer(f);w.writerow(['素材編號','主題','選項','類型','狀態','圖片網址','來源','作者','授權','專輯']);
+  for r in PLAN:
+   e=entries[r['key']];w.writerow([r['id'],r['topic'],r['name'],e['kind'],e.get('status',''),e.get('url',''),e.get('source',''),e.get('credit',''),e.get('license',''),e.get('label','')])
+ counts=Counter(x['kind'] for x in entries.values());print('固定網址／備用圖：',dict(counts),flush=True)
+ missing=[e for e in entries.values() if e['kind']=='fallback' or (e['kind'] not in ('illustration','flag') and not e.get('url'))]
+ coverage={'total':len(entries),'remote_url_count':sum(bool(e.get('url')) for e in entries.values()),'native_art_count':counts['illustration']+counts['flag'],'missing_count':len(missing),'all_urls_present':not missing,'visual_and_rights_review_complete':False}
+ output.with_name('coverage.json').write_text(json.dumps(coverage,ensure_ascii=False,indent=2),encoding='utf-8')
+ with output.with_name('missing-images.csv').open('w',encoding='utf-8-sig',newline='') as f:
+  w=csv.writer(f);w.writerow(['題庫鍵','主題','名稱','狀態']);w.writerows([[e['topic']+'|'+norm(e['name']),e['topic'],e['name'],e.get('status','')] for e in missing])
+ return result
+class OfflineClient(Client):
+ def __init__(self):super().__init__();self.fail.update({h:4 for h in ('zh.wikipedia.org','en.wikipedia.org','www.wikidata.org','commons.wikimedia.org','api.jikan.moe','musicbrainz.org','coverartarchive.org')})
+ def get(self,url,params=None):return None
+
+if __name__=='__main__':
+ p=argparse.ArgumentParser();p.add_argument('--output',default=str(ROOT/'image-map.generated.json'));p.add_argument('--previous');p.add_argument('--offline-report',action='store_true');a=p.parse_args();build(a.output,a.previous,client=OfflineClient() if a.offline_report else None)
+,e.get('source',''))
+    if m and is_uuid(m.group(2)):sources[m.groups()]=e
+  for (kind,ident),e in sources.items():
+   if c.fail['musicbrainz.org']>=4:break
+   if kind=='release':
+    ids=[ident]
+   else:
+    rg=c.get('https://musicbrainz.org/ws/2/release-group/'+ident,{'fmt':'json','inc':'releases'}) or {}
+    rels=[r for r in rg.get('releases',[]) if r.get('status')=='Official' and is_uuid(r.get('id'))]
+    rels.sort(key=lambda r:(not bool(r.get('date')),r.get('date',''),r.get('id','')))
+    ids=[r['id'] for r in rels[:2]]
+   for rid in ids:
+    d=c.get('https://musicbrainz.org/ws/2/release/'+rid,{'fmt':'json','inc':'recordings+artist-credits+release-groups'}) or {}
+    rg=d.get('release-group',{});gid=rg.get('id')
+    if d.get('status')!='Official' or not is_uuid(gid) or (kind=='release-group' and gid!=ident):continue
+    if rg.get('primary-type') not in ('Album','EP','Single') or set(rg.get('secondary-types',[])) & {'Compilation','Live','Remix','DJ-mix','Mixtape/Street','Demo'}:continue
+    if not any(a.get('artist',{}).get('id')==artist for a in d.get('artist-credit',[]) if isinstance(a,dict)):continue
+    tracks=set()
+    for media in d.get('media',[]):
+     for t in media.get('tracks',[]):
+      rec=t.get('recording',{})
+      if re.search(r'live|remix|karaoke|instrumental|現場|现场|混音|演唱會|演唱会',rec.get('disambiguation',''),re.I):continue
+      credits=t.get('artist-credit') or rec.get('artist-credit') or d.get('artist-credit',[])
+      if not any(a.get('artist',{}).get('id')==artist for a in credits if isinstance(a,dict)):continue
+      tracks.add(norm(t.get('title') or rec.get('title')))
+    for r in need:
+     if norm(r['name']) not in tracks:continue
+     if r.get('album_hint') and norm(r['album_hint']) not in {norm(d.get('title')),norm(rg.get('title'))}:continue
+     v={k:v for k,v in e.items() if k not in ('name','topic','id','http_check','load_check')}
+     v.update(track_source='https://musicbrainz.org/release/'+rid,status='正式發行曲目及藝人 ID 比對；待人工視覺與授權核對')
+     candidates[r['key']][gid]=v
+ out={k:next(iter(v.values())) for k,v in candidates.items() if len(v)==1}
+ print('既有專輯曲目比對:',len(out),'/',len(rows),flush=True)
+ return out
 
 def build(output, previous=None, client=None):
  c=client or Client(); entries={k:dict(v) for k,v in SEED['entries'].items()}
