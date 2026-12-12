@@ -1,8 +1,8 @@
 const PREFIX='pick-pwa-'+self.registration.scope+'-';
-const CACHE=PREFIX+'v16.0.2-byok';
+const CACHE=PREFIX+'v17.0.0-smart';
 const IMAGES=PREFIX+'fixed-images-v16';
 const MAX=160;
-const APP=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/icon.svg','./image-map.json','./ai-config.json'];
+const APP=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/icon.svg','./image-map.json','./ai-config.json','./smart-engine.js'];
 const HOSTS=new Set(['upload.wikimedia.org','thumb.wikimedia.org','cdn.myanimelist.net','coverartarchive.org']);
 function allowed(url){try{const u=new URL(url);return u.protocol==='https:'&&HOSTS.has(u.hostname)&&!u.username&&!u.password&&!u.port}catch{return false}}
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(APP))));

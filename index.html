@@ -252,4 +252,4 @@ if('serviceWorker' in navigator&&window.isSecureContext&&location.protocol!=='fi
  offlineStatus('準備離線模式…');navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(()=>navigator.serviceWorker.ready).then(()=>offlineStatus('離線就緒 · 本機題庫')).catch(()=>offlineStatus('本機題庫 · 離線快取未啟用'));
 }else offlineStatus('本機題庫 · 網頁預覽');
 
-</script></body></html>
+</script><script src="./smart-engine.js"></script></body></html>
