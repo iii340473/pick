@@ -46,7 +46,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install playwright==1.58.2
+      - run: python -m pip install playwright==1.66.0
       - name: Exercise mobile offline gameplay
         run: |
           python -m http.server 8715 --bind 127.0.0.1 > /tmp/pick-smoke.log 2>&1 &
