@@ -1,0 +1,20 @@
+name: PICK AI proxy tests
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ai-worker/**'
+      - '.github/workflows/pick-ai-test.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check ai-worker/src/core.mjs && node --check ai-worker/src/worker.mjs
+      - run: node --test ai-worker/test/core.test.mjs

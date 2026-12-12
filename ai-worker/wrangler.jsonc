@@ -1,0 +1,32 @@
+{
+  "name": "pick-ai",
+  "main": "src/worker.mjs",
+  "compatibility_date": "2026-07-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": {
+    "enabled": false
+  },
+  "vars": {
+    "OPENAI_MODEL": "gpt-4.1-mini",
+    "GEMINI_MODEL": "gemini-2.5-flash",
+    "REQUESTS_PER_MINUTE": "8",
+    "REQUESTS_PER_DAY": "100"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "QUOTA",
+        "class_name": "PickQuota"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "PickQuota"
+      ]
+    }
+  ]
+}
