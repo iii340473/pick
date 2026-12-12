@@ -13,6 +13,7 @@ ROOT=Path(__file__).resolve().parents[1]
 PLAN=json.loads((ROOT/'tools/image-plan.json').read_text(encoding='utf-8'))
 SEED=json.loads((ROOT/'image-map.json').read_text(encoding='utf-8'))
 PERSON_TYPES={'male','female','msinger','fsinger'}
+CURATED=ROOT/'tools/curated-portraits.json'
 ARTIST_WORDS=re.compile(r'演員|演员|歌手|藝人|艺人|音樂家|音乐家|模特|主持|聲優|声优|歌唱|偶像|演藝|演艺|創作歌|创作歌|音樂人|音乐人|actor|actress|singer|musician|rapper|model|entertainer|presenter|performer',re.I)
 # Preserve punctuation for exact name/track matching; Unicode width/case normalization only.
 def norm(s): return unicodedata.normalize('NFKC',str(s or '')).strip().casefold()
@@ -265,6 +266,28 @@ def song_known_albums(c, rows, entries):
  print('既有專輯曲目比對:',len(out),'/',len(rows),flush=True)
  return out
 
+def load_curated(entries,disabled,path=CURATED):
+ """Read checked Commons portraits. Require exact topic key and usable credits."""
+ records=json.loads(Path(path).read_text(encoding='utf-8'))
+ if not isinstance(records,dict):raise ValueError('Invalid curated portraits')
+ allowed_topics={r['key'] for r in PLAN if r['type']=='person'}
+ out={}
+ for key,v in records.items():
+  if key in disabled:continue
+  if key not in allowed_topics or key not in entries:
+   raise ValueError('Unknown curated portrait: '+key)
+  if not isinstance(v,dict) or not all(isinstance(v.get(k),str) and v[k].strip() for k in ('url','source','license','license_url','credit')):
+   raise ValueError('Incomplete curated portrait: '+key)
+  if not (safe_url(v['url'],{'upload.wikimedia.org','thumb.wikimedia.org'})
+          and safe_url(v['source'],{'commons.wikimedia.org'})
+          and urlparse(v['source']).path.startswith('/wiki/File:')
+          and safe_url(v['license_url'],{'creativecommons.org'})
+          and re.fullmatch(r'CC BY(?:-SA)? [0-9]+\.[0-9]+|CC0 1\.0',v['license'])):
+   raise ValueError('Unexpected Commons license or URL: '+key)
+  out[key]={k:v[k] for k in ('url','source','license','license_url','credit')}
+  out[key].update(kind='person',status='已核對 Commons 檔案、作者與授權；連結仍須定期重驗',label='人物照片')
+ return out
+
 def build(output, previous=None, client=None):
  c=client or Client(); entries={k:dict(v) for k,v in SEED['entries'].items()}
  # Reuse prior successful fixed URLs; avoid re-querying when unchanged. Source verification is not visual review.
@@ -290,6 +313,11 @@ def build(output, previous=None, client=None):
  disabled={r['key'] for r in PLAN if r.get('disabled')}
  for k in disabled:
   entries[k]={**{field:entries[k][field] for field in ('id','name','topic')},'kind':'fallback','status':'管理者已排除'}
+ for k,v in load_curated(entries,disabled).items():
+  if entries[k].get('url')!=v['url']:
+   entries[k].pop('http_check',None)
+   entries[k].pop('load_check',None)
+  entries[k].update(v)
  # Reuse known same-name portrait across actor/singer only when exact biography title also matches.
  by_bio={}
  for r in PLAN:
