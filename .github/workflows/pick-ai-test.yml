@@ -4,6 +4,9 @@ on:
     branches: [main]
     paths:
       - 'ai-worker/**'
+      - 'index.html'
+      - 'sw.js'
+      - 'ai-config.json'
       - '.github/workflows/pick-ai-test.yml'
   workflow_dispatch:
 permissions:
@@ -17,4 +20,4 @@ jobs:
         with:
           node-version: '22'
       - run: node --check ai-worker/src/core.mjs && node --check ai-worker/src/worker.mjs
-      - run: node --test ai-worker/test/core.test.mjs
+      - run: node --test ai-worker/test/*.test.mjs
