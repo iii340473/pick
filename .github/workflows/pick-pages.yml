@@ -1,0 +1,68 @@
+name: PICK - 建立圖片索引及部署
+on:
+  workflow_dispatch:
+    inputs:
+      deploy_site:
+        description: "Deploy only when all required image URLs pass checks"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pick-image-index
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: .pick-cache
+          key: pick-v16-urls-${{ github.run_id }}
+          restore-keys: pick-v16-urls-
+      - name: Build and verify image URLs
+        run: |
+          mkdir -p .pick-cache _site
+          cp index.html manifest.webmanifest sw.js ART_NOTICES.txt image-map.json README.txt _site/
+          cp -r icons _site/
+          python3 tools/build_image_map.py --previous .pick-cache/image-map.json --output _site/image-map.json
+          python3 tools/validate_image_map.py _site/image-map.json --live
+          cp _site/image-map.json .pick-cache/image-map.json
+          sed -i "s/v16.0.1/v16.${GITHUB_RUN_ID}.${GITHUB_RUN_ATTEMPT}/g" _site/sw.js
+      - name: Upload URL index and audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: PICK-image-index
+          path: |
+            _site/image-map.json
+            _site/image-status.csv
+            _site/coverage.json
+            _site/missing-images.csv
+            _site/unverified-images.csv
+          if-no-files-found: warn
+      - name: Require complete image responses before release
+        if: ${{ inputs.deploy_site == true }}
+        run: |
+          python3 -c 'import json; d=json.load(open("_site/coverage.json")); print(d); assert d["all_url_checks_passed"], "Image coverage incomplete. Inspect PICK-image-index artifact."'
+      - uses: actions/configure-pages@v5
+        if: ${{ inputs.deploy_site == true }}
+      - uses: actions/upload-pages-artifact@v3
+        if: ${{ inputs.deploy_site == true }}
+        with:
+          path: _site
+  deploy:
+    if: ${{ inputs.deploy_site == true }}
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
