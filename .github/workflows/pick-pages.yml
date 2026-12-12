@@ -9,7 +9,11 @@ on:
   workflow_dispatch:
     inputs:
       deploy_site:
-        description: "Deploy only when all required image URLs pass checks"
+        description: "Deploy site (requires complete image checks unless preview is explicitly enabled)"
+        type: boolean
+        default: false
+      allow_preview_deployment:
+        description: "Allow preview deployment with missing or unverified images (uses existing fallbacks)"
         type: boolean
         default: false
 permissions:
@@ -57,9 +61,12 @@ jobs:
             _site/unverified-images.csv
           if-no-files-found: warn
       - name: Require complete image responses before release
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy_site == true }}
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy_site == true && inputs.allow_preview_deployment != true }}
         run: |
           python3 -c 'import json; d=json.load(open("_site/coverage.json")); print(d); assert d["all_url_checks_passed"], "Image coverage incomplete. Inspect PICK-image-index artifact."'
+      - name: Mark opt-in preview deployment
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy_site == true && inputs.allow_preview_deployment == true }}
+        run: echo 'Preview only - missing/unverified images and rights review may remain.' >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/configure-pages@v5
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy_site == true }}
       - uses: actions/upload-pages-artifact@v3
