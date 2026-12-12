@@ -47,7 +47,7 @@ jobs:
           python3 tools/build_image_map.py --previous .pick-cache/image-map.json --output _site/image-map.json
           python3 tools/validate_image_map.py _site/image-map.json --live
           cp _site/image-map.json .pick-cache/image-map.json
-          sed -i "s/v17.0.0-smart/v17.${GITHUB_RUN_ID}.${GITHUB_RUN_ATTEMPT}-smart/g" _site/sw.js
+          sed -i "s/v17.1.0-smart/v17.${GITHUB_RUN_ID}.${GITHUB_RUN_ATTEMPT}-smart/g" _site/sw.js
       - name: Upload URL index and audit report
         if: always()
         uses: actions/upload-artifact@v4

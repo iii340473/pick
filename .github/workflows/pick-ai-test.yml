@@ -6,6 +6,19 @@ on:
       - 'ai-worker/**'
       - 'smart-engine.js'
       - 'tools/test-smart-engine.mjs'
+      - 'tools/smoke-smart-browser.py'
+      - '.github/workflows/pick-pages.yml'
+      - 'index.html'
+      - 'sw.js'
+      - 'ai-config.json'
+      - '.github/workflows/pick-ai-test.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'ai-worker/**'
+      - 'smart-engine.js'
+      - 'tools/test-smart-engine.mjs'
+      - 'tools/smoke-smart-browser.py'
       - '.github/workflows/pick-pages.yml'
       - 'index.html'
       - 'sw.js'
@@ -25,3 +38,20 @@ jobs:
       - run: node --check ai-worker/src/core.mjs && node --check ai-worker/src/worker.mjs
       - run: node --test ai-worker/test/*.test.mjs
       - run: node --check smart-engine.js && node --test tools/test-smart-engine.mjs
+  offline-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.66.0
+      - name: Exercise mobile offline gameplay
+        run: |
+          python -m http.server 8715 --bind 127.0.0.1 > /tmp/pick-smoke.log 2>&1 &
+          for try in {1..20}; do
+            if curl -fsS http://127.0.0.1:8715/ -o /dev/null; then break; fi
+            sleep 1
+          done
+          CHROMIUM_PATH="$(command -v google-chrome)" python tools/smoke-smart-browser.py

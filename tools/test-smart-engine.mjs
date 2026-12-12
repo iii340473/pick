@@ -25,7 +25,8 @@ test('all topic groups generate valid, distinct 16-option drafts', ()=>{
   assert.ok(!recent.some(a=>a.signature===d.signature));
   recent=[d,...recent].slice(0,40);n++;
  }
- assert.equal(n,5200);
+ assert.equal(n,groups.length*130);
+ assert.ok(groups.length>=48);
 });
 test('category filter and invalid group handling',()=>{
  const engine=factory(groups,seeded());
@@ -40,4 +41,18 @@ test('HTML, service worker and Pages package include the smart engine',()=>{
  assert.match(html,/<script src="\.\/smart-engine\.js"><\/script>/);
  assert.ok(read('sw.js').includes("'./smart-engine.js'"));
  assert.match(read('.github/workflows/pick-pages.yml'),/cp index\.html[^\n]*smart-engine\.js[^\n]*_site\//);
+});
+test('repeated requests favor a different lineup instead of just a different order',()=>{
+ const group=added.find(g=>g.id==='drinks');
+ const rng=seeded();
+ const engine=factory([group],rng);
+ let recent=[];
+ for(let i=0;i<25;i++){
+  const draft=engine.generate({groupId:group.id,recent});
+  if(recent.length){
+   const overlap=draft.options.filter(x=>recent[0].options.includes(x)).length;
+   assert.ok(overlap<=12, 'four or more distinct options versus the last lineup');
+  }
+  recent=[draft,...recent];
+ }
 });
