@@ -1,0 +1,43 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+const read = p => readFileSync(new URL('../'+p, import.meta.url), 'utf8');
+const source = read('smart-engine.js');
+const html = read('index.html');
+const marker = source.indexOf('})(function makeEngine');
+assert.ok(marker >= 0);
+let args;
+vm.runInNewContext('capture'+source.slice(marker+2), {capture: (...v)=>{args=v}});
+const [factory, added, info] = args;
+const presets = JSON.parse(html.match(/^const PRESETS=(.*);$/m)[1]);
+const groups = [...info.map(([id,category,label,titles])=>({id,category,label,titles:titles.split('|'),blocks:[presets.find(p=>p.id===id).pool]})), ...added];
+const seeded = () => {let x=12345;return ()=>((x=(Math.imul(x,1664525)+1013904223)>>>0)/4294967296)};
+test('all topic groups generate valid, distinct 16-option drafts', ()=>{
+ const engine=factory(groups,seeded());
+ let recent=[], n=0;
+ for(const g of groups) for(let j=0;j<130;j++){
+  const d=engine.generate({groupId:g.id,recent});
+  assert.ok(d,g.id);assert.equal(d.groupId,g.id);assert.equal(d.category,g.category);
+  assert.ok(g.titles.includes(d.title));assert.equal(d.options.length,16);
+  assert.equal(new Set(d.options.map(v=>v.normalize('NFKC').trim().toLowerCase())).size,16);
+  assert.ok(d.options.every(v=>g.blocks.flat().includes(v)));
+  assert.ok(!recent.some(a=>a.signature===d.signature));
+  recent=[d,...recent].slice(0,40);n++;
+ }
+ assert.equal(n,5200);
+});
+test('category filter and invalid group handling',()=>{
+ const engine=factory(groups,seeded());
+ for(const category of new Set(groups.map(g=>g.category)))for(let i=0;i<20;i++)assert.equal(engine.generate({category}).category,category);
+ assert.equal(engine.generate({groupId:'__invalid__'}),null);
+});
+test('random exploration excludes the three most recent groups',()=>{
+ const engine=factory(groups,seeded());let recent=[];
+ for(let i=0;i<150;i++){const d=engine.generate({recent});assert.ok(!recent.slice(0,3).some(r=>r.groupId===d.groupId));recent=[d,...recent].slice(0,40)}
+});
+test('HTML, service worker and Pages package include the smart engine',()=>{
+ assert.match(html,/<script src="\.\/smart-engine\.js"><\/script>/);
+ assert.ok(read('sw.js').includes("'./smart-engine.js'"));
+ assert.match(read('.github/workflows/pick-pages.yml'),/cp index\.html[^\n]*smart-engine\.js[^\n]*_site\//);
+});

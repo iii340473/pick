@@ -1,9 +1,12 @@
-name: PICK AI proxy tests
+name: PICK AI proxy and smart engine tests
 on:
   push:
     branches: [main]
     paths:
       - 'ai-worker/**'
+      - 'smart-engine.js'
+      - 'tools/test-smart-engine.mjs'
+      - '.github/workflows/pick-pages.yml'
       - 'index.html'
       - 'sw.js'
       - 'ai-config.json'
@@ -21,3 +24,4 @@ jobs:
           node-version: '22'
       - run: node --check ai-worker/src/core.mjs && node --check ai-worker/src/worker.mjs
       - run: node --test ai-worker/test/*.test.mjs
+      - run: node --check smart-engine.js && node --test tools/test-smart-engine.mjs
