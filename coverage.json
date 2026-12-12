@@ -1,0 +1,12 @@
+{
+  "total": 1591,
+  "remote_url_count": 91,
+  "unique_remote_urls": 19,
+  "native_art_count": 298,
+  "missing_count": 1202,
+  "http_image_ok_count": 0,
+  "http_unverified_or_failed_count": 91,
+  "all_urls_present": false,
+  "all_url_checks_passed": false,
+  "visual_and_rights_review_complete": false
+}
