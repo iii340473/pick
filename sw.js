@@ -1,8 +1,8 @@
 const PREFIX='pick-pwa-'+self.registration.scope+'-';
-const CACHE=PREFIX+'v16.0.1';
+const CACHE=PREFIX+'v16.0.2-byok';
 const IMAGES=PREFIX+'fixed-images-v16';
 const MAX=160;
-const APP=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/icon.svg','./image-map.json'];
+const APP=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/icon.svg','./image-map.json','./ai-config.json'];
 const HOSTS=new Set(['upload.wikimedia.org','thumb.wikimedia.org','cdn.myanimelist.net','coverartarchive.org']);
 function allowed(url){try{const u=new URL(url);return u.protocol==='https:'&&HOSTS.has(u.hostname)&&!u.username&&!u.password&&!u.port}catch{return false}}
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(APP))));
@@ -15,6 +15,6 @@ async function getImage(r,event){let c;try{c=await caches.open(IMAGES);const hit
 self.addEventListener('message',e=>{let d=e.data;if(d?.type==='PICK_IMAGE_FAILED'&&allowed(d.url))e.waitUntil(caches.open(IMAGES).then(c=>c.delete(d.url)).catch(()=>{}))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);if(r.destination==='image'&&allowed(r.url)){e.respondWith(getImage(r,e));return}if(!r.url.startsWith(self.registration.scope))return;
  if(r.mode==='navigate'){e.respondWith((async()=>{const c=await caches.open(CACHE);return await c.match('./index.html')||await fetch(r)})());return}
- if(u.href===new URL('./image-map.json',self.registration.scope).href){e.respondWith((async()=>{const c=await caches.open(CACHE);try{const v=await fetch(r);if(v.ok){await c.put('./image-map.json',v.clone());return v}}catch{}return await c.match('./image-map.json')||Response.error()})());return}
+ if(['./image-map.json','./ai-config.json'].some(x=>u.href===new URL(x,self.registration.scope).href)){e.respondWith((async()=>{const c=await caches.open(CACHE);try{const v=await fetch(r);if(v.ok){await c.put(r,v.clone());return v}}catch{}return await c.match(r)||Response.error()})());return}
  if(APP.some(x=>new URL(x,self.registration.scope).href===u.href))e.respondWith((async()=>{const c=await caches.open(CACHE);return await c.match(r)||await fetch(r)})());
 });
