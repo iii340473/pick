@@ -21,15 +21,16 @@ export function quotaNext(previous, now, minuteLimit, dailyLimit) {
   if(minCount>=minuteLimit)return {ok:false,retryAfter:Math.ceil(((minute+1)*60000-now)/1000)};
   return {ok:true,next:{minute,day,minCount:minCount+1,dayCount:dayCount+1}};
 }
-async function auth(req, secret) {
-  if(typeof secret!=="string"||secret.length<32||secret.length>256)return false;
+function userKey(req){
   const header=req.headers.get("Authorization")||"";
-  if(!header.startsWith("Bearer ")||header.length>263)return false;
-  const enc=new TextEncoder();
-  const [a,b]=await Promise.all([crypto.subtle.digest("SHA-256",enc.encode(header.slice(7))),crypto.subtle.digest("SHA-256",enc.encode(secret))]);
-  const x=new Uint8Array(a),y=new Uint8Array(b);
-  let diff=0;for(let i=0;i<x.length;i++)diff|=x[i]^y[i];
-  return diff===0;
+  if(!header.startsWith("Bearer "))return "";
+  const key=header.slice(7);
+  return /^[\x21-\x7e]{16,512}$/.test(key)?key:"";
+}
+export function validModel(provider,model){
+  if(typeof model!=="string"||!/^[-a-zA-Z0-9._]{1,100}$/.test(model))return false;
+  if(/audio|image|realtime|transcri|tts|embedding|moderation|robotics|computer-use|deep-research/i.test(model))return false;
+  return provider==="openai"?/^(gpt-|o[134](?:-|$))/.test(model):/^gemini-/.test(model);
 }
 async function readJson(req){
   if(!/^application\/json(?:\s*;|$)/i.test(req.headers.get("content-type")||""))throw {status:415,code:"JSON_REQUIRED"};
@@ -60,15 +61,11 @@ export function parseItems(text){
   if(!clean.length)throw {status:502,code:"EMPTY_AI_OUTPUT"};
   return clean;
 }
-function providerRequest(provider,env,prompt){
+function providerRequest(provider,key,model,prompt){
   if(provider==="openai"){
-    const model=env.OPENAI_MODEL||"gpt-4.1-mini";
-    if(!env.OPENAI_API_KEY||!/^gpt-[a-zA-Z0-9._-]{1,80}$/.test(model))throw {status:503,code:"OPENAI_NOT_CONFIGURED"};
-    return {url:"https://api.openai.com/v1/chat/completions",headers:{Authorization:"Bearer "+env.OPENAI_API_KEY},body:{model,store:false,messages:[{role:"system",content:SYSTEM},{role:"user",content:prompt}],max_completion_tokens:4096,response_format:{type:"json_schema",json_schema:{name:"pick_items",strict:true,schema:SCHEMA}}}};
+    return {url:"https://api.openai.com/v1/chat/completions",headers:{Authorization:"Bearer "+key},body:{model,store:false,messages:[{role:"system",content:SYSTEM},{role:"user",content:prompt}],max_completion_tokens:4096,response_format:{type:"json_schema",json_schema:{name:"pick_items",strict:true,schema:SCHEMA}}}};
   }
-  const model=env.GEMINI_MODEL||"gemini-2.5-flash";
-  if(!env.GEMINI_API_KEY||!/^gemini-[a-zA-Z0-9._-]{1,80}$/.test(model))throw {status:503,code:"GEMINI_NOT_CONFIGURED"};
-  return {url:"https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent",headers:{"x-goog-api-key":env.GEMINI_API_KEY},body:{systemInstruction:{parts:[{text:SYSTEM}]},contents:[{role:"user",parts:[{text:prompt}]}],generationConfig:{maxOutputTokens:4096,responseMimeType:"application/json",responseSchema:{type:"OBJECT",properties:{items:{type:"ARRAY",items:{type:"STRING"}}},required:["items"]},...(model.startsWith("gemini-2.5-flash")?{thinkingConfig:{thinkingBudget:0}}:{})}}};
+  return {url:"https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent",headers:{"x-goog-api-key":key},body:{systemInstruction:{parts:[{text:SYSTEM}]},contents:[{role:"user",parts:[{text:prompt}]}],generationConfig:{maxOutputTokens:4096,responseMimeType:"application/json",responseSchema:{type:"OBJECT",properties:{items:{type:"ARRAY",items:{type:"STRING"}}},required:["items"]},...(model.startsWith("gemini-2.5-flash")?{thinkingConfig:{thinkingBudget:0}}:{})}}};
 }
 function extract(provider,j){
   if(provider==="openai"){
@@ -88,21 +85,32 @@ export async function handle(request,env,upstream=fetch){
   if(origin&&!cors)return error(403,"ORIGIN_DENIED",false);
   const url=new URL(request.url);
   if(url.search)return error(400,"QUERY_NOT_ALLOWED",cors);
-  if(request.method==="GET"&&url.pathname==="/health")return response(200,{ok:true,service:"PICK AI",version:1},cors);
-  const match=/^\/(openai|gemini)\/generate$/.exec(url.pathname);
+  if(request.method==="GET"&&url.pathname==="/health")return response(200,{ok:true,service:"PICK AI",version:2,mode:"byok"},cors);
+  const match=/^\/(openai|gemini)\/(generate|models)$/.exec(url.pathname);
   if(!match)return error(404,"NOT_FOUND",cors);
   if(request.method==="OPTIONS"){
-    if(!cors||request.headers.get("Access-Control-Request-Method")!=="POST")return error(403,"PREFLIGHT_DENIED",cors);
-    return new Response(null,{status:204,headers:{"Access-Control-Allow-Origin":ORIGIN,"Access-Control-Allow-Methods":"POST, OPTIONS","Access-Control-Allow-Headers":"Authorization, Content-Type","Access-Control-Max-Age":"600","Vary":"Origin","Cache-Control":"no-store"}});
+    if(!cors||!["POST","GET"].includes(request.headers.get("Access-Control-Request-Method")))return error(403,"PREFLIGHT_DENIED",cors);
+    return new Response(null,{status:204,headers:{"Access-Control-Allow-Origin":ORIGIN,"Access-Control-Allow-Methods":"GET, POST, OPTIONS","Access-Control-Allow-Headers":"Authorization, Content-Type","Access-Control-Max-Age":"600","Vary":"Origin","Cache-Control":"no-store"}});
   }
-  if(request.method!=="POST")return error(405,"METHOD_NOT_ALLOWED",cors);
+  if(!cors)return error(403,"ORIGIN_REQUIRED",false);
+  const provider=match[1], action=match[2];
+  if(request.method!==(action==="models"?"GET":"POST"))return error(405,"METHOD_NOT_ALLOWED",cors);
   try{
-    if(!env.PICK_ACCESS_TOKEN||env.PICK_ACCESS_TOKEN.length<32||env.PICK_ACCESS_TOKEN.length>256||!env.QUOTA)return error(503,"PROXY_NOT_CONFIGURED",cors);
-    if(!await auth(request,env.PICK_ACCESS_TOKEN))return error(401,"ACCESS_DENIED",cors);
-    const data=await readJson(request);
-    if(!data||typeof data!=="object"||Array.isArray(data)||Object.keys(data).length!==1||typeof data.prompt!=="string"||!data.prompt.trim())return error(400,"INVALID_PROMPT",cors);
-    if(data.prompt.length>MAX_PROMPT)return error(413,"PROMPT_TOO_LONG",cors);
-    const provider=match[1], config=providerRequest(provider,env,data.prompt);
+    // Never use an operator key, even if an old deployment still has secrets.
+    const key=userKey(request);
+    if(!key)return error(401,"PERSONAL_KEY_REQUIRED",cors);
+    if(!env.QUOTA)return error(503,"PROXY_NOT_CONFIGURED",cors);
+    let config;
+    if(action==="models"){
+      config=provider==="openai"?
+        {url:"https://api.openai.com/v1/models",headers:{Authorization:"Bearer "+key}}:
+        {url:"https://generativelanguage.googleapis.com/v1beta/models?pageSize=100",headers:{"x-goog-api-key":key}};
+    }else{
+      const data=await readJson(request);
+      if(!data||typeof data!=="object"||Array.isArray(data)||Object.keys(data).length!==2||typeof data.prompt!=="string"||!data.prompt.trim()||!validModel(provider,data.model))return error(400,"INVALID_PROMPT_OR_MODEL",cors);
+      if(data.prompt.length>MAX_PROMPT)return error(413,"PROMPT_TOO_LONG",cors);
+      config=providerRequest(provider,key,data.model,data.prompt);
+    }
     // Single persistent global budget across both providers. Fail closed if unavailable.
     let budget;
     try{
@@ -117,9 +125,15 @@ export async function handle(request,env,upstream=fetch){
     }
     const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),60000);
     try{
-      const r=await upstream(config.url,{method:"POST",headers:{"Content-Type":"application/json",...config.headers},body:JSON.stringify(config.body),signal:controller.signal,redirect:"error",cache:"no-store"});
+      const r=await upstream(config.url,{method:action==="models"?"GET":"POST",headers:{"Content-Type":"application/json",...config.headers},...(action==="generate"?{body:JSON.stringify(config.body)}:{}),signal:controller.signal,redirect:"error",cache:"no-store"});
       if(!r.ok){const status=[400,401,402,403,404,429,503].includes(r.status)?r.status:502;return error(status,"UPSTREAM_"+r.status,cors);}
-      return response(200,{items:extract(provider,await r.json())},cors);
+      const j=await r.json();
+      if(action==="models"){
+        const models=provider==="openai"?(j.data||[]).map(x=>x.id):
+          (j.models||[]).filter(x=>x.supportedGenerationMethods?.includes("generateContent")).map(x=>String(x.name||"").replace(/^models\//,""));
+        return response(200,{models:[...new Set(models.filter(m=>validModel(provider,m)))].sort().slice(0,200)},cors);
+      }
+      return response(200,{items:extract(provider,j)},cors);
     }catch(e){if(controller.signal.aborted)return error(504,"UPSTREAM_TIMEOUT",cors);return error(e?.status||502,e?.code||"UPSTREAM_FAILED",cors);}
     finally{clearTimeout(timer);}
   }catch(e){return error(e?.status||503,e?.code||"PROXY_FAILED",cors);}
