@@ -1,5 +1,11 @@
 name: PICK - 建立圖片索引及部署
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/build_image_map.py'
+      - 'tools/image-plan.json'
+      - 'tools/validate_image_map.py'
   workflow_dispatch:
     inputs:
       deploy_site:
@@ -24,6 +30,11 @@ jobs:
           path: .pick-cache
           key: pick-v16-urls-${{ github.run_id }}
           restore-keys: pick-v16-urls-
+      - name: Preflight Python syntax and offline smoke test
+        run: |
+          python3 -m py_compile tools/build_image_map.py tools/validate_image_map.py
+          python3 tools/build_image_map.py --offline-report --previous .pick-cache/image-map.json --output /tmp/pick-preflight/image-map.json
+          python3 tools/validate_image_map.py /tmp/pick-preflight/image-map.json
       - name: Build and verify image URLs
         run: |
           mkdir -p .pick-cache _site
@@ -46,17 +57,17 @@ jobs:
             _site/unverified-images.csv
           if-no-files-found: warn
       - name: Require complete image responses before release
-        if: ${{ inputs.deploy_site == true }}
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy_site == true }}
         run: |
           python3 -c 'import json; d=json.load(open("_site/coverage.json")); print(d); assert d["all_url_checks_passed"], "Image coverage incomplete. Inspect PICK-image-index artifact."'
       - uses: actions/configure-pages@v5
-        if: ${{ inputs.deploy_site == true }}
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy_site == true }}
       - uses: actions/upload-pages-artifact@v3
-        if: ${{ inputs.deploy_site == true }}
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy_site == true }}
         with:
           path: _site
   deploy:
-    if: ${{ inputs.deploy_site == true }}
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy_site == true }}
     needs: build
     runs-on: ubuntu-latest
     environment:
