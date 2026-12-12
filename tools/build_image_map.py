@@ -124,6 +124,51 @@ def anime(c,r):
  if not safe_url(url,{'cdn.myanimelist.net'}) or not re.search(r'/images/anime/.+\.(jpg|jpeg|png|webp)$',urlparse(url).path,re.I):return None
  return dict(kind='anime',url=url,source='https://myanimelist.net/anime/'+str(r['mal_id']),credit='MyAnimeList / Jikan',license='宣傳圖著作權歸權利人；未取得公開使用授權',status='作品 ID 與標題機器比對；待人工視覺與授權核對',label='動畫宣傳圖')
 
+ANIME_DATA_URL='https://github.com/manami-project/anime-offline-database/releases/download/2026-27/anime-offline-database.jsonl'
+ANIME_DATA_SOURCE='https://github.com/manami-project/anime-offline-database/releases/tag/2026-27'
+
+def anime_bulk_matches(rows, records):
+ """Match a pinned MAL ID AND an exact title; do not guess if multiple entries conflict."""
+ targets=defaultdict(list)
+ for r in rows:targets[str(r['mal_id'])].append(r)
+ candidates=defaultdict(list)
+ for record in records:
+  if not isinstance(record,dict) or record.get('type') not in ('TV','MOVIE','ONA','OVA','SPECIAL'):continue
+  titles={title_norm(t) for t in [record.get('title')]+record.get('synonyms',[]) if t}
+  url=record.get('picture')
+  if not safe_url(url,{'cdn.myanimelist.net'}) or not re.fullmatch(r'/images/anime/[^/]+(?:/[^/]+)*\.(?:jpg|jpeg|png|webp)',urlparse(url).path,re.I):continue
+  for source in record.get('sources',[]):
+   m=re.fullmatch(r'https://(?:www\.)?myanimelist\.net/anime/(\d+)/?',source)
+   if not m:continue
+   for r in targets.get(m.group(1),[]):
+    if titles & {title_norm(t) for t in r['titles'] if t}:
+     candidates[r['key']].append((url,source))
+ out={}
+ for k,values in candidates.items():
+  values=set(values)
+  if len({v[0] for v in values})!=1:continue
+  url,source=sorted(values)[0]
+  out[k]=dict(kind='anime',url=url,source=source,credit='MyAnimeList; metadata: manami-project/anime-offline-database (2026-27)',license='宣傳圖著作權歸權利人；未取得公開使用授權',status='作品 ID 與標題機器比對；待人工視覺與授權核對',label='動畫宣傳圖',metadata_source=ANIME_DATA_SOURCE,metadata_license='ODbL 1.0 / DbCL 1.0')
+ return out
+
+def anime_bulk(rows):
+ if not rows:return {}
+ try:
+  req=Request(ANIME_DATA_URL,headers={'User-Agent':'PICKImageIndex/1.7 (+https://github.com/iii340473/pick)'})
+  with urlopen(req,timeout=40) as res:
+   def records():
+    size=0
+    for line in res:
+     size+=len(line)
+     if size>100*1024*1024:raise ValueError('dataset size limit')
+     if line.strip():yield json.loads(line)
+   out=anime_bulk_matches(rows,records())
+  print('動漫備援資料庫比對:',len(out),'/',len(rows),flush=True)
+  return out
+ except (OSError,ValueError,TypeError,KeyError) as e:
+  print('動漫備援資料庫未能取得:',type(e).__name__,flush=True)
+  return {}
+
 def cover(c,kind,id):
  if not is_uuid(id):return False
  j=c.get(f'https://coverartarchive.org/{kind}/{id}') or {}
@@ -177,8 +222,20 @@ def build(output, previous=None, client=None):
   try:
    old=json.loads(Path(previous).read_text(encoding='utf-8'))['entries']
    for k,v in old.items():
-    if k in entries and v.get('id')==entries[k]['id'] and safe_url(v.get('url'),{'upload.wikimedia.org','thumb.wikimedia.org','cdn.myanimelist.net','coverartarchive.org'}) and v.get('kind') in ('person','song','anime') and v.get('source') and v.get('credit') and v.get('license') and not entries[k].get('url'):entries[k].update(v)
+    if k in entries and v.get('id')==entries[k]['id'] and safe_url(v.get('url'),{'upload.wikimedia.org','thumb.wikimedia.org','cdn.myanimelist.net','coverartarchive.org'}) and v.get('kind') in ('person','song','anime') and v.get('source') and v.get('credit') and v.get('license') and (not entries[k].get('url') or v.get('http_check')=='image_response_ok'):entries[k].update(v)
   except (ValueError,KeyError,OSError):pass
+ # Remove proven 404/410 URLs and retry by source identity. Keep transient 429 URLs for revalidation.
+ for k,e in list(entries.items()):
+  if e.get('http_check') in ('http_404','http_410'):
+   entries[k]={field:e[field] for field in ('id','name','topic')}
+   entries[k].update(kind='fallback',status='原圖失效；重新取得固定網址')
+ # The first run confirmed this shared seed file returned 404; use a different verified source filename.
+ for r in PLAN:
+  if r['type']=='person' and r['name']=='許光漢' and not entries[r['key']].get('http_check')=='image_response_ok':
+   e=entries[r['key']]
+   if e.get('url'):
+    entries[r['key']]={**{field:e[field] for field in ('id','name','topic')},'kind':'fallback','status':'舊原圖失效；重新取得固定網址'}
+   r['candidate_file']='第60屆金馬獎星光大道 許光漢 04.png'
  # Explicit exclusions override prior and seed URLs.
  disabled={r['key'] for r in PLAN if r.get('disabled')}
  for k in disabled:
@@ -204,6 +261,8 @@ def build(output, previous=None, client=None):
    except (ValueError,TypeError,KeyError,AttributeError):v=None
    if v:entries[r['key']].update(v)
    if i%25==0:print(t,i+1,'/',len(need),flush=True)
+  if t=='anime' and not isinstance(c,OfflineClient):
+   for k,v in anime_bulk([r for r in need if not entries[r['key']].get('url')]).items():entries[k].update(v)
  assert len(entries)==1591
  result={'version':16,'entries':entries};output=Path(output);output.parent.mkdir(parents=True,exist_ok=True);output.write_text(json.dumps(result,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
  report=output.with_name('image-status.csv')
