@@ -1,0 +1,46 @@
+{
+  "baseArtifact": 16688412678,
+  "method": "Reviewed the exact person and live decoded image. For existing links with a Wikimedia Commons VRTS confirmation, recorded that public confirmation. For missing portraits, used native name searches, identified the depicted subject and original creator/license on the precise Commons file, and rejected ambiguous matches.",
+  "approvals": {
+    "msinger|黃子韜": {
+      "source": "https://commons.wikimedia.org/wiki/File:Huang%20Zitao%20at%20Ports%201961%20Shanghai.jpg",
+      "revision": 1117147914,
+      "sha1": "b3ff6783b401e55b3366f7eb12d6cc029b623a77",
+      "evidence": "Commons VRTS permission confirmed",
+      "vrt": "2016010310001318",
+      "reviewer": "Darwinius"
+    },
+    "msinger|dean": {
+      "source": "https://commons.wikimedia.org/wiki/File:DEAN%2C%20Joombas%20Music%20Group%20artist.png",
+      "revision": 873046131,
+      "sha1": "4f4af9c4a77aa4441bf3ce75181799c311f42aae",
+      "evidence": "Commons VRTS permission confirmed",
+      "vrt": "2016022910021685",
+      "reviewer": "Rrburke"
+    },
+    "msinger|陳奕迅": {
+      "source": "https://commons.wikimedia.org/wiki/File:FEAR_AND_DREAMS_Eason_Chan_in_Concert_22-23.jpg",
+      "revision": 1085463895,
+      "sha1": "0c01d08e536ac8ef7329f8d96179736534ce72fe",
+      "evidence": "own_work"
+    },
+    "msinger|馬念先": {
+      "source": "https://commons.wikimedia.org/wiki/File:2008_Taipei_IT_Month_Day1_MOEASMEA_Special_Event_Malasan.jpg",
+      "revision": 1253496973,
+      "sha1": "77f52771db2ffed450ed3ada62d2acee8b2d39b0",
+      "evidence": "own_work"
+    },
+    "fsinger|李千娜": {
+      "source": "https://commons.wikimedia.org/wiki/File:Lee_Chien-na_(cropped).jpg",
+      "revision": 1150168564,
+      "sha1": "2d7bec67d061f0ceb6888e48f0883dd9e7a5335c",
+      "evidence": "own_work"
+    },
+    "female|李千娜": {
+      "source": "https://commons.wikimedia.org/wiki/File:Lee_Chien-na_(cropped).jpg",
+      "revision": 1150168564,
+      "sha1": "2d7bec67d061f0ceb6888e48f0883dd9e7a5335c",
+      "evidence": "own_work"
+    }
+  }
+}
