@@ -1,8 +1,9 @@
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
+import subprocess
 import unittest
-from review_image_release import PLAN, audit, load_reviewed_media, status
+from review_image_release import ORIGINAL_ASSETS, PLAN, audit, load_reviewed_media, status, verify_original_assets
 
 
 class ReviewImageReleaseTest(unittest.TestCase):
@@ -47,3 +48,39 @@ class ReviewImageReleaseTest(unittest.TestCase):
             path.write_text(json.dumps({key: {**self.reviewed, "reuse_evidence": evidence}}),
                             encoding="utf-8")
             self.assertEqual(load_reviewed_media({key: {}}, set(), path)[key]["reuse_evidence"], evidence)
+
+    def test_dedicated_original_counts_separately_and_does_not_approve_remote_covers(self):
+        local = {"kind": "fallback"}
+        report, pending = audit({"dedicated": local, "placeholder": local, "remote": {**self.row, "kind": "song"}},
+                                {}, {"dedicated", "remote"})
+        self.assertEqual(report["dedicated_original_illustrations"], 1)
+        self.assertEqual(report["no_url"], 1)
+        self.assertEqual(report["permission_not_documented"], 1)
+        self.assertFalse(report["source_review_complete"])
+        self.assertEqual(len(pending), 2)
+
+    def test_packaged_song_asset_digest_and_offline_cache_are_required(self):
+        root = ORIGINAL_ASSETS.parent.parent
+        curated = json.loads(ORIGINAL_ASSETS.read_text(encoding="utf-8"))
+        keys = set(curated)
+        rows = {r["key"]: {"id": r["id"], "name": r["name"], "topic": r["topic"]}
+                for r in PLAN if r["key"] in keys}
+        with TemporaryDirectory() as folder:
+            site = Path(folder)
+            for name in ("index.html", "sw.js", "smart-engine.js"):
+                (site / name).write_bytes((root / name).read_bytes())
+            image_map = site / "image-map.json"
+            image_map.write_text(json.dumps({"entries": rows}), encoding="utf-8")
+            self.assertEqual(verify_original_assets(image_map, site), keys)
+            first = next(iter(rows))
+            rows[first]["url"] = self.row["url"]
+            image_map.write_text(json.dumps({"entries": rows}), encoding="utf-8")
+            self.assertEqual(verify_original_assets(image_map, site), keys - {first})
+            manifest = site / "invalid-review.json"
+            curated[first]["artSha256"] = "0" * 64
+            manifest.write_text(json.dumps(curated), encoding="utf-8")
+            with self.assertRaises(subprocess.CalledProcessError):
+                verify_original_assets(image_map, site, manifest)
+            (site / "sw.js").unlink()
+            with self.assertRaises(subprocess.CalledProcessError):
+                verify_original_assets(image_map, site)
