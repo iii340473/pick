@@ -59,11 +59,17 @@ with sync_playwright() as runner:
     second_id = page.evaluate("edit.topic.id")
     assert first_id != second_id
     assert page.evaluate("(id) => get(id).active", first_id) == changed
+    expect(page.locator(".slotart:visible")).to_have_count(0)
     page.get_by_role("button", name="開始對戰").click()
+    expect(page.locator(".choice.choice-text")).to_have_count(2)
+    expect(page.locator(".choice img, .choice svg, .choice .optmark")).to_have_count(0)
     for _ in range(15):
         page.locator("#choice0").click()
     expect(page.locator(".resulthero h1")).not_to_be_empty()
     assert page.evaluate("state.history[0].topicId") == second_id
+    expect(page.locator(".champart")).to_have_count(0)
+    page.reload(wait_until="domcontentloaded")
+    assert page.evaluate("(id) => get(id).presentation", second_id) == "text"
 
     page.locator(".brand").click()
     page.locator(".landingactions [onclick='newTopic()']").click()
@@ -72,5 +78,44 @@ with sync_playwright() as runner:
     page.get_by_role("button", name="生成題庫").click()
     assert page.locator("#newtitle").input_value()
     assert len(page.locator("#newopts").input_value().splitlines()) == 16
+    assert page.evaluate("document.getElementById('newopts').dataset.presentation") == "text"
+    page.get_by_role("button", name="建立主題").click()
+    assert page.evaluate("edit.topic.presentation") == "text"
+
+    # Test the optional providers without keys, external calls, or charged requests.
+    context.set_offline(False)
+    page.locator(".brand").click()
+    page.evaluate("""() => {
+      aiConfig.enabled=true;
+      window.pickMockAIOptions=Array.from({length:16},(_,i)=>'文字選項 '+(i+1));
+      callAI=async ()=>window.pickMockAIOptions;
+    }""")
+    page.locator(".landingactions [onclick='newTopic()']").click()
+    page.locator("#newtitle").fill("API 文字卡驗收")
+    page.locator("#aicreate").click()
+    expect(page.locator("#newopts")).to_have_value("\n".join(f"文字選項 {i}" for i in range(1,17)))
+    page.get_by_role("button", name="建立主題").click()
+    assert page.evaluate("edit.topic.presentation") == "text"
+    expect(page.locator(".slotart:visible")).to_have_count(0)
+    page.get_by_role("button", name="開始對戰").click()
+    expect(page.locator(".choice.choice-text")).to_have_count(2)
+    expect(page.locator(".choice .optmark")).to_have_count(0)
+    page.locator(".brand").click()
+    page.locator(".landingactions [onclick='newTopic()']").click()
+    page.evaluate("""() => {callAI=async ()=>['R:這是測試。','T:AI 對話驗收',...window.pickMockAIOptions.map(v=>'O:'+v)];}""")
+    page.get_by_role("button", name="AI 對話").click()
+    page.locator("#chatinput").fill("請給我一組選項")
+    page.locator("#chatsend").click()
+    page.get_by_role("button", name="套用主題與選項").click()
+    page.get_by_role("button", name="建立主題").click()
+    assert page.evaluate("edit.topic.presentation") == "text"
+    page.evaluate("openEditor('jay')")
+    assert page.evaluate("edit.topic.presentation") == "image"
+    page.evaluate("""() => {callAI=async ()=>['驗收新增文字項目'];}""")
+    page.locator("#airecommend").click()
+    expect(page.locator("#pool button").filter(has_text="驗收新增文字項目")).to_be_visible()
+    assert page.evaluate("get('jay').presentation") == "image"
+    assert page.evaluate("isTextChoice(get('jay'),'驗收新增文字項目')")
+    assert not page.evaluate("isTextChoice(get('jay'),'發如雪')")
     assert not errors, errors
     print("Mobile viewport, offline reload, editor refill, saved-draft isolation, full 15-match game and create-form flow passed.")

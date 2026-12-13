@@ -28,10 +28,10 @@
   if(!d){toast("無法生成題庫，請重新選擇主題");return}
   remember(d);
   if(creating){
-   title.value=d.title;opts.value=d.options.join("\n");if(desc)desc.value="智慧生成 · "+d.category;closeModal();toast("已套用主題與 16 個選項");return;
+   title.value=d.title;opts.value=d.options.join("\n");opts.dataset.presentation="text";if(desc)desc.value="智慧生成 · "+d.category;closeModal();toast("已套用主題與 16 個選項");return;
   }
   const id="smart-"+d.groupId+"-"+d.template+"-"+uid();
-  const topic={id,title:d.title,category:d.category,description:"智慧生成 · 選出心中的第一名。",icon:"✦",active:d.options,pool:d.pool,color:groups.findIndex(g=>g.id===d.groupId)%5,builtin:false};
+  const topic={id,title:d.title,category:d.category,description:"智慧生成 · 選出心中的第一名。",icon:"✦",active:d.options,pool:d.pool,presentation:"text",color:groups.findIndex(g=>g.id===d.groupId)%5,builtin:false};
   closeModal();game=null;
   edit={topic,slots:[...d.options],suggestions:[],seenSuggestions:[],target:-1};
   editGeneration++;setScreen("edit");renderEditor();toast("已生成 16 個相關選項");
