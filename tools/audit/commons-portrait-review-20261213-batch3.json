@@ -1,0 +1,292 @@
+{
+  "sourceArtifact": 16668451351,
+  "method": "Exact Wikimedia Commons file/revision, author and explicit license checked. Mapped image decoded and reviewed for portrait suitability. No image files bundled.",
+  "approvals": {
+    "male|蕭敬騰": {
+      "source": "https://commons.wikimedia.org/wiki/File:Jam_at_2012_Macau_concert.jpg",
+      "revision": 1304081851,
+      "sha1": "1682ecfc119f251c9dc17dc157b4fd60df0ff280",
+      "evidence": "own_work"
+    },
+    "msinger|蕭敬騰": {
+      "source": "https://commons.wikimedia.org/wiki/File:Jam_at_2012_Macau_concert.jpg",
+      "revision": 1304081851,
+      "sha1": "1682ecfc119f251c9dc17dc157b4fd60df0ff280",
+      "evidence": "own_work"
+    },
+    "female|卓文萱": {
+      "source": "https://commons.wikimedia.org/wiki/File:Genie_Chuo%2C_2010_(cropped).jpg",
+      "revision": 1150168605,
+      "sha1": "d09727f4024db18366164cd65da1123697bd070a",
+      "evidence": "own_work"
+    },
+    "fsinger|卓文萱": {
+      "source": "https://commons.wikimedia.org/wiki/File:Genie_Chuo%2C_2010_(cropped).jpg",
+      "revision": 1150168605,
+      "sha1": "d09727f4024db18366164cd65da1123697bd070a",
+      "evidence": "own_work"
+    },
+    "female|陳芳語": {
+      "source": "https://commons.wikimedia.org/wiki/File:Kimberley_Dailo2014_(cropped).jpg",
+      "revision": 1166223278,
+      "sha1": "f89ec1963662ce79df422c884de6e2ca6d3f4201",
+      "evidence": "own_work"
+    },
+    "fsinger|陳芳語": {
+      "source": "https://commons.wikimedia.org/wiki/File:Kimberley_Dailo2014_(cropped).jpg",
+      "revision": 1166223278,
+      "sha1": "f89ec1963662ce79df422c884de6e2ca6d3f4201",
+      "evidence": "own_work"
+    },
+    "female|田馥甄": {
+      "source": "https://commons.wikimedia.org/wiki/File:Hebe_HK.jpg",
+      "revision": 1154423128,
+      "sha1": "db8ae0ce02c02b64b9be3b4d9ef29ba2340637ff",
+      "evidence": "reviewed_source"
+    },
+    "fsinger|田馥甄": {
+      "source": "https://commons.wikimedia.org/wiki/File:Hebe_HK.jpg",
+      "revision": 1154423128,
+      "sha1": "db8ae0ce02c02b64b9be3b4d9ef29ba2340637ff",
+      "evidence": "reviewed_source"
+    },
+    "female|郭靜": {
+      "source": "https://commons.wikimedia.org/wiki/File:%E9%83%AD%E9%9D%9C.jpg",
+      "revision": 879616446,
+      "sha1": "4315ce645801e931c73ec27c48703cfe3ac476b6",
+      "evidence": "own_work"
+    },
+    "fsinger|郭靜": {
+      "source": "https://commons.wikimedia.org/wiki/File:%E9%83%AD%E9%9D%9C.jpg",
+      "revision": 879616446,
+      "sha1": "4315ce645801e931c73ec27c48703cfe3ac476b6",
+      "evidence": "own_work"
+    },
+    "female|曾沛慈": {
+      "source": "https://commons.wikimedia.org/wiki/File:20140822%E6%9B%BE%E6%B2%9B%E6%85%88%E6%BC%94%E5%94%B1%E6%9C%83.jpg",
+      "revision": 1197385326,
+      "sha1": "350ba6f4aa6aa2e16539e6b42cd28d221277766a",
+      "evidence": "own_work"
+    },
+    "fsinger|曾沛慈": {
+      "source": "https://commons.wikimedia.org/wiki/File:20140822%E6%9B%BE%E6%B2%9B%E6%85%88%E6%BC%94%E5%94%B1%E6%9C%83.jpg",
+      "revision": 1197385326,
+      "sha1": "350ba6f4aa6aa2e16539e6b42cd28d221277766a",
+      "evidence": "own_work"
+    },
+    "female|張韶涵": {
+      "source": "https://commons.wikimedia.org/wiki/File:ANGELA_TAIPEI_5TH_SEASON.JPG",
+      "revision": 1150168427,
+      "sha1": "2bd53560a09f0ed50add41561e034720a5aa17f1",
+      "evidence": "own_work"
+    },
+    "fsinger|張韶涵": {
+      "source": "https://commons.wikimedia.org/wiki/File:ANGELA_TAIPEI_5TH_SEASON.JPG",
+      "revision": 1150168427,
+      "sha1": "2bd53560a09f0ed50add41561e034720a5aa17f1",
+      "evidence": "own_work"
+    },
+    "msinger|陶喆": {
+      "source": "https://commons.wikimedia.org/wiki/File:%E9%99%B6%E5%96%86_%E5%86%8D%E4%BB%B6%E4%BD%A0%E5%A5%BD%E5%97%8E_%E6%96%B0%E6%AD%8C%E7%99%BC%E8%A1%A8%E6%9C%83.JPG",
+      "revision": 1294427580,
+      "sha1": "75d67c195c098fafdb4406af069dc1a3c8c17b99",
+      "evidence": "own_work"
+    },
+    "msinger|盧廣仲": {
+      "source": "https://commons.wikimedia.org/wiki/File:CrowdLu_201707_taiwan.jpg",
+      "revision": 1137572447,
+      "sha1": "2e423874fb25777d19fb75c33f52f7fbc6ca7ea5",
+      "evidence": "own_work"
+    },
+    "msinger|潘瑋柏": {
+      "source": "https://commons.wikimedia.org/wiki/File:Wilber_Pan_20090801.jpg",
+      "revision": 1290640137,
+      "sha1": "f7e53c661523bd1b60ee080eeb2816d11f7242b2",
+      "evidence": "own_work"
+    },
+    "msinger|蔡徐坤": {
+      "source": "https://commons.wikimedia.org/wiki/File:KUN_Charlotte_Tilbury_in_Shanghai_January_2026.jpg",
+      "revision": 1286107463,
+      "sha1": "70e25cef0ff93b1e6290f1b685702d8d538f6e40",
+      "evidence": "own_work"
+    },
+    "msinger|光良": {
+      "source": "https://commons.wikimedia.org/wiki/File:Michael_Wong_at_Hit_FM_Summer_Party_20130831.jpg",
+      "revision": 1171812112,
+      "sha1": "3e32fae5bd1cefb9130146798cc83437260e123c",
+      "evidence": "own_work"
+    },
+    "msinger|李友廷": {
+      "source": "https://commons.wikimedia.org/wiki/File:Yo_Lee_at_Emerge_Fest_2022.jpg",
+      "revision": 1167281350,
+      "sha1": "c45d5e25f238918f64253449cb2f9907087840bb",
+      "evidence": "own_work"
+    },
+    "msinger|李克勤": {
+      "source": "https://commons.wikimedia.org/wiki/File:Hacken_Lee_20250124.jpg",
+      "revision": 1208154297,
+      "sha1": "f99eaef4270ca4ee810425c6fbf6d0c9b7deec50",
+      "evidence": "own_work"
+    },
+    "msinger|黎明": {
+      "source": "https://commons.wikimedia.org/wiki/File:%E9%BB%8E%E6%98%8ELEON_LAI_ROBBABA_%E7%B4%85%E9%A4%A8%E6%BC%94%E5%94%B1%E6%9C%832026_20260330-6_(cropped).jpg",
+      "revision": 1263223740,
+      "sha1": "31717a497c9e3472793993ffbef1ae7612aa4ea4",
+      "evidence": "own_work"
+    },
+    "msinger|張智成": {
+      "source": "https://commons.wikimedia.org/wiki/File:2009_zchen.JPG",
+      "revision": 1049864283,
+      "sha1": "6471e5e58f65257ad908db2e09c48b1160db5b56",
+      "evidence": "own_work"
+    },
+    "msinger|李聖傑": {
+      "source": "https://commons.wikimedia.org/wiki/File:Sam_Sheng-jie_Lee_at_TYD_2008.jpg",
+      "revision": 1251650354,
+      "sha1": "abe46c4ab4aef5e0123d1a54dc70caa74955e22b",
+      "evidence": "own_work"
+    },
+    "msinger|周湯豪": {
+      "source": "https://commons.wikimedia.org/wiki/File:%E5%91%A8%E6%B9%AF%E8%B1%AA.JPG",
+      "revision": 1122588655,
+      "sha1": "27ffd6d7b72109dccca7f1720d297f4ac6336cbd",
+      "evidence": "own_work"
+    },
+    "msinger|易烊千璽": {
+      "source": "https://commons.wikimedia.org/wiki/File:Jackson_Yee_at_Que_Xue_Concert_in_2025_cropped.jpg",
+      "revision": 1310258295,
+      "sha1": "9913b659449e4a0bf15b1f5899afb5335ab375b0",
+      "evidence": "own_work"
+    },
+    "msinger|王源": {
+      "source": "https://commons.wikimedia.org/wiki/File:ROYWANG20201230.jpg",
+      "revision": 1017750640,
+      "sha1": "6d8e26d106f5ea8a1e2e1f875c86deca20bdbfbe",
+      "evidence": "reviewed_source"
+    },
+    "msinger|藤井風": {
+      "source": "https://commons.wikimedia.org/wiki/File:Fujii_Kaze_performing_during_Best_Of_Fujii_Kaze_2020-2024_Asia_Tour_in_Axiata_Arena_Kuala_Lumpur_(cropped)_(2).jpg",
+      "revision": 1262642031,
+      "sha1": "4d627ab1e8c9fabe55b95ee84cc32ce1c9191f43",
+      "evidence": "own_work"
+    },
+    "msinger|福山雅治": {
+      "source": "https://commons.wikimedia.org/wiki/File:Fukuyama_Masaharu_in_Taipei%2C_2013_cropped.jpg",
+      "revision": 1262700143,
+      "sha1": "397efa676c569e632c7dbb221d6b053d05a22c33",
+      "evidence": "reviewed_source"
+    },
+    "msinger|ed sheeran": {
+      "source": "https://commons.wikimedia.org/wiki/File:Ed_Sheeran-6886_(cropped).jpg",
+      "revision": 1245837178,
+      "sha1": "feee944512bfdb9ded39dfd8894d18386b12f924",
+      "evidence": "own_work"
+    },
+    "msinger|bruno mars": {
+      "source": "https://commons.wikimedia.org/wiki/File:BrunoMars24KMagicWorldTourLive_(cropped).jpg",
+      "revision": 1206229857,
+      "sha1": "f2afdd8df6615bcae7596af03aff949c3e1a6537",
+      "evidence": "reviewed_source"
+    },
+    "msinger|the weeknd": {
+      "source": "https://commons.wikimedia.org/wiki/File:The_Weeknd_Portrait_by_Brian_Ziff.jpg",
+      "revision": 1309349909,
+      "sha1": "2c9a6fe46d277c91274f566b5a93fb595bd4aea4",
+      "evidence": "own_work"
+    },
+    "msinger|lewis capaldi": {
+      "source": "https://commons.wikimedia.org/wiki/File:Lewis_Capaldi-8116.jpg",
+      "revision": 1212474440,
+      "sha1": "b1c8ac95edf29dadd561faed9d5cf7ae06b4ef73",
+      "evidence": "own_work"
+    },
+    "msinger|justin timberlake": {
+      "source": "https://commons.wikimedia.org/wiki/File:Justin_Timberlake_by_Gage_Skidmore_2.jpg",
+      "revision": 1204100208,
+      "sha1": "858e540179dfd52212f4622858e7a25378b3460d",
+      "evidence": "reviewed_source"
+    },
+    "fsinger|孫燕姿": {
+      "source": "https://commons.wikimedia.org/wiki/File:2014_%E5%AD%AB%E7%87%95%E5%A7%BF.jpg",
+      "revision": 752251635,
+      "sha1": "ac180a83b7bc12cd31552deb4757cbefd1c2af05",
+      "evidence": "own_work"
+    },
+    "fsinger|郁可唯": {
+      "source": "https://commons.wikimedia.org/wiki/File:Yisa_Yu_2018.jpg",
+      "revision": 1200839293,
+      "sha1": "3142b345027e05f483ad111edf4a891b36793c85",
+      "evidence": "own_work"
+    },
+    "fsinger|孫盛希": {
+      "source": "https://commons.wikimedia.org/wiki/File:Shi_Shi.jpg",
+      "revision": 1158664808,
+      "sha1": "9a2a658d5d584a6d312443d1247c4e04d829d6e3",
+      "evidence": "own_work"
+    },
+    "fsinger|陳珊妮": {
+      "source": "https://commons.wikimedia.org/wiki/File:Sandee_Chan_live_in_2013.jpg",
+      "revision": 927987917,
+      "sha1": "23ea309db8d7732feeae969f4f7b924592e29bf3",
+      "evidence": "own_work"
+    },
+    "fsinger|許茹芸": {
+      "source": "https://commons.wikimedia.org/wiki/File:Valen_hsu.jpg",
+      "revision": 1176840054,
+      "sha1": "842cded11aa899b5fe57ecac706d7d27bf9d2375",
+      "evidence": "reviewed_source"
+    },
+    "fsinger|林憶蓮": {
+      "source": "https://commons.wikimedia.org/wiki/File:Sandy_Lam_20240429.jpg",
+      "revision": 1261719287,
+      "sha1": "78c79a46dbee7604eb3e7cd3f61de6b7cc43f78b",
+      "evidence": "own_work"
+    },
+    "fsinger|容祖兒": {
+      "source": "https://commons.wikimedia.org/wiki/File:Usc2013_Joey_Yung.JPG",
+      "revision": 1178941162,
+      "sha1": "804e989f167b5c8d19a1760300c885240903f528",
+      "evidence": "own_work"
+    },
+    "fsinger|楊千嬅": {
+      "source": "https://commons.wikimedia.org/wiki/File:Miriam_Yeung_20240608.jpg",
+      "revision": 1105086550,
+      "sha1": "9e6de184411fd3d79fce31adcd5d5fb32aae1c83",
+      "evidence": "own_work"
+    },
+    "fsinger|陳慧嫻": {
+      "source": "https://commons.wikimedia.org/wiki/File:Priscilla_Chan_20250124.jpg",
+      "revision": 1154106126,
+      "sha1": "0c470b30a940817ba314d80bfe8ab60bc8a4034c",
+      "evidence": "own_work"
+    },
+    "fsinger|安溥": {
+      "source": "https://commons.wikimedia.org/wiki/File:CandidDesertsChang.jpg",
+      "revision": 1252224631,
+      "sha1": "31f6518b3b3ba44f9a7172b7567b34a5ec8afe7f",
+      "evidence": "reviewed_source"
+    },
+    "fsinger|鄭宜農": {
+      "source": "https://commons.wikimedia.org/wiki/File:Enno-cheng.jpg",
+      "revision": 1230486066,
+      "sha1": "8336e941640e4d1529d2cdd5c0a193da67bf3dbf",
+      "evidence": "own_work"
+    }
+  },
+  "withheld": [
+    "male|山崎賢人",
+    "female|今田美櫻",
+    "female|蔡淑臻",
+    "female|黃瀞怡",
+    "female|白安",
+    "fsinger|白安",
+    "msinger|許志安",
+    "msinger|tank 呂建忠",
+    "msinger|吳克群",
+    "msinger|黃子韜",
+    "msinger|dean",
+    "msinger|post malone",
+    "fsinger|辛曉琪",
+    "fsinger|黃玠瑋"
+  ]
+}
