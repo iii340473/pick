@@ -6,6 +6,10 @@ on:
       - 'tools/build_image_map.py'
       - 'tools/image-plan.json'
       - 'tools/curated-portraits.json'
+      - 'tools/restore_image_audit.py'
+      - 'tools/test_restore_image_audit.py'
+      - 'tools/smart-image-coverage.mjs'
+      - 'tools/audit/**'
       - 'tools/test_curated_portraits.py'
       - 'tools/validate_image_map.py'
   workflow_dispatch:
@@ -20,7 +24,6 @@ on:
         default: false
 permissions:
   contents: read
-  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -32,32 +35,20 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - uses: actions/cache@v4
         with:
           path: .pick-cache
           key: pick-v16-urls-${{ github.run_id }}
           restore-keys: pick-v16-urls-
-      - name: Check for an earlier image index
-        id: image-cache
-        run: |
-          if test -s .pick-cache/image-map.json; then
-            echo "needs_bootstrap=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "needs_bootstrap=true" >> "$GITHUB_OUTPUT"
-          fi
-      - name: Restore the verified image-audit baseline if cache is absent
-        if: steps.image-cache.outputs.needs_bootstrap == 'true'
-        continue-on-error: true
-        uses: actions/download-artifact@v4
-        with:
-          name: PICK-image-index
-          path: .pick-cache
-          run-id: 48989446973
-          github-token: ${{ github.token }}
+      - name: Ensure the audit cache has a durable baseline
+        run: python3 tools/restore_image_audit.py .pick-cache/image-map.json
       - name: Preflight Python syntax and offline smoke test
         run: |
           python3 -m py_compile tools/build_image_map.py tools/validate_image_map.py
-          python3 -m unittest discover -s tools -p 'test_curated_portraits.py'
+          python3 -m unittest discover -s tools -p 'test_*.py'
           python3 tools/build_image_map.py --offline-report --previous .pick-cache/image-map.json --output /tmp/pick-preflight/image-map.json
           python3 tools/validate_image_map.py /tmp/pick-preflight/image-map.json
       - name: Build and verify image URLs
@@ -67,6 +58,7 @@ jobs:
           cp -r icons _site/
           python3 tools/build_image_map.py --previous .pick-cache/image-map.json --output _site/image-map.json
           python3 tools/validate_image_map.py _site/image-map.json --live
+          node tools/smart-image-coverage.mjs _site/image-map.json /tmp/pick-smart-image-coverage.json
           cp _site/image-map.json .pick-cache/image-map.json
           sed -i "s/v17.1.0-smart/v17.${GITHUB_RUN_ID}.${GITHUB_RUN_ATTEMPT}-smart/g" _site/sw.js
       - name: Upload URL index and audit report
@@ -80,6 +72,7 @@ jobs:
             _site/coverage.json
             _site/missing-images.csv
             _site/unverified-images.csv
+            /tmp/pick-smart-image-coverage.json
           if-no-files-found: warn
       - name: Require complete image responses before release
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy_site == true && inputs.allow_preview_deployment != true }}
