@@ -17,6 +17,14 @@ with sync_playwright() as runner:
     page.wait_for_function("Boolean(navigator.serviceWorker.controller)", timeout=15000)
     context.set_offline(True)
     page.reload(wait_until="domcontentloaded")
+    page.evaluate("""() => {
+      openEditor('jay');
+      edit.slots[0] = '發如雪';
+      renderEditor();
+    }""")
+    expect(page.locator(".slot").first.locator('svg[data-pick-art="original-song"]')).to_have_count(1)
+    expect(page.locator(".slot").first.get_by_text("原創插圖", exact=True)).to_have_count(1)
+    page.locator(".brand").click()
 
     def generate():
         page.locator(".landingactions [data-smart]").click()

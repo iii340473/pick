@@ -56,3 +56,24 @@ test('repeated requests favor a different lineup instead of just a different ord
   recent=[draft,...recent];
  }
 });
+test('dedicated song illustrations are offline, labeled and preserve a user-uploaded image',()=>{
+ const matched=source.match(/\bconst originalSongArt=(\{[\s\S]*?\n \});[\s\S]*?(?=\n const oldArt)/);
+ assert.ok(matched);
+ const sandbox={
+  norm:x=>String(x).normalize('NFKC').trim().toLowerCase(),
+  artType:t=>t.id, findGroup:t=>({id:t.group}),
+  safeData:x=>x==='custom', mediaLocal:{}, mediaKey:(t,n)=>t.id+'|'+n,
+  escSmart:x=>String(x).replace(/&/g,'&amp;').replace(/"/g,'&quot;')
+ };
+ vm.runInNewContext(matched[0],sandbox);
+ const direct=sandbox.pickOriginalSongImage({id:'jay'},'發如雪',false);
+ assert.match(direct,/data-pick-art="original-song"/);
+ assert.match(direct,/原創插圖，非官方封面：發如雪/);
+ assert.doesNotMatch(direct,/href=|src=|https?:\/\//);
+ assert.notEqual(direct,sandbox.pickOriginalSongImage({id:'jay'},'軌跡',false));
+ assert.equal(sandbox.pickOriginalSongImage({id:'smart-jay-0-example',group:'jay'},'發如雪',false),direct);
+ assert.equal(sandbox.pickOriginalSongImage({id:'jay'},'不在題庫',false),'');
+ assert.equal(sandbox.pickOriginalSongImage({id:'jay'},'發如雪',true),'');
+ sandbox.mediaLocal['jay|發如雪']='custom';
+ assert.equal(sandbox.pickOriginalSongImage({id:'jay'},'發如雪',false),'');
+});
