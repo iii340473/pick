@@ -1,0 +1,156 @@
+{
+  "sourceArtifact": 16678440106,
+  "method": "Exact Wikimedia Commons file/revision, author and explicit license checked. Mapped image decoded and reviewed for portrait suitability. No image files bundled.",
+  "approvals": {
+    "male|湯姆・霍蘭德": {
+      "source": "https://commons.wikimedia.org/wiki/File:TomHolland-byPhilipRomano.jpg",
+      "revision": 1272150716,
+      "sha1": "1f0d5f979c9802ed96b19e4c8ba21c4fd2ae8962",
+      "evidence": "own_work"
+    },
+    "male|克里斯・伊凡": {
+      "source": "https://commons.wikimedia.org/wiki/File:Chris_Evans_Red_2024.jpg",
+      "revision": 1282137509,
+      "sha1": "cc083efb309c01fd0586af5090cf48d70fdbc3b1",
+      "evidence": "own_work"
+    },
+    "male|克里斯・漢斯沃": {
+      "source": "https://commons.wikimedia.org/wiki/File:Chris_Hemsworth_-_Crime_101.jpg",
+      "revision": 1228713111,
+      "sha1": "a76af0e967528d3bc51090de86a9094a92d16ae8",
+      "evidence": "own_work"
+    },
+    "male|施柏宇": {
+      "source": "https://commons.wikimedia.org/wiki/File:%E6%96%BD%E6%9F%8F%E5%AE%87-HIStory2%E7%B2%89%E7%B5%B2%E8%A6%8B%E9%9D%A2%E6%9C%83.jpg",
+      "revision": 1035080856,
+      "sha1": "56c446f8eaeee65ea6b713fe46e2b24245378dba",
+      "evidence": "own_work"
+    },
+    "male|鳳小岳": {
+      "source": "https://commons.wikimedia.org/wiki/File:Rhydian-Vaughan.jpg",
+      "revision": 1202315138,
+      "sha1": "6996db2548ed75b4647433fd534bb44668f5d6e2",
+      "evidence": "own_work"
+    },
+    "male|蔡凡熙": {
+      "source": "https://commons.wikimedia.org/wiki/File:KentTsai.jpg",
+      "revision": 1308999396,
+      "sha1": "8d69ba98371e271e7f38bed09a92da1f63f94ad7",
+      "evidence": "own_work"
+    },
+    "male|張書豪": {
+      "source": "https://commons.wikimedia.org/wiki/File:Bryanc2023.jpg",
+      "revision": 1263334624,
+      "sha1": "c75215edbf6e09efab193378a194316f7f9294cc",
+      "evidence": "own_work"
+    },
+    "male|石知田": {
+      "source": "https://commons.wikimedia.org/wiki/File:Shih_Chih-tian_at_the_2025_Busan_International_Film_Festival_(cropped).jpg",
+      "revision": 1191537132,
+      "sha1": "39ca47336b1e2331d21ffeb3b6b3cd94503fdf63",
+      "evidence": "own_work"
+    },
+    "male|孫協志": {
+      "source": "https://commons.wikimedia.org/wiki/File:%E5%AD%AB%E5%8D%94%E5%BF%97%E7%B0%BD%E6%9B%B8%E6%9C%83_20100711.jpg",
+      "revision": 1279113582,
+      "sha1": "f4b54eb801a497c33395d14026d13b9a9b3753d2",
+      "evidence": "own_work"
+    },
+    "male|張立昂": {
+      "source": "https://commons.wikimedia.org/wiki/File:Marcus_Chang_at_the_2025_Busan_International_Film_Festival_01.jpg",
+      "revision": 1170243899,
+      "sha1": "f68d43d3e13f8846d8ff4c268795a9713fd68471",
+      "evidence": "own_work"
+    },
+    "male|許富凱": {
+      "source": "https://commons.wikimedia.org/wiki/File:%E8%B6%85%E7%B4%9A%E5%A4%9C%E7%B8%BD%E6%9C%83_%E8%A8%B1%E5%AF%8C%E5%87%B1_(Xu_Fukai)_20151220a.jpg",
+      "revision": 1150170181,
+      "sha1": "586fc830f306ace824cf2d0935f6a45131719303",
+      "evidence": "own_work"
+    },
+    "fsinger|吳雨霏": {
+      "source": "https://commons.wikimedia.org/wiki/File:Usc2013_Kary_Ng.JPG",
+      "revision": 1178941167,
+      "sha1": "3ca19cadd1c776220940c2adc5ecaa0e0aecd6e3",
+      "evidence": "own_work"
+    },
+    "fsinger|泳兒": {
+      "source": "https://commons.wikimedia.org/wiki/File:Vincy_Chan_20240428.jpg",
+      "revision": 1183268416,
+      "sha1": "ed813c131c53cc6de59e969662953afadf3eb2ad",
+      "evidence": "own_work"
+    },
+    "fsinger|周筆暢": {
+      "source": "https://commons.wikimedia.org/wiki/File:Zhoubichang.jpg",
+      "revision": 1313627834,
+      "sha1": "591cb289022c9bee9b0f371c3d8065de1fc5bff1",
+      "evidence": "own_work"
+    },
+    "fsinger|李宇春": {
+      "source": "https://commons.wikimedia.org/wiki/File:Li_Yu_Chun_Chris_Lee_at_her_Fans_Charity_Fund.jpg",
+      "revision": 1127086371,
+      "sha1": "a386acdcc6546a28df668cc8c72093f20f9ee705",
+      "evidence": "own_work"
+    },
+    "fsinger|黃妃": {
+      "source": "https://commons.wikimedia.org/wiki/File:HuangFei_2017_0312.jpg",
+      "revision": 1279113558,
+      "sha1": "e450a719f2b3a80808023743ca1b67103dfe11b7",
+      "evidence": "own_work"
+    },
+    "fsinger|ailee": {
+      "source": "https://commons.wikimedia.org/wiki/File:Ailee_at_Korea_Expo_Los_Angeles_2026-1.jpg",
+      "revision": 1292545063,
+      "sha1": "3071f8cceec5086f19df1787a70d450dc331cd35",
+      "evidence": "own_work"
+    },
+    "fsinger|倉木麻衣": {
+      "source": "https://commons.wikimedia.org/wiki/File:Mai_Kuraki_Live_Tour_2019_Asia_(Beijing)_(cropped).jpg",
+      "revision": 1017160783,
+      "sha1": "20d228ceea4caadc73889c6b988305d1b2b46b01",
+      "evidence": "own_work"
+    },
+    "fsinger|ariana grande": {
+      "source": "https://commons.wikimedia.org/wiki/File:ArianaGrande-byPhilipRomano2.jpg",
+      "revision": 1308943429,
+      "sha1": "38ebe9586124d9766129ac956f92f48ef8f4e079",
+      "evidence": "own_work"
+    },
+    "fsinger|dua lipa": {
+      "source": "https://commons.wikimedia.org/wiki/File:Dua_Lipa-69798_(cropped).jpg",
+      "revision": 1264791761,
+      "sha1": "ebb620c386ac14d8f81d4110c16a08a03eb210f6",
+      "evidence": "own_work"
+    },
+    "fsinger|katy perry": {
+      "source": "https://commons.wikimedia.org/wiki/File:Katy_Perry_2026_Tribeca_Film_Festival_(cropped_1).jpg",
+      "revision": 1297758330,
+      "sha1": "e0a5f7f3fec2962fb45175157462763a39519ca5",
+      "evidence": "own_work"
+    },
+    "fsinger|p!nk": {
+      "source": "https://commons.wikimedia.org/wiki/File:Pink_2019-07-27_Munich_(cropped).jpg",
+      "revision": 1291662490,
+      "sha1": "a4d1c34b8f9d6801edf52cce42718c1943cd99fd",
+      "evidence": "own_work"
+    }
+  },
+  "withheld": [
+    "male|山崎賢人",
+    "male|修杰楷",
+    "male|王大陸",
+    "female|今田美櫻",
+    "female|蔡淑臻",
+    "female|黃瀞怡",
+    "female|白安",
+    "fsinger|白安",
+    "msinger|許志安",
+    "msinger|tank 呂建忠",
+    "msinger|吳克群",
+    "msinger|黃子韜",
+    "msinger|dean",
+    "msinger|post malone",
+    "fsinger|辛曉琪",
+    "fsinger|黃玠瑋"
+  ]
+}
