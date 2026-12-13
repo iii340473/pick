@@ -27,12 +27,21 @@ with sync_playwright() as runner:
     page.locator(".brand").click()
 
     def generate():
+        before = page.evaluate("localStorage.getItem('pick-smart-engine-v1')")
         page.locator(".landingactions [data-smart]").click()
+        expect(page.locator("#modalbody select")).to_have_count(2)
+        expect(page.get_by_label("類型", exact=True)).to_be_visible()
+        expect(page.get_by_label("主題", exact=True)).to_be_visible()
+        expect(page.locator("#smart-draft, #smart-mode")).to_have_count(0)
+        expect(page.locator("#modalbody .actions button")).to_have_count(1)
         page.locator("#smart-category").select_option("美食")
         page.locator("#smart-group").select_option("hotpot")
-        expect(page.locator("#smart-draft .chatoptions span")).to_have_count(16)
-        page.locator("#smart-apply").click()
+        assert page.evaluate("localStorage.getItem('pick-smart-engine-v1')") == before
+        page.get_by_role("button", name="生成題庫").click()
         expect(page.locator("[data-slot]")).to_have_count(16)
+        assert page.evaluate("edit.topic.category") == "美食"
+        assert page.evaluate("edit.topic.id").startswith("smart-hotpot-")
+        assert page.evaluate("localStorage.getItem('pick-smart-engine-v1')") != before
 
     generate()
     first_id = page.evaluate("edit.topic.id")
@@ -59,7 +68,8 @@ with sync_playwright() as runner:
     page.locator(".brand").click()
     page.locator(".landingactions [onclick='newTopic()']").click()
     page.locator("[onclick=\"pickSmartOpen('create')\"]").click()
-    page.locator("#smart-apply").click()
+    expect(page.locator("#modalbody select")).to_have_count(2)
+    page.get_by_role("button", name="生成題庫").click()
     assert page.locator("#newtitle").input_value()
     assert len(page.locator("#newopts").input_value().splitlines()) == 16
     assert not errors, errors
