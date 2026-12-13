@@ -1,0 +1,55 @@
+{
+  "baseArtifact": 16682927361,
+  "method": "Mapped only previously missing exact portraits. Used Wikidata P18 and verified Wikimedia Commons person categories to find candidates; checked exact Commons file, creator/license/revision and depicted subject, and decoded the final URL. Wikidata is a discovery aid, not rights evidence.",
+  "approvals": {
+    "female|短今": {
+      "source": "https://commons.wikimedia.org/wiki/File:SammieSamsung.jpeg",
+      "revision": 1313562452,
+      "sha1": "88a2aea4d102f57a9e4aa18939fe82eaa92884cc",
+      "evidence": "own_work",
+      "wikidata": "Q67935184"
+    },
+    "female|戴愛玲": {
+      "source": "https://commons.wikimedia.org/wiki/File:SonyFair2008_Day11_LuckyDraw_Ailing_Tai.jpg",
+      "revision": 1249980580,
+      "sha1": "3ae8579ef01e388e506434c93bee99fc1e2cebe7",
+      "evidence": "own_work",
+      "wikidata": "Q8947186"
+    },
+    "fsinger|戴愛玲": {
+      "source": "https://commons.wikimedia.org/wiki/File:SonyFair2008_Day11_LuckyDraw_Ailing_Tai.jpg",
+      "revision": 1249980580,
+      "sha1": "3ae8579ef01e388e506434c93bee99fc1e2cebe7",
+      "evidence": "own_work",
+      "wikidata": "Q8947186"
+    },
+    "msinger|zico": {
+      "source": "https://commons.wikimedia.org/wiki/File:Zico_2017_Monster_5_(cropped).jpg",
+      "revision": 1314445708,
+      "sha1": "c1f394866b78eed216ff2055694370104c3f664c",
+      "evidence": "own_work",
+      "wikidata": "Q7696122"
+    },
+    "fsinger|黃小琥": {
+      "source": "https://commons.wikimedia.org/wiki/File:2009_Anlene_Health_Day_Tiger_Huang.jpg",
+      "revision": 1256296864,
+      "sha1": "8772a058401f5cca018f5d5decef95e316e0393b",
+      "evidence": "own_work",
+      "wikidata": "Q8968059"
+    },
+    "fsinger|詹雅雯": {
+      "source": "https://commons.wikimedia.org/wiki/File:%E5%8F%B0%E8%AA%9E%E6%96%B0%E6%B5%AA%E6%BD%AE_%E8%A9%B9%E9%9B%85%E9%9B%AF_20150111.jpg",
+      "revision": 1305508634,
+      "sha1": "bb89e2eba21079f14d2ab57a62f385517d4bcfef",
+      "evidence": "own_work",
+      "wikidata": "Q9343209"
+    },
+    "female|濱邊美波": {
+      "source": "https://commons.wikimedia.org/wiki/File:%E6%B5%9C%E8%BE%BA%E7%BE%8E%E6%B3%A2_2019%E5%B9%B4%E9%87%91%E6%B2%A2%E3%83%9E%E3%83%A9%E3%82%BD%E3%83%B3_(cropped).jpg",
+      "revision": 953737470,
+      "sha1": "f8976b839a145c87b55cd225ec4db59b850e67cb",
+      "evidence": "own_work",
+      "wikidata": "Q11284289"
+    }
+  }
+}
