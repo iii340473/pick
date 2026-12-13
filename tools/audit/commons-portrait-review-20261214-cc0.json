@@ -1,0 +1,54 @@
+{
+  "baseArtifact": 16702520059,
+  "method": "CC0 metadata was normalized from the exact Commons file only after verifying the original photographer’s published declaration or dated Commons Flickr review. Each candidate was visually and digitally verified, with photographer attribution preserved.",
+  "approvals": {
+    "male|劉宇寧": {
+      "source": "https://commons.wikimedia.org/wiki/File:Liu%20Yuning%20%E5%88%98%E5%AE%87%E5%AE%81%20COSMO%20%E5%BA%86%E5%85%B8%E6%B4%BB%E5%8A%A8%201.jpg",
+      "revision": 902881562,
+      "sha1": "218f92cee2fb572dd9c49e2c9d07e9e7bcd67bc3",
+      "evidence": "Flickr image and CC0 verified by Commons"
+    },
+    "msinger|劉宇寧": {
+      "source": "https://commons.wikimedia.org/wiki/File:Liu%20Yuning%20%E5%88%98%E5%AE%87%E5%AE%81%20COSMO%20%E5%BA%86%E5%85%B8%E6%B4%BB%E5%8A%A8%201.jpg",
+      "revision": 902881562,
+      "sha1": "218f92cee2fb572dd9c49e2c9d07e9e7bcd67bc3",
+      "evidence": "Flickr image and CC0 verified by Commons"
+    },
+    "male|黃健瑋": {
+      "source": "https://commons.wikimedia.org/wiki/File:Huang_Jian-wei.jpg",
+      "revision": 1304610581,
+      "sha1": "e6f96b5aad65cfef76054ca2263c47e17f831fe6",
+      "evidence": "photographer’s own work and CC0 declaration"
+    },
+    "female|瑪格・羅比": {
+      "source": "https://commons.wikimedia.org/wiki/File:Margot%20Robbie%20at%20the%20Paris%20premiere%20of%20%22Wuthering%20Heights%22.jpg",
+      "revision": 1306033756,
+      "sha1": "f086daea4833840ce829baadc4480bb0c0065c7e",
+      "evidence": "photographer’s own work and CC0 declaration"
+    },
+    "female|巫苡萱": {
+      "source": "https://commons.wikimedia.org/wiki/File:DSC_7026-2-Edit.jpg",
+      "revision": 1161963766,
+      "sha1": "3a937d7c6507ede4534f3c976492f9e398c16fca",
+      "evidence": "photographer’s own work and CC0 declaration"
+    },
+    "fsinger|張惠妹": {
+      "source": "https://commons.wikimedia.org/wiki/File:ASMR_TOUR_IN_Zhengzhou_(cropped).jpg",
+      "revision": 995329998,
+      "sha1": "f301221045662911b687595e5b1449ee0776287e",
+      "evidence": "photographer’s own work and CC0 declaration"
+    },
+    "fsinger|陳慧琳": {
+      "source": "https://commons.wikimedia.org/wiki/File:Kelly%20Chen%2020260228.jpg",
+      "revision": 1192260014,
+      "sha1": "ba11dabe6562dc84827cb6d7242124aa1bf4e036",
+      "evidence": "photographer’s own work and CC0 declaration"
+    },
+    "fsinger|謝安琪": {
+      "source": "https://commons.wikimedia.org/wiki/File:Kay%20Tse%2020100911.JPG",
+      "revision": 1264472861,
+      "sha1": "4241b841428f1d71fcc9d4b43d048813fe25dc93",
+      "evidence": "photographer’s own work and CC0 declaration"
+    }
+  }
+}
