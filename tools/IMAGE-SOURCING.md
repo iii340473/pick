@@ -7,3 +7,5 @@
 - Test offline using the previous audit image map and `python -m unittest discover -s tools -p 'test_*.py'`.
 
 Some songs with no cleared cover have an original, locally rendered illustration in the app. It is labeled 原創插圖, never classified as an official album cover, and does not change the external-URL count or the image publication gate. The audit includes a separate `original-song-art-coverage.json` report.
+
+Production Pages has two independent gates, verified image coverage and exact source review. It is not a preview host. The image audit artifact reports pending rows under `rights-pending.csv`. Add proven portraits to the existing curated manifest. Only add other art to `reviewed-media.json` after checking the exact image, creator, license and public evidence that this reuse is permitted; the approval matches the live catalog record and invalidates if URL, source or attribution changes. Audit reports, including any unresolved source links, are excluded from the production package.
