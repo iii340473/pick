@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Check fixed URL availability without saving image files; never equate HTTP success with visual or rights approval."""
 import argparse, csv, json, os, re, time
-from collections import Counter, defaultdict
+from collections import defaultdict
+from email.utils import parsedate_to_datetime
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import urlparse
@@ -20,40 +21,69 @@ class Redirects(HTTPRedirectHandler):
   return super().redirect_request(req,fp,code,msg,headers,newurl)
 def signature(b):
  return b.startswith(b'\xff\xd8\xff') or b.startswith(b'\x89PNG\r\n\x1a\n') or b.startswith((b'GIF87a',b'GIF89a')) or (b[:4]==b'RIFF' and b[8:12]==b'WEBP') or (b[4:8]==b'ftyp' and b[8:12] in (b'avif',b'heic'))
-def probe(url):
- if not allowed(url):return 'invalid_url'
+def provider(url):
+ h=urlparse(url).hostname
+ # The two delivery domains share Wikimedia infrastructure.
+ return 'wikimedia' if h in ('upload.wikimedia.org','thumb.wikimedia.org') else h
+
+def retry_seconds(header,now=None):
+ if not header:return 3
+ try:
+  if header.strip().isdigit():wait=int(header)
+  else:wait=parsedate_to_datetime(header).timestamp()-(time.time() if now is None else now)
+  return max(3,wait)
+ except (ValueError,TypeError,OverflowError,OSError):
+  return 3
+
+def probe_once(url):
+ if not allowed(url):return 'invalid_url',0
  opener=build_opener(Redirects())
- for attempt in range(2):
-  try:
-   req=Request(url,headers={'User-Agent':'PICKImageIndex/1.6 (+https://github.com/'+os.getenv('GITHUB_REPOSITORY','')+')','Range':'bytes=0-63','Accept':'image/*'})
-   with opener.open(req,timeout=12) as res:
-    kind=res.headers.get_content_type();b=res.read(64)
-    if res.status in (200,206) and kind.startswith('image/') and signature(b):return 'image_response_ok'
-    return 'not_image_response'
-  except HTTPError as e:
-   if e.code not in (429,500,502,503,504):return 'http_'+str(e.code)
-   time.sleep(2+attempt*3)
-   error='http_'+str(e.code)
-  except Exception as e:
-   error='network_'+type(e).__name__
-   time.sleep(1)
- return error
+ try:
+  req=Request(url,headers={'User-Agent':'PICKImageIndex/1.6 (+https://github.com/'+os.getenv('GITHUB_REPOSITORY','')+')','Range':'bytes=0-63','Accept':'image/*'})
+  with opener.open(req,timeout=12) as res:
+   kind=res.headers.get_content_type();b=res.read(64)
+   if res.status in (200,206) and kind.startswith('image/') and signature(b):return 'image_response_ok',0
+   return 'not_image_response',0
+ except HTTPError as e:
+  return 'http_'+str(e.code),retry_seconds(e.headers.get('Retry-After') if e.headers else None) if e.code==429 else 0
+ except Exception as e:
+  return 'network_'+type(e).__name__,0
+
+def live_batch(group,check=probe_once,pause=time.sleep):
+ result={}
+ deferred=[]
+ def check_with_spacing(url):
+  status,delay=check(url)
+  if status!='http_429':pause(.4)
+  elif delay<=60:pause(delay)
+  return status,delay
+ for i,url in enumerate(group):
+  status,delay=check_with_spacing(url)
+  if status=='http_429' and delay>60:
+   # Respect a long Retry-After without tying up the whole build or marking a URL as verified.
+   result[url]=status
+   result.update({u:'deferred_provider_cooldown' for u in group[i+1:]})
+   return result
+  if status=='http_429' or status in ('http_500','http_502','http_503','http_504') or status.startswith('network_'):
+   deferred.append(url)
+  result[url]=status
+ # Revisit each transient failure at most once, after the provider has had time to recover.
+ for url in deferred:
+  status,delay=check_with_spacing(url)
+  result[url]=status
+  if status=='http_429' and delay>60:break
+ return result
 
 def report(path,live=False):
  p=Path(path);d=json.loads(p.read_text(encoding='utf-8'));entries=d['entries'];assert len(entries)==1591
  urls=list(dict.fromkeys(e['url'] for e in entries.values() if e.get('url')))
  checked={}
  if live:
-  # Rate limit per host; do not hammer public image servers.
+  # Serialize each provider; only independent providers run in parallel.
   byhost=defaultdict(list)
-  for u in urls:byhost[urlparse(u).hostname].append(u)
-  def batch(group):
-   result={}
-   for u in group:
-    result[u]=probe(u);time.sleep(.4)
-   return result
+  for u in urls:byhost[provider(u)].append(u)
   with ThreadPoolExecutor(max_workers=4) as ex:
-   for result in ex.map(batch,byhost.values()):checked.update(result)
+   for result in ex.map(live_batch,byhost.values()):checked.update(result)
  for e in entries.values():
   if e.get('url'):
    if live:e['http_check']=checked[e['url']]
