@@ -1,0 +1,91 @@
+{
+  "baseArtifact": 16678440106,
+  "baseIncludes": "replayed prior batch #14",
+  "method": "Original catalog options previously had no delivery URL. Matched exact Commons file and author/license/revision, decoded final public image and reviewed the visual subject.",
+  "approvals": {
+    "male|成毅": {
+      "source": "https://commons.wikimedia.org/wiki/File:Cheng_Yi_actor.jpg",
+      "revision": 1021795266,
+      "sha1": "8cfb2aa2e254d632ac7e7cd1312d7fa7829951d0",
+      "evidence": "own_work"
+    },
+    "male|目黑蓮": {
+      "source": "https://commons.wikimedia.org/wiki/File:Ren_Meguro_Snow_Man.jpg",
+      "revision": 1195767951,
+      "sha1": "49534c6d3d4264bb92de168ce7d234b0d8460858",
+      "evidence": "own_work"
+    },
+    "male|李國毅": {
+      "source": "https://commons.wikimedia.org/wiki/File:2008TIBE_Day2_Hall2_MightyMedia_Honey_and_Clover_Signing_LegoLi.jpg",
+      "revision": 1249408087,
+      "sha1": "27b0f787524dda36e09c26077672caa211b76456",
+      "evidence": "own_work"
+    },
+    "male|巫建和": {
+      "source": "https://commons.wikimedia.org/wiki/File:%E5%B7%AB%E5%BB%BA%E5%92%8C_%E6%88%90%E5%8A%9F%E8%A3%9C%E7%BF%92%E7%8F%AD%E9%A6%96%E6%98%A0%E5%85%B8%E7%A6%AE.jpg",
+      "revision": 868061190,
+      "sha1": "db38b894a3d153dbdf068b90963beb8383f98d06",
+      "evidence": "own_work"
+    },
+    "male|蔡昌憲": {
+      "source": "https://commons.wikimedia.org/wiki/File:%E8%94%A1%E6%98%8C%E6%86%B2_20140928.jpg",
+      "revision": 1137575361,
+      "sha1": "643237d8af0990b291f210863da8c6b0974ce8f9",
+      "evidence": "own_work"
+    },
+    "female|黃薇渟": {
+      "source": "https://commons.wikimedia.org/wiki/File:Weiting0810.jpeg",
+      "revision": 914527966,
+      "sha1": "5ef23a41828cd3ff58545f4f581f0c61b2cef69e",
+      "evidence": "own_work"
+    },
+    "female|莫允雯": {
+      "source": "https://commons.wikimedia.org/wiki/File:Christina_%E8%8E%AB%E5%85%81%E9%9B%AF.jpg",
+      "revision": 1124290207,
+      "sha1": "4923e99030f0bf947d437db96a84a6fea5f2ad77",
+      "evidence": "own_work"
+    },
+    "female|房思瑜": {
+      "source": "https://commons.wikimedia.org/wiki/File:Serena_Fang%2C_Lowe_Alpine_Silvermark%2C_20171028.jpg",
+      "revision": 1008660724,
+      "sha1": "08e983ce0bd785596962d14cb073ca5cbeb78218",
+      "evidence": "reviewed_source"
+    },
+    "msinger|黃義達": {
+      "source": "https://commons.wikimedia.org/wiki/File:SonyFair2008_Day11_MiniConcert_YiDA_Huang.jpg",
+      "revision": 1270962521,
+      "sha1": "c36f7bbbf6b3c63111d63b1bac32d06189f321fa",
+      "evidence": "own_work"
+    },
+    "msinger|王傑": {
+      "source": "https://commons.wikimedia.org/wiki/File:DaveWang.png",
+      "revision": 1165768032,
+      "sha1": "2023b2d0d78954f1460253f38b4b10679c89615e",
+      "evidence": "own_work"
+    },
+    "male|明道": {
+      "source": "https://commons.wikimedia.org/wiki/File:Ming_Dao_in_Guangzhou_20100123.gif",
+      "revision": 1135870685,
+      "sha1": "9b678f6f556caf4ade88d9b471c186804c2c5b3d",
+      "evidence": "own_work"
+    },
+    "female|楊穎": {
+      "source": "https://commons.wikimedia.org/wiki/File:Angelababy_in_2014_crop2.jpg",
+      "revision": 849097514,
+      "sha1": "e0e90a2528c50a6f6fa347e493024284b4ab955d",
+      "evidence": "own_work"
+    },
+    "female|黃暐婷": {
+      "source": "https://commons.wikimedia.org/wiki/File:2007TaipeiITMonth_ChineseGamer_HeiSeHuiMeiMei_AppleHuang.jpg",
+      "revision": 1248951728,
+      "sha1": "3fc8a05438c45b7a3fc383167014906e74f6c7ee",
+      "evidence": "own_work"
+    },
+    "fsinger|julia 吳卓源": {
+      "source": "https://commons.wikimedia.org/wiki/File:Julia_Wu.jpg",
+      "revision": 1150168534,
+      "sha1": "4b697bce4d4d5c65fd27065ca9da6cec7344854d",
+      "evidence": "own_work"
+    }
+  }
+}
