@@ -14,14 +14,13 @@ on:
       - 'tools/audit/**'
       - 'tools/test_curated_portraits.py'
       - 'tools/validate_image_map.py'
+      - 'tools/review_image_release.py'
+      - 'tools/reviewed-media.json'
+      - 'tools/test_review_image_release.py'
   workflow_dispatch:
     inputs:
       deploy_site:
-        description: "Deploy site (requires complete image checks unless preview is explicitly enabled)"
-        type: boolean
-        default: false
-      allow_preview_deployment:
-        description: "Allow preview deployment with missing or unverified images (uses existing fallbacks)"
+        description: "Publish to the production site after complete link and source checks"
         type: boolean
         default: false
 permissions:
@@ -62,6 +61,7 @@ jobs:
           python3 tools/validate_image_map.py _site/image-map.json --live
           node tools/smart-image-coverage.mjs _site/image-map.json _site/smart-image-coverage.json
           node tools/song-art-coverage.mjs _site/image-map.json _site/original-song-art-coverage.json
+          python3 tools/review_image_release.py _site/image-map.json
           cp _site/image-map.json .pick-cache/image-map.json
           sed -i "s/v17.1.1-smart/v17.${GITHUB_RUN_ID}.${GITHUB_RUN_ATTEMPT}-smart/g" _site/sw.js
       - name: Upload URL index and audit report
@@ -77,16 +77,14 @@ jobs:
             _site/unverified-images.csv
             _site/smart-image-coverage.json
             _site/original-song-art-coverage.json
+            _site/rights-summary.json
+            _site/rights-pending.csv
           if-no-files-found: warn
-      - name: Remove internal Smart Engine report before packaging Pages
-        run: rm -f _site/smart-image-coverage.json _site/original-song-art-coverage.json
-      - name: Require complete image responses before release
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy_site == true && inputs.allow_preview_deployment != true }}
-        run: |
-          python3 -c 'import json; d=json.load(open("_site/coverage.json")); print(d); assert d["all_url_checks_passed"], "Image coverage incomplete. Inspect PICK-image-index artifact."'
-      - name: Mark opt-in preview deployment
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy_site == true && inputs.allow_preview_deployment == true }}
-        run: echo 'Preview only - missing/unverified images and rights review may remain.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Remove internal reports before packaging Pages
+        run: rm -f _site/smart-image-coverage.json _site/original-song-art-coverage.json _site/rights-summary.json _site/rights-pending.csv
+      - name: Require complete image responses and exact source review before release
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy_site == true }}
+        run: python3 tools/review_image_release.py --require-release _site/image-map.json
       - uses: actions/configure-pages@v5
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy_site == true }}
       - uses: actions/upload-pages-artifact@v3
