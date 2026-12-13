@@ -68,5 +68,47 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "credit": "Georges Biard",
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Chang_Chen_Cannes_2018.jpg/500px-Chang_Chen_Cannes_2018.jpg"
+  },
+  "female|林心如": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Ruby_Lin_1976.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ruby%20Lin%201976.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "Rmadhr2"
+  },
+  "fsinger|陳綺貞": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Cheer_Chen_%282014%2C_cropped%29.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cheer%20Chen%20%282014%2C%20cropped%29.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Imustak"
+  },
+  "male|張軒睿": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/%E5%BC%B5%E8%BB%92%E7%9D%BF.png/500px-%E5%BC%B5%E8%BB%92%E7%9D%BF.png",
+    "source": "https://commons.wikimedia.org/wiki/File:%E5%BC%B5%E8%BB%92%E7%9D%BF.png",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "credit": "PlayIN"
+  },
+  "female|王淨": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Gingle_Wang_20220611.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Gingle%20Wang%2020220611.jpg",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "credit": "PlayIN"
+  },
+  "female|徐若瑄": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/2023_Vivian_Hsu_portrait.jpg/500px-2023_Vivian_Hsu_portrait.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:2023%20Vivian%20Hsu%20portrait.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "威威巖娛樂製作股份有限公司"
+  },
+  "fsinger|徐若瑄": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/2023_Vivian_Hsu_portrait.jpg/500px-2023_Vivian_Hsu_portrait.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:2023%20Vivian%20Hsu%20portrait.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "威威巖娛樂製作股份有限公司"
   }
 }

@@ -1,0 +1,313 @@
+{
+  "scope": "Smart Engine added groups only; counts are per-group option slots, excluding generic fallback art and old catalog presets",
+  "options": 912,
+  "exactCompatibleNative": 31,
+  "exactCompatibleRemoteChecked": 0,
+  "withoutExactCompatibleCatalogMedia": 881,
+  "groups": [
+    {
+      "id": "drinks",
+      "category": "美食",
+      "options": 24,
+      "exactCompatibleNative": 1,
+      "exactCompatibleRemoteChecked": 0,
+      "withoutExactCompatibleCatalogMedia": 23
+    },
+    {
+      "id": "dessert",
+      "category": "美食",
+      "options": 24,
+      "exactCompatibleNative": 10,
+      "exactCompatibleRemoteChecked": 0,
+      "withoutExactCompatibleCatalogMedia": 14
+    },
+    {
+      "id": "breakfast",
+      "category": "美食",
+      "options": 24,
+      "exactCompatibleNative": 8,
+      "exactCompatibleRemoteChecked": 0,
+      "withoutExactCompatibleCatalogMedia": 16
+    },
+    {
+      "id": "taiwanfood",
+      "category": "美食",
+      "options": 24,
+      "exactCompatibleNative": 12,
+      "exactCompatibleRemoteChecked": 0,
+      "withoutExactCompatibleCatalogMedia": 12
+    },
+    {
+      "id": "fruit",
+      "category": "美食",
+      "options": 24,
+      "exactCompatibleNative": 0,
+      "exactCompatibleRemoteChecked": 0,
+      "withoutExactCompatibleCatalogMedia": 24
+    },
+    {
+      "id": "japan",
+      "category": "旅行",
+      "options": 24,
+      "exactCompatibleNative": 0,
+      "exactCompatibleRemoteChecked": 0,
+      "withoutExactCompatibleCatalogMedia": 24
+    },
+    {
+      "id": "taiwantrip",
+      "category": "旅行",
+      "options": 24,
+      "exactCompatibleNative": 0,
+      "exactCompatibleRemoteChecked": 0,
+      "withoutExactCompatibleCatalogMedia": 24
+    },
+    {
+      "id": "worldcity",
+      "category": "旅行",
+      "options": 24,
+      "exactCompatibleNative": 0,
+      "exactCompatibleRemoteChecked": 0,
+      "withoutExactCompatibleCatalogMedia": 24
+    },
+    {
+      "id": "travelstyle",
+      "category": "旅行",
+      "options": 24,
+      "exactCompatibleNative": 0,
+      "exactCompatibleRemoteChecked": 0,
+      "withoutExactCompatibleCatalogMedia": 24
+    },
+    {
+      "id": "landscape",
+      "category": "旅行",
+      "options": 24,
+      "exactCompatibleNative": 0,
+      "exactCompatibleRemoteChecked": 0,
+      "withoutExactCompatibleCatalogMedia": 24
+    },
+    {
+      "id": "pets",
+      "category": "生活",
+      "options": 24,
+      "exactCompatibleNative": 0,
+      "exactCompatibleRemoteChecked": 0,
+      "withoutExactCompatibleCatalogMedia": 24
+    },
+    {
+      "id": "weekend",
+      "category": "生活",
+      "options": 24,
+      "exactCompatibleNative": 0,
+      "exactCompatibleRemoteChecked": 0,
+      "withoutExactCompatibleCatalogMedia": 24
+    },
+    {
+      "id": "home",
+      "category": "生活",
+      "options": 24,
+      "exactCompatibleNative": 0,
+      "exactCompatibleRemoteChecked": 0,
+      "withoutExactCompatibleCatalogMedia": 24
+    },
+    {
+      "id": "hobbies",
+      "category": "生活",
+      "options": 24,
+      "exactCompatibleNative": 0,
+      "exactCompatibleRemoteChecked": 0,
+      "withoutExactCompatibleCatalogMedia": 24
+    },
+    {
+      "id": "clothing",
+      "category": "生活",
+      "options": 24,
+      "exactCompatibleNative": 0,
+      "exactCompatibleRemoteChecked": 0,
+      "withoutExactCompatibleCatalogMedia": 24
+    },
+    {
+      "id": "design",
+      "category": "生活",
+      "options": 24,
+      "exactCompatibleNative": 0,
+      "exactCompatibleRemoteChecked": 0,
+      "withoutExactCompatibleCatalogMedia": 24
+    },
+    {
+      "id": "movie",
+      "category": "娛樂",
+      "options": 24,
+      "exactCompatibleNative": 0,
+      "exactCompatibleRemoteChecked": 0,
+      "withoutExactCompatibleCatalogMedia": 24
+    },
+    {
+      "id": "games",
+      "category": "娛樂",
+      "options": 24,
+      "exactCompatibleNative": 0,
+      "exactCompatibleRemoteChecked": 0,
+      "withoutExactCompatibleCatalogMedia": 24
+    },
+    {
+      "id": "music",
+      "category": "娛樂",
+      "options": 24,
+      "exactCompatibleNative": 0,
+      "exactCompatibleRemoteChecked": 0,
+      "withoutExactCompatibleCatalogMedia": 24
+    },
+    {
+      "id": "sports",
+      "category": "娛樂",
+      "options": 24,
+      "exactCompatibleNative": 0,
+      "exactCompatibleRemoteChecked": 0,
+      "withoutExactCompatibleCatalogMedia": 24
+    },
+    {
+      "id": "superpower",
+      "category": "想像",
+      "options": 24,
+      "exactCompatibleNative": 0,
+      "exactCompatibleRemoteChecked": 0,
+      "withoutExactCompatibleCatalogMedia": 24
+    },
+    {
+      "id": "fantasy",
+      "category": "想像",
+      "options": 24,
+      "exactCompatibleNative": 0,
+      "exactCompatibleRemoteChecked": 0,
+      "withoutExactCompatibleCatalogMedia": 24
+    },
+    {
+      "id": "futuretech",
+      "category": "想像",
+      "options": 24,
+      "exactCompatibleNative": 0,
+      "exactCompatibleRemoteChecked": 0,
+      "withoutExactCompatibleCatalogMedia": 24
+    },
+    {
+      "id": "dreamjob",
+      "category": "想像",
+      "options": 24,
+      "exactCompatibleNative": 0,
+      "exactCompatibleRemoteChecked": 0,
+      "withoutExactCompatibleCatalogMedia": 24
+    },
+    {
+      "id": "lifevalues",
+      "category": "人生",
+      "options": 24,
+      "exactCompatibleNative": 0,
+      "exactCompatibleRemoteChecked": 0,
+      "withoutExactCompatibleCatalogMedia": 24
+    },
+    {
+      "id": "relationship",
+      "category": "人生",
+      "options": 24,
+      "exactCompatibleNative": 0,
+      "exactCompatibleRemoteChecked": 0,
+      "withoutExactCompatibleCatalogMedia": 24
+    },
+    {
+      "id": "skills",
+      "category": "人生",
+      "options": 24,
+      "exactCompatibleNative": 0,
+      "exactCompatibleRemoteChecked": 0,
+      "withoutExactCompatibleCatalogMedia": 24
+    },
+    {
+      "id": "gifts",
+      "category": "生活",
+      "options": 24,
+      "exactCompatibleNative": 0,
+      "exactCompatibleRemoteChecked": 0,
+      "withoutExactCompatibleCatalogMedia": 24
+    },
+    {
+      "id": "nature",
+      "category": "生活",
+      "options": 24,
+      "exactCompatibleNative": 0,
+      "exactCompatibleRemoteChecked": 0,
+      "withoutExactCompatibleCatalogMedia": 24
+    },
+    {
+      "id": "boardgame",
+      "category": "娛樂",
+      "options": 24,
+      "exactCompatibleNative": 0,
+      "exactCompatibleRemoteChecked": 0,
+      "withoutExactCompatibleCatalogMedia": 24
+    },
+    {
+      "id": "hotpot",
+      "category": "美食",
+      "options": 24,
+      "exactCompatibleNative": 0,
+      "exactCompatibleRemoteChecked": 0,
+      "withoutExactCompatibleCatalogMedia": 24
+    },
+    {
+      "id": "rainyday",
+      "category": "生活",
+      "options": 24,
+      "exactCompatibleNative": 0,
+      "exactCompatibleRemoteChecked": 0,
+      "withoutExactCompatibleCatalogMedia": 24
+    },
+    {
+      "id": "railtrip",
+      "category": "旅行",
+      "options": 24,
+      "exactCompatibleNative": 0,
+      "exactCompatibleRemoteChecked": 0,
+      "withoutExactCompatibleCatalogMedia": 24
+    },
+    {
+      "id": "festival",
+      "category": "娛樂",
+      "options": 24,
+      "exactCompatibleNative": 0,
+      "exactCompatibleRemoteChecked": 0,
+      "withoutExactCompatibleCatalogMedia": 24
+    },
+    {
+      "id": "clothingdetail",
+      "category": "生活",
+      "options": 24,
+      "exactCompatibleNative": 0,
+      "exactCompatibleRemoteChecked": 0,
+      "withoutExactCompatibleCatalogMedia": 24
+    },
+    {
+      "id": "cozyroom",
+      "category": "生活",
+      "options": 24,
+      "exactCompatibleNative": 0,
+      "exactCompatibleRemoteChecked": 0,
+      "withoutExactCompatibleCatalogMedia": 24
+    },
+    {
+      "id": "timecapsule",
+      "category": "想像",
+      "options": 24,
+      "exactCompatibleNative": 0,
+      "exactCompatibleRemoteChecked": 0,
+      "withoutExactCompatibleCatalogMedia": 24
+    },
+    {
+      "id": "coffeeshop",
+      "category": "美食",
+      "options": 24,
+      "exactCompatibleNative": 0,
+      "exactCompatibleRemoteChecked": 0,
+      "withoutExactCompatibleCatalogMedia": 24
+    }
+  ]
+}

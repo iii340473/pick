@@ -1,0 +1,15 @@
+{
+  "source_workflow_run": 49040518423,
+  "source_artifact": 16645990535,
+  "archive_sha256": "5f6de94e43104ca0b73e46afc877fe561e5ed7c02d08627d9eebc8a6877878b3",
+  "total": 1591,
+  "remote_url_count": 974,
+  "unique_remote_urls": 691,
+  "native_art_count": 298,
+  "missing_count": 319,
+  "http_image_ok_count": 972,
+  "http_unverified_or_failed_count": 2,
+  "all_urls_present": false,
+  "all_url_checks_passed": false,
+  "visual_and_rights_review_complete": false
+}
