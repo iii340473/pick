@@ -9,6 +9,8 @@ on:
       - 'tools/restore_image_audit.py'
       - 'tools/test_restore_image_audit.py'
       - 'tools/smart-image-coverage.mjs'
+      - 'tools/song-art-coverage.mjs'
+      - 'smart-engine.js'
       - 'tools/audit/**'
       - 'tools/test_curated_portraits.py'
       - 'tools/validate_image_map.py'
@@ -58,9 +60,10 @@ jobs:
           cp -r icons _site/
           python3 tools/build_image_map.py --previous .pick-cache/image-map.json --output _site/image-map.json
           python3 tools/validate_image_map.py _site/image-map.json --live
-          node tools/smart-image-coverage.mjs _site/image-map.json /tmp/pick-smart-image-coverage.json
+          node tools/smart-image-coverage.mjs _site/image-map.json _site/smart-image-coverage.json
+          node tools/song-art-coverage.mjs _site/image-map.json _site/original-song-art-coverage.json
           cp _site/image-map.json .pick-cache/image-map.json
-          sed -i "s/v17.1.0-smart/v17.${GITHUB_RUN_ID}.${GITHUB_RUN_ATTEMPT}-smart/g" _site/sw.js
+          sed -i "s/v17.1.1-smart/v17.${GITHUB_RUN_ID}.${GITHUB_RUN_ATTEMPT}-smart/g" _site/sw.js
       - name: Upload URL index and audit report
         if: always()
         uses: actions/upload-artifact@v4
@@ -72,8 +75,11 @@ jobs:
             _site/coverage.json
             _site/missing-images.csv
             _site/unverified-images.csv
-            /tmp/pick-smart-image-coverage.json
+            _site/smart-image-coverage.json
+            _site/original-song-art-coverage.json
           if-no-files-found: warn
+      - name: Remove internal Smart Engine report before packaging Pages
+        run: rm -f _site/smart-image-coverage.json _site/original-song-art-coverage.json
       - name: Require complete image responses before release
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy_site == true && inputs.allow_preview_deployment != true }}
         run: |

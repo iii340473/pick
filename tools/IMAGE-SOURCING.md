@@ -5,3 +5,5 @@
 - A successful network response is not a rights review. Do not classify MusicBrainz/Cover Art Archive covers or anime promotional artwork as openly licensed merely because a link is reachable. Keep such links as discovery candidates until a reuse basis is confirmed. If no cleared image exists, keep the fallback labeled and do not count it as a verified portrait, cover or poster.
 - File names, creator and license are tracked separately from the HTTP audit. Track mapped images, decodable/valid responses, and rights review independently. This portrait batch does not authorize a production deploy.
 - Test offline using the previous audit image map and `python -m unittest discover -s tools -p 'test_*.py'`.
+
+Some songs with no cleared cover have an original, locally rendered illustration in the app. It is labeled 原創插圖, never classified as an official album cover, and does not change the external-URL count or the image publication gate. The audit includes a separate `original-song-art-coverage.json` report.

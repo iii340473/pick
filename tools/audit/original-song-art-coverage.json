@@ -1,0 +1,63 @@
+{
+  "dedicatedOriginalSongArtwork": 8,
+  "withNoOfficialCoverUrl": 8,
+  "scope": "Explicitly labeled original illustrations, counted separately from official cover URLs",
+  "cards": [
+    {
+      "id": "jay-018",
+      "topic": "jay",
+      "title": "發如雪",
+      "originalArt": true,
+      "officialCoverMissing": true
+    },
+    {
+      "id": "jay-030",
+      "topic": "jay",
+      "title": "軌跡",
+      "originalArt": true,
+      "officialCoverMissing": true
+    },
+    {
+      "id": "jay-106",
+      "topic": "jay",
+      "title": "我落淚 情緒零碎",
+      "originalArt": true,
+      "officialCoverMissing": true
+    },
+    {
+      "id": "jay-147",
+      "topic": "jay",
+      "title": "當年勇",
+      "originalArt": true,
+      "officialCoverMissing": true
+    },
+    {
+      "id": "jolin-121",
+      "topic": "jolin",
+      "title": "Stars Align",
+      "originalArt": true,
+      "officialCoverMissing": true
+    },
+    {
+      "id": "jolin-124",
+      "topic": "jolin",
+      "title": "海市蜃樓",
+      "originalArt": true,
+      "officialCoverMissing": true
+    },
+    {
+      "id": "alin-041",
+      "topic": "alin",
+      "title": "海洋之心",
+      "originalArt": true,
+      "officialCoverMissing": true
+    },
+    {
+      "id": "alin-061",
+      "topic": "alin",
+      "title": "月亮代表我的心",
+      "originalArt": true,
+      "officialCoverMissing": true
+    }
+  ]
+}

@@ -53,8 +53,35 @@
   if(g.category==="美食"){const key=matchKey(value);return catalogRows.find(r=>r.t.id==="food"&&r.key===key)||null;}
   return null;
  };
+ // Original illustrations inspired by song titles, never replicas of album art.
+ const originalSongArt={
+  jay:{
+   "發如雪":["#152740","#deefff","<path fill='#6582a8' d='M0 84 34 43l20 26 20-34 46 49v36H0Z'/><path fill='#e7f4ff' d='m20 60 14-17 16 22-16-6-6 6zm40-7 14-18 18 22-16-4-6 4z'/><g fill='#fff'><circle cx='15' cy='28' r='2'/><circle cx='89' cy='21' r='3'/><circle cx='54' cy='33' r='2'/><circle cx='104' cy='57' r='3'/><circle cx='37' cy='74' r='2'/></g>"],
+   "軌跡":["#251942","#f1c1ff","<ellipse cx='60' cy='50' rx='47' ry='23' transform='rotate(-24 60 50)' fill='none' stroke='#a884da' stroke-width='3'/><ellipse cx='60' cy='51' rx='45' ry='13' transform='rotate(20 60 51)' fill='none' stroke='#fc93bb' stroke-width='2'/><circle cx='65' cy='50' r='13' fill='#dac4ff'/><circle cx='20' cy='62' r='4' fill='#fff'/><circle cx='101' cy='56' r='5' fill='#ffbfdb'/>"],
+   "我落淚 情緒零碎":["#172d37","#bdeaff","<path fill='#62bac9' d='M54 22C41 45 31 55 31 68a23 23 0 0 0 46 0C77 55 67 43 54 22Z'/><path fill='#d5f7ff' d='m52 43-8 24 10-5 8-21z'/><path fill='#a2dce8' d='m73 58 19-15 7 12-21 12zm-7 27 16-9 8 13-18 5z'/><circle cx='102' cy='32' r='3' fill='#abe3f1'/>"],
+   "當年勇":["#392118","#ffd5a7","<circle cx='63' cy='51' r='33' fill='#b35e38'/><path fill='#ffd088' d='M0 83 36 65l15 5 14-17 16 18 39 11v25H0Z'/><path fill='#4b2a24' d='M0 93 39 79l18 3 12-12 12 12 39 7v14H0Z'/><path stroke='#ffe2b9' stroke-width='2' stroke-dasharray='3 4' d='M68 65 64 85'/>"]
+  },
+  jolin:{
+   "Stars Align":["#222650","#efe1ff","<path d='m18 67 20-34 26 19 18-24 21 27' fill='none' stroke='#9fa6ec' stroke-width='2'/><g fill='#ffe3a8'><circle cx='18' cy='67' r='3'/><circle cx='38' cy='33' r='4'/><circle cx='64' cy='52' r='4'/><path d='m82 17 3 8 8 3-8 3-3 8-3-8-8-3 8-3z'/><circle cx='103' cy='55' r='3'/></g><path d='M0 93q31-17 60-7t60-2v22H0Z' fill='#3f4378'/>"],
+   "海市蜃樓":["#3e233e","#ffe2be","<circle cx='61' cy='51' r='28' fill='#ffc78d'/><g fill='#e79a84'><path d='M30 74V52h9V40h7v34zm23 0V47h9v-8h6v35zm22 0V42h9V34h5v40z'/></g><path d='M0 78q30-7 60 0t60-1M10 91q32-6 61-1t42-1' stroke='#f7b28c' stroke-width='3' fill='none'/>"]
+  },
+  alin:{
+   "海洋之心":["#153d51","#c9fbf4","<path d='M0 73q27-23 53-6t67-7v43H0Z' fill='#207e89'/><path d='M0 86q26-22 58-5t62-6v29H0Z' fill='#62c7b7'/><path d='M60 59C50 54 36 44 40 34c4-10 17-11 20-1 7-11 21-8 23 2 4 10-12 20-23 24Z' fill='#c2fae5'/><path d='m22 29 3 6 6 3-6 3-3 6-3-6-6-3 6-3z' fill='#93e4db'/>"],
+   "月亮代表我的心":["#24294a","#fae5c8","<path d='M81 24a28 28 0 1 0 11 45A31 31 0 0 1 81 24Z' fill='#ffe6ac'/><path d='M60 84C49 78 36 72 38 65c2-8 15-8 22 0 6-8 19-8 22 0 2 7-12 13-22 19Z' fill='#e9a6ac'/><g fill='#dcdbff'><circle cx='32' cy='30' r='2'/><circle cx='106' cy='44' r='2'/><circle cx='22' cy='58' r='3'/></g>"]
+  }
+ };
+ function pickOriginalSongImage(t,name,topic){
+  if(topic||!name)return "";
+  const group=artType(t),id=String(group).startsWith("smart-")?findGroup(t)?.id:group;
+  const canonical=Object.keys(originalSongArt[id]||{}).find(value=>norm(value)===norm(name));
+  if(!canonical||safeData(mediaLocal[mediaKey(t,name)])||safeData(mediaLocal[id+"|"+norm(canonical)]))return "";
+  const [bg,ink,motif]=originalSongArt[id][canonical];
+  const label="原創插圖，非官方封面："+canonical;
+  return `<svg data-pick-art="original-song" role="img" aria-label="${escSmart(label)}" width="120" height="112" viewBox="0 0 120 112"><title>${escSmart(label)}</title><rect width="120" height="112" rx="15" fill="${bg}"/>${motif}<rect y="94" width="120" height="18" rx="7" fill="${bg}"/><text x="60" y="107" font-family="system-ui,sans-serif" font-size="10" text-anchor="middle" fill="${ink}">原創插圖</text></svg>`;
+ }
  const oldArt=illustration;
  illustration=function(t,name="",topic=false){
+  const original=pickOriginalSongImage(t,name,topic);if(original)return original;
   const g=findGroup(t);if(!g||!newGroups.some(x=>x.id===g.id))return oldArt(t,name,topic);
   const local=!topic&&safeData(mediaLocal[mediaKey(t,name)]);
   const row=topic?null:matchOption(t,name,false);

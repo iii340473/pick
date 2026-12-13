@@ -27,7 +27,11 @@ def restore(path, snapshot=SNAPSHOT):
     if hashlib.sha256(archive.read_bytes()).hexdigest() != info["archive_sha256"]:
         raise ValueError("Image-audit archive digest mismatch")
     with ZipFile(archive) as zip_file:
-        entry = zip_file.getinfo("image-map.json")
+        maps = [entry for entry in zip_file.infolist()
+                if not entry.is_dir() and entry.filename.rsplit("/", 1)[-1] == "image-map.json"]
+        if len(maps) != 1:
+            raise ValueError("Expected exactly one image map inside the audit snapshot")
+        entry = maps[0]
         if entry.file_size > ENTRY_LIMIT:
             raise ValueError("Image-audit map is oversized")
         raw = zip_file.read(entry)
