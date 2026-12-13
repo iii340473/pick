@@ -1,0 +1,123 @@
+{
+  "baseArtifact": 16696406160,
+  "method": "Checked each previously indexed portrait against the precise Commons file and live decoded image, exact publisher and subject on the original video, and dated accepted Commons third-party license review. An ordinary YouTube link, alone, is not permission.",
+  "approvals": {
+    "male|朴寶劍": {
+      "source": "https://commons.wikimedia.org/wiki/File:Park_Bo-gum_%EB%B0%95%EB%B3%B4%EA%B2%80_%E6%9C%B4%E5%AF%B6%E5%8A%8D_for_Marie_Claire_Korea%2C_April_2025_4.png",
+      "revision": 1150117867,
+      "sha1": "14d14243f09c4ef1274c9b70f48876d6efe46f35",
+      "video": "https://www.youtube.com/watch?v=iUTCxRq0CRY",
+      "original_channel": "https://www.youtube.com/@marieclairekr",
+      "reviewer": "ChoHyeri",
+      "reviewed_date": "2025-11-30"
+    },
+    "male|林哲熹": {
+      "source": "https://commons.wikimedia.org/wiki/File:%E6%9E%97%E5%93%B2%E7%86%B9%20x%20%E7%95%AB%E7%95%AB%26%E5%BF%AB%E5%95%8F%E5%BF%AB%E7%AD%94%2001.png",
+      "revision": 1000090941,
+      "sha1": "54752e6569da3fd65f18b4a3065fd4b90edd868c",
+      "video": "https://www.youtube.com/watch?v=_zOp-a1lLyI",
+      "original_channel": "https://www.youtube.com/@ELLETAIWANelleyt",
+      "reviewer": "Explicit",
+      "reviewed_date": "2020-08-14"
+    },
+    "male|陳漢典": {
+      "source": "https://commons.wikimedia.org/wiki/File:2019%20ELLE%20RUN%20%E9%A2%A8%E6%A0%BC%E8%B7%AF%E8%B7%91%20%E9%99%B3%E6%BC%A2%E5%85%B8.png",
+      "revision": 1000316730,
+      "sha1": "5840ba85ccce4e3bee8382980c1d9fc50ed97f1e",
+      "video": "https://www.youtube.com/watch?v=Q-7k5LqaYsk",
+      "original_channel": "https://www.youtube.com/@ELLETAIWANelleyt",
+      "reviewer": "GRuban",
+      "reviewed_date": "2019-06-18"
+    },
+    "female|曾之喬": {
+      "source": "https://commons.wikimedia.org/wiki/File:2019%20ELLE%20RUN%20%E9%A2%A8%E6%A0%BC%E8%B7%AF%E8%B7%91%20%E6%9B%BE%E4%B9%8B%E5%96%AC%2001.png",
+      "revision": 1000070083,
+      "sha1": "58d96d30fa367eb9300d60a0194ab9384fdf0561",
+      "video": "https://www.youtube.com/watch?v=CZ68oZ4Su0o",
+      "original_channel": "https://www.youtube.com/@ELLETAIWANelleyt",
+      "reviewer": "GRuban",
+      "reviewed_date": "2019-06-18"
+    },
+    "female|孫藝真": {
+      "source": "https://commons.wikimedia.org/wiki/File:Son%20Ye-jin%20at%20the%202025%20Blue%20Dragon%20Film%20Awards%203.png",
+      "revision": 1154360296,
+      "sha1": "d491bba4238f4eb2e0dbd45d5271aee248c989f1",
+      "video": "https://www.youtube.com/watch?v=ZRAuesRl82w",
+      "original_channel": "https://www.youtube.com/@K-POPIT",
+      "reviewer": "C1K98V",
+      "reviewed_date": "2026-01-27"
+    },
+    "female|iu(李知恩)": {
+      "source": "https://commons.wikimedia.org/wiki/File:250718%20Lee%20Ji-eun%20%28%EC%9D%B4%EC%A7%80%EC%9D%80%29.png",
+      "revision": 1067364207,
+      "sha1": "2c27c6c82aa89b02a4159cfef7d882cdaa954782",
+      "video": "https://www.youtube.com/watch?v=zkZ2ODd1P08",
+      "original_channel": "https://www.youtube.com/@K-POPIT",
+      "reviewer": "ChoHyeri",
+      "reviewed_date": "2025-08-06"
+    },
+    "fsinger|iu(李知恩)": {
+      "source": "https://commons.wikimedia.org/wiki/File:250718%20Lee%20Ji-eun%20%28%EC%9D%B4%EC%A7%80%EC%9D%80%29.png",
+      "revision": 1067364207,
+      "sha1": "2c27c6c82aa89b02a4159cfef7d882cdaa954782",
+      "video": "https://www.youtube.com/watch?v=zkZ2ODd1P08",
+      "original_channel": "https://www.youtube.com/@K-POPIT",
+      "reviewer": "ChoHyeri",
+      "reviewed_date": "2025-08-06"
+    },
+    "female|權娜拉": {
+      "source": "https://commons.wikimedia.org/wiki/File:Kwon%20Nara%20%E2%80%93%20240312%20%28SBS%20Radio%29.jpg",
+      "revision": 1314360099,
+      "sha1": "41be39e95fdc4e3f2b11c413979b498f47d1c31d",
+      "video": "https://www.youtube.com/watch?v=8opu7CZJYGs",
+      "original_channel": "https://www.youtube.com/@SBS_Radio",
+      "reviewer": "Hiyyihjaleh727",
+      "reviewed_date": "2024-12-29"
+    },
+    "female|吳映潔": {
+      "source": "https://commons.wikimedia.org/wiki/File:2019%20ELLE%20RUN%20%E9%A2%A8%E6%A0%BC%E8%B7%AF%E8%B7%91%20%E9%AC%BC%E9%AC%BC%E5%90%B3%E6%98%A0%E6%BD%94.jpg",
+      "revision": 1000059543,
+      "sha1": "4cb450e07e537d8f9b1fef2153b1f490b78d0673",
+      "video": "https://www.youtube.com/watch?v=SuY3_BVxF6Y",
+      "original_channel": "https://www.youtube.com/@ELLETAIWANelleyt",
+      "reviewer": "Alex Noble",
+      "reviewed_date": "2020-04-21"
+    },
+    "fsinger|吳映潔": {
+      "source": "https://commons.wikimedia.org/wiki/File:2019%20ELLE%20RUN%20%E9%A2%A8%E6%A0%BC%E8%B7%AF%E8%B7%91%20%E9%AC%BC%E9%AC%BC%E5%90%B3%E6%98%A0%E6%BD%94.jpg",
+      "revision": 1000059543,
+      "sha1": "4cb450e07e537d8f9b1fef2153b1f490b78d0673",
+      "video": "https://www.youtube.com/watch?v=SuY3_BVxF6Y",
+      "original_channel": "https://www.youtube.com/@ELLETAIWANelleyt",
+      "reviewer": "Alex Noble",
+      "reviewed_date": "2020-04-21"
+    },
+    "msinger|陳立農": {
+      "source": "https://commons.wikimedia.org/wiki/File:ELLE%209%E6%9C%88%E5%B0%81%E9%9D%A2%E4%BA%BA%E7%89%A9%E9%99%88%E7%AB%8B%E5%86%9C.jpg",
+      "revision": 1220594506,
+      "sha1": "833118d5506effd9430ba827b8ca49be3e4ae5a0",
+      "video": "https://www.youtube.com/watch?v=bFinsmTswho",
+      "original_channel": "https://www.youtube.com/@ELLETAIWANelleyt",
+      "reviewer": "Techyan",
+      "reviewed_date": "2020-06-17"
+    },
+    "fsinger|葉倩文": {
+      "source": "https://commons.wikimedia.org/wiki/File:%E8%91%89%E8%92%A8%E6%96%87%202019.jpg",
+      "revision": 1265294790,
+      "sha1": "aaf3e7d67f0372198f5f285836bdcb2aa93fcfd8",
+      "video": "https://www.youtube.com/watch?v=h4lvJtsZaiA",
+      "original_channel": "https://www.youtube.com/@am730video",
+      "reviewer": "Yeeno",
+      "reviewed_date": "2022-11-22"
+    },
+    "fsinger|金請夏": {
+      "source": "https://commons.wikimedia.org/wiki/File:Chung%20Ha%20in%20March%202025.png",
+      "revision": 1124631295,
+      "sha1": "895807abbeb8895f035a506c9fdd1bc0fea887c2",
+      "video": "https://www.youtube.com/watch?v=AlFuL2lmNV8",
+      "original_channel": "https://www.youtube.com/@marieclairekr",
+      "reviewer": "0x0a",
+      "reviewed_date": "2025-04-19"
+    }
+  }
+}
