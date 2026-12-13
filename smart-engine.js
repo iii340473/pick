@@ -6,38 +6,31 @@
  const groups=[...presets,...newGroups], engine=makeEngine(groups);
  const escSmart=esc;
  let recent=[];try{const raw=JSON.parse(localStorage.getItem(STORE)||"[]");if(Array.isArray(raw))recent=raw.filter(x=>x&&typeof x.groupId==="string"&&typeof x.signature==="string").slice(0,40)}catch{}
- let draft=null, target="home";
+ let target="home";
  function remember(d){recent=[{groupId:d.groupId,template:d.template,signature:d.signature},...recent].slice(0,40);try{localStorage.setItem(STORE,JSON.stringify(recent))}catch{}}
  function findGroup(t){if(!t)return null;const id=String(t.topicId||t.id||"");return groups.find(g=>id===g.id||id.startsWith("smart-"+g.id+"-")||g.titles.some(x=>norm(x)===norm(t.title)))||null}
- function groupOptions(category){return '<option value="">全部主題・智慧隨機</option>'+groups.filter(g=>!category||g.category===category).map(g=>`<option value="${escSmart(g.id)}">${escSmart(g.label)}</option>`).join("")}
- function renderDraft(){
-  const el=document.getElementById("smart-draft"),b=document.getElementById("smart-apply");if(!el||!b)return;
-  b.disabled=!draft;
-  if(!draft){el.textContent="選擇條件後即可產生題目。";return}
-  el.innerHTML=`<div class="chatdraft"><p class="helper">${escSmart(draft.category)} · 16 強參賽選項</p><h3>${escSmart(draft.title)}</h3><div class="chatoptions" style="max-height:210px">${draft.options.map(x=>`<span>${escSmart(x)}</span>`).join("")}</div></div><p class="helper">選項依同一主題與子分類抽取；建立後仍可編輯。</p>`;
- }
- window.pickSmartCategory=function(){const c=document.getElementById("smart-category"),g=document.getElementById("smart-group");if(!c||!g)return;g.innerHTML=groupOptions(c.value);window.pickSmartGenerate()};
- window.pickSmartGenerate=function(){
-  const c=document.getElementById("smart-category"),g=document.getElementById("smart-group"),m=document.getElementById("smart-mode");if(!c||!g||!m)return;
-  draft=engine.generate({category:c.value,groupId:g.value,personal:m.value==="personal",recent,history:state.history});if(draft)remember(draft);renderDraft();
- };
+ function groupOptions(category){return '<option value="">不限・隨機選主題</option>'+groups.filter(g=>!category||g.category===category).map(g=>`<option value="${escSmart(g.id)}">${escSmart(g.label)}</option>`).join("")}
+ window.pickSmartCategory=function(){const c=document.getElementById("smart-category"),g=document.getElementById("smart-group");if(c&&g)g.innerHTML=groupOptions(c.value)};
  window.pickSmartOpen=function(from="home"){
   if(busy||!["home","topics","create"].includes(screen))return;
-  target=from==="create"&&screen==="create"?"create":"home";draft=null;
-  openModal(`<div class="panelhead"><h2>✦ 智慧生成</h2><button class="close" onclick="closeModal()" aria-label="關閉">×</button></div><p class="helper">不需 API KEY · 使用本機規則與題庫 · ${groups.length} 類題庫</p><label class="fieldlabel" for="smart-category">主題大類</label><select class="field" id="smart-category" onchange="pickSmartCategory()"><option value="">所有分類</option>${[...new Set(groups.map(g=>g.category))].map(x=>`<option value="${escSmart(x)}">${escSmart(x)}</option>`).join("")}</select><label class="fieldlabel" for="smart-group">指定主題（選填）</label><select class="field" id="smart-group" onchange="pickSmartGenerate()">${groupOptions("")}</select><label class="fieldlabel" for="smart-mode">生成模式</label><select class="field" id="smart-mode" onchange="pickSmartGenerate()"><option value="balanced">探索新主題</option><option value="personal">依已完成對戰調整主題機率</option></select><div id="smart-draft" aria-live="polite" style="margin-top:12px"></div><div class="actions"><button class="secondary" onclick="pickSmartGenerate()">↻ 重新生成</button><button class="primary" id="smart-apply" onclick="pickSmartApply()">${target==="create"?"套用至表單":"使用此主題 →"}</button></div><p class="settings-note">最近 40 次生成記錄僅儲存在本機；新題庫未必有專屬圖片，會沿用既有插圖備援。</p>`);
-  window.pickSmartGenerate();
+  target=from==="create"&&screen==="create"?"create":"home";
+  openModal(`<div class="panelhead"><h2>✦ 智慧生成</h2><button class="close" onclick="closeModal()" aria-label="關閉">×</button></div><p class="helper">選個主題，或交給 PICK 隨機挑。下一步可以調整選項。</p><label class="fieldlabel" for="smart-category">類型</label><select class="field" id="smart-category" onchange="pickSmartCategory()"><option value="">不限類型</option>${[...new Set(groups.map(g=>g.category))].map(x=>`<option value="${escSmart(x)}">${escSmart(x)}</option>`).join("")}</select><label class="fieldlabel" for="smart-group">主題</label><select class="field" id="smart-group">${groupOptions("")}</select><div class="actions"><button class="primary" id="smart-apply" onclick="pickSmartApply()">${target==="create"?"生成並套用":"生成題目 →"}</button></div>`);
  };
  window.pickSmartApply=function(){
-  if(!draft||busy)return;const d=draft;
+  if(busy)return;
+  const c=document.getElementById("smart-category"),g=document.getElementById("smart-group");
+  if(!c||!g)return;
+  const d=engine.generate({category:c.value,groupId:g.value,recent});
+  if(!d){toast("目前沒有符合的主題，請換個類型或主題");return}
   if(target==="create"&&screen==="create"){
    const title=document.getElementById("newtitle"),opts=document.getElementById("newopts"),desc=document.getElementById("newdesc");if(!title||!opts)return;
-   title.value=d.title;opts.value=d.options.join("\n");if(desc)desc.value="智慧生成 · "+d.category;closeModal();toast("已套用主題與 16 個選項");return;
+   remember(d);title.value=d.title;opts.value=d.options.join("\n");if(desc)desc.value="智慧生成 · "+d.category;closeModal();toast("已套用主題與 16 個選項");return;
   }
   if(!["home","topics"].includes(screen))return;
   const id="smart-"+d.groupId+"-"+d.template+"-"+uid();
   const topic={id,title:d.title,category:d.category,description:"智慧生成 · 選出心中的第一名。",icon:"✦",active:d.options,pool:d.pool,color:groups.findIndex(g=>g.id===d.groupId)%5,builtin:false};
   if(!confirmLeave())return;
-  closeModal();game=null;
+  remember(d);closeModal();game=null;
   edit={topic,slots:[...d.options],suggestions:[],seenSuggestions:[],target:-1};
   editGeneration++;setScreen("edit");renderEditor();toast("已生成 16 個相關選項");
  };

@@ -5,7 +5,8 @@ from playwright.sync_api import expect, sync_playwright
 url = os.getenv("PICK_TEST_URL", "http://127.0.0.1:8715/")
 with sync_playwright() as runner:
     options = {"executable_path": os.environ["CHROMIUM_PATH"]} if "CHROMIUM_PATH" in os.environ else {}
-    browser = runner.chromium.launch(**options)
+    engine = os.getenv("PICK_BROWSER", "chromium")
+    browser = getattr(runner, engine).launch(**options)
     profile = dict(runner.devices["iPhone 13"])
     profile.pop("default_browser_type", None)
     context = browser.new_context(**profile, reduced_motion="reduce")
@@ -15,8 +16,10 @@ with sync_playwright() as runner:
     page.on("dialog", lambda dialog: dialog.accept())
     page.goto(url, wait_until="domcontentloaded")
     page.wait_for_function("Boolean(navigator.serviceWorker.controller)", timeout=15000)
-    context.set_offline(True)
-    page.reload(wait_until="domcontentloaded")
+    offline_reload = os.getenv("PICK_BROWSER", "chromium") == "chromium"
+    if offline_reload:
+        context.set_offline(True)
+        page.reload(wait_until="domcontentloaded")
     page.evaluate("""() => {
       openEditor('jay');
       edit.slots[0] = '發如雪';
@@ -28,11 +31,22 @@ with sync_playwright() as runner:
 
     def generate():
         page.locator(".landingactions [data-smart]").click()
+        modal = page.locator("#modalbody")
+        expect(modal.locator("select")).to_have_count(2)
+        expect(modal.get_by_label("類型", exact=True)).to_be_visible()
+        expect(modal.get_by_label("主題", exact=True)).to_be_visible()
+        expect(modal.locator("#smart-mode, #smart-draft")).to_have_count(0)
+        before = page.evaluate("localStorage.getItem('pick-smart-engine-v1')")
+        page.locator("#smart-category").select_option("旅行")
+        expect(page.locator("#smart-group option[value=hotpot]")).to_have_count(0)
         page.locator("#smart-category").select_option("美食")
+        assert page.evaluate("localStorage.getItem('pick-smart-engine-v1')") == before
+        expect(page.locator("#smart-group")).to_have_value("")
         page.locator("#smart-group").select_option("hotpot")
-        expect(page.locator("#smart-draft .chatoptions span")).to_have_count(16)
         page.locator("#smart-apply").click()
         expect(page.locator("[data-slot]")).to_have_count(16)
+        assert page.evaluate("edit.topic.id.startsWith('smart-hotpot-')")
+        assert page.evaluate("localStorage.getItem('pick-smart-engine-v1')") != before
 
     generate()
     first_id = page.evaluate("edit.topic.id")
@@ -63,4 +77,5 @@ with sync_playwright() as runner:
     assert page.locator("#newtitle").input_value()
     assert len(page.locator("#newopts").input_value().splitlines()) == 16
     assert not errors, errors
-    print("Mobile viewport, offline reload, editor refill, saved-draft isolation, full 15-match game and create-form flow passed.")
+    network_mode = "offline reload" if offline_reload else "live localhost"
+    print(f"{engine}: two-field picker, {network_mode}, editor refill, saved-draft isolation, full 15-match game and create-form flow passed.")
