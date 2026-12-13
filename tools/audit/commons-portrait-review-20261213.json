@@ -1,0 +1,108 @@
+{
+  "audit_artifact": 16664394379,
+  "checks": [
+    "matched option to exact Commons asset",
+    "reviewed photographer, explicit reuse license and its link",
+    "decoded current delivery URL and visually checked the portrait"
+  ],
+  "entries": {
+    "male|余文樂": {
+      "source": "https://commons.wikimedia.org/wiki/File:Shawn_Yue.jpg",
+      "file_revision": 1286929820,
+      "file_sha1": "45a6dd9f5075eb28184da4456faa21cf84697c94",
+      "license": "CC BY-SA 3.0",
+      "evidence_kind": "own_work"
+    },
+    "male|劉以豪": {
+      "source": "https://commons.wikimedia.org/wiki/File:%E5%8A%89%E4%BB%A5%E8%B1%AA_%E9%9B%BB%E5%BD%B1%E3%80%8A%E5%B8%B6%E6%88%91%E5%8E%BB%E6%9C%88%E7%90%83%E3%80%8B%E7%99%BC%E4%BD%88%E6%9C%83_171027.jpg",
+      "file_revision": 1083955399,
+      "file_sha1": "a5226687185fe8ff2bbb51d8f8ca2e0c80690979",
+      "license": "CC BY-SA 4.0",
+      "evidence_kind": "own_work"
+    },
+    "male|吳彥祖": {
+      "source": "https://commons.wikimedia.org/wiki/File:Daniel_Wu_by_Gage_Skidmore.jpg",
+      "file_revision": 1164703281,
+      "file_sha1": "83da4e91954d6403ca774bd7c607ad9b922583e3",
+      "license": "CC BY-SA 3.0",
+      "evidence_kind": "own_work"
+    },
+    "male|岡田將生": {
+      "source": "https://commons.wikimedia.org/wiki/File:26th_Tokyo_International_Film_Festival_Masaki_Okada.jpg",
+      "file_revision": 1236393293,
+      "file_sha1": "57ab346374cc23b2bf86512be98f03b5abe70c6e",
+      "license": "CC BY 2.0",
+      "evidence_kind": "reviewed_source"
+    },
+    "male|張新成": {
+      "source": "https://commons.wikimedia.org/wiki/File:%E5%BC%A0%E6%96%B0%E6%88%90%E6%BC%94%E5%87%BA%E7%85%A7%E7%89%872.jpg",
+      "file_revision": 1201642226,
+      "file_sha1": "dcaa2c0c9e10e32b03261f0da7dcff348f4fa27c",
+      "license": "CC BY 4.0",
+      "evidence_kind": "own_work"
+    },
+    "male|提摩西・夏勒梅": {
+      "source": "https://commons.wikimedia.org/wiki/File:Timoth%C3%A9e_Chalamet-63541_(cropped).jpg",
+      "file_revision": 1238706094,
+      "file_sha1": "56c7d49a86d892fadb5447412b3c939d8c82d21f",
+      "license": "CC BY-SA 4.0",
+      "evidence_kind": "own_work"
+    },
+    "male|柯震東": {
+      "source": "https://commons.wikimedia.org/wiki/File:Ko_Chen-tung_(2).JPG",
+      "file_revision": 1306870567,
+      "file_sha1": "67e824fc0244ca496c699a8918564edc37dd4229",
+      "license": "CC BY-SA 3.0",
+      "evidence_kind": "own_work"
+    },
+    "male|楊洋": {
+      "source": "https://commons.wikimedia.org/wiki/File:Yang_profile_pic.jpg",
+      "file_revision": 659514689,
+      "file_sha1": "1c760b640f2910278c568b6cef1f07b40f159373",
+      "license": "CC BY-SA 4.0",
+      "evidence_kind": "own_work"
+    },
+    "male|汪東城": {
+      "source": "https://commons.wikimedia.org/wiki/File:JIROWANG.jpg",
+      "file_revision": 1238417869,
+      "file_sha1": "f41b884788122fe9033048374224946e894b3e16",
+      "license": "CC BY-SA 3.0",
+      "evidence_kind": "own_work"
+    },
+    "male|炎亞綸": {
+      "source": "https://commons.wikimedia.org/wiki/File:20210124_%E7%82%8E%E4%BA%9E%E7%B6%B8_%E6%91%A9%E7%99%BB%E5%8E%9F%E5%A7%8B%E4%BA%BA%E9%AB%98%E9%9B%84%E7%B0%BD%E5%94%B1%E6%9C%83.jpg",
+      "file_revision": 1150170440,
+      "file_sha1": "3ac22f345e281cbeda83f1f8a19b338e16027fce",
+      "license": "CC BY-SA 4.0",
+      "evidence_kind": "own_work"
+    },
+    "male|福士蒼汰": {
+      "source": "https://commons.wikimedia.org/wiki/File:Sota_Fukushi_at_Opening_Ceremony_of_the_Tokyo_International_Film_Festival_2018_(03).jpg",
+      "file_revision": 1236400318,
+      "file_sha1": "3f0e678e61f706cb36522b50b07c7383d1a97cf5",
+      "license": "CC BY 2.0",
+      "evidence_kind": "reviewed_source"
+    },
+    "male|胡歌": {
+      "source": "https://commons.wikimedia.org/wiki/File:HUGE20161211BJ.jpg",
+      "file_revision": 1104374476,
+      "file_sha1": "783f2c1cecb531d1cd4dfa6730e3b59d202a4f83",
+      "license": "CC BY-SA 4.0",
+      "evidence_kind": "own_work"
+    },
+    "male|范少勳": {
+      "source": "https://commons.wikimedia.org/wiki/File:%E8%8C%83%E5%B0%91%E5%8B%B3-HIStory2%E7%B2%89%E7%B5%B2%E8%A6%8B%E9%9D%A2%E6%9C%83.jpg",
+      "file_revision": 1056374355,
+      "file_sha1": "cdd390e6351098cb2b0ebfa456fe713058b85004",
+      "license": "CC BY-SA 4.0",
+      "evidence_kind": "own_work"
+    },
+    "msinger|余文樂": {
+      "source": "https://commons.wikimedia.org/wiki/File:Shawn_Yue.jpg",
+      "file_revision": 1286929820,
+      "file_sha1": "45a6dd9f5075eb28184da4456faa21cf84697c94",
+      "license": "CC BY-SA 3.0",
+      "evidence_kind": "own_work"
+    }
+  }
+}
