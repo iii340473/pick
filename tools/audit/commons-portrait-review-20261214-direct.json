@@ -1,0 +1,87 @@
+{
+  "baseArtifact": 16699320466,
+  "method": "Checked each previously indexed portrait against the precise Commons file and live decoded image, exact publisher and subject on the original source, and dated accepted Commons third-party license review. an ordinary media link, alone, is not permission.",
+  "approvals": {
+    "male|金秀賢": {
+      "source": "https://commons.wikimedia.org/wiki/File:Kim%20Soo-hyun%20in%20August%202024%20-%202.png",
+      "revision": 1248184384,
+      "sha1": "bae292c865f76ac6873a8038a74e770638c0779e",
+      "video": "https://www.youtube.com/watch?v=4IrahNfPc-g",
+      "original_channel": "https://www.youtube.com/@K-POPIT",
+      "reviewer": "Hiyyihjaleh727",
+      "reviewed_date": "2024-10-03"
+    },
+    "male|陳曉": {
+      "source": "https://commons.wikimedia.org/wiki/File:Chen%20Xiao%20being%20interviewed%20on%20C%20China%20in%202015.png",
+      "revision": 1040663334,
+      "sha1": "12f0658ca6914bbd6a0b50e095e8df7e6b896910",
+      "video": "https://www.youtube.com/watch?v=NOGLwWYPHks",
+      "original_channel": "https://www.youtube.com/@CChinaFashion",
+      "reviewer": "Puramyun31",
+      "reviewed_date": "2021-04-02"
+    },
+    "male|歐豪": {
+      "source": "https://commons.wikimedia.org/wiki/File:Oho%20Ou%20being%20interviewed%20for%20C%20China%20in%202015.png",
+      "revision": 1000084810,
+      "sha1": "18ab5c1b1ccbf668004d8a8acf242ff7a53de59a",
+      "video": "https://www.youtube.com/watch?v=zWcR62IDbDw",
+      "original_channel": "https://www.youtube.com/@CChinaFashion",
+      "reviewer": "Puramyun31",
+      "reviewed_date": "2021-04-02"
+    },
+    "male|金材昱": {
+      "source": "https://commons.wikimedia.org/wiki/File:190403%20tvN%20%E2%80%98%EA%B7%B8%EB%85%80%EC%9D%98%20%EC%82%AC%EC%83%9D%ED%99%9C%E2%80%99%20%EC%A0%9C%EC%9E%91%EB%B0%9C%ED%91%9C%ED%9A%8C%20%EA%B9%80%EC%9E%AC%EC%9A%B1.jpg",
+      "revision": 999969789,
+      "sha1": "81d976c27a9883c7978670cd3d46202c5a0d9896",
+      "video": "https://www.youtube.com/watch?v=MvlqgqT6c7k",
+      "original_channel": "https://www.youtube.com/@koreadispatch",
+      "reviewer": "Fæ",
+      "reviewed_date": "2019-12-14"
+    },
+    "male|徐鈞浩": {
+      "source": "https://commons.wikimedia.org/wiki/File:Jake%20Hsu%20-%20%E5%BE%90%E9%88%9E%E6%B5%A9%20-%202019.jpg",
+      "revision": 1315915726,
+      "sha1": "ea3a2128c5fdd4bf7b7e1ca2e41f04c7db2ab7cb",
+      "video": "https://www.youtube.com/watch?v=CX0rn0zuGIk",
+      "original_channel": "https://www.youtube.com/@star_setn",
+      "reviewer": "Explicit",
+      "reviewed_date": "2023-07-03"
+    },
+    "female|金多美": {
+      "source": "https://commons.wikimedia.org/wiki/File:191028%20%EA%B9%80%EB%8B%A4%EB%AF%B8%20%281%29.jpg",
+      "revision": 746544057,
+      "sha1": "b6fee37665e4112fa769dcdbd7caec6adc744402",
+      "video": "https://www.youtube.com/watch?v=RgUhSu985ro",
+      "original_channel": "https://www.youtube.com/@koreadispatch",
+      "reviewer": "Puramyun31",
+      "reviewed_date": "2020-02-10"
+    },
+    "msinger|張藝興": {
+      "source": "https://commons.wikimedia.org/wiki/File:Lay%20at%20Busan%20International%20Film%20Festival%20Opening%20Ceremony%20on%20October%204%2C%202018%20%282%29%20%28derived%29.jpg",
+      "revision": 999990370,
+      "sha1": "23366ad1f880418f596bb1fc511e37f5073294ad",
+      "video": "https://www.youtube.com/watch?v=Z25Q-2KTlS8",
+      "original_channel": "https://www.youtube.com/@NINESTARS",
+      "reviewer": "Hiyyihjaleh727",
+      "reviewed_date": "2024-10-03"
+    },
+    "fsinger|劉惜君": {
+      "source": "https://commons.wikimedia.org/wiki/File:WebTVAsia%20%E7%B6%B2%E7%BE%85%E5%A4%A7%E6%98%8E%E6%98%9F%20EP46%20%E9%80%8F%E6%98%8E%E7%B3%BB%E5%A5%B3%E8%81%B2%E3%80%90%E5%8A%89%E6%83%9C%E5%90%9B%E3%80%9102.png",
+      "revision": 1000365773,
+      "sha1": "9abb726c9e862aef9a7899d99eacbfe2b4af349d",
+      "video": "https://www.youtube.com/watch?v=uVoNQj9XLnM",
+      "original_channel": "https://www.youtube.com/@WebTVAsiaTaiwan",
+      "reviewer": "Puramyun31",
+      "reviewed_date": "2018-12-08"
+    },
+    "fsinger|demi lovato": {
+      "source": "https://commons.wikimedia.org/wiki/File:Demi%20Lovato%20Interview%20Feb%202020.png",
+      "revision": 1200569087,
+      "sha1": "81083d6eefc7f1f14a155e988811ae958e3921c5",
+      "video": "https://www.youtube.com/watch?v=Z9mqc4ou8Cc",
+      "original_channel": "https://www.youtube.com/@ashleygraham",
+      "reviewer": "Huntster",
+      "reviewed_date": "2020-07-21"
+    }
+  }
+}
