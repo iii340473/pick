@@ -1,0 +1,97 @@
+{
+  "baseArtifact": 16680143743,
+  "method": "Mapped only previously missing exact portraits. Followed the Chinese article to its Wikidata entity and P18 candidate; checked exact Commons file, creator/license/revision and depicted subject, and decoded the final URL. Wikidata is a discovery aid, not rights evidence.",
+  "approvals": {
+    "male|廖俊傑": {
+      "source": "https://commons.wikimedia.org/wiki/File:LILJAYLIAO.jpg",
+      "revision": 1154360711,
+      "sha1": "943d68f076ac53d4391fa0c6ff8309d008a3a608",
+      "evidence": "own_work",
+      "wikidata": "Q1305468"
+    },
+    "male|楊奇煜": {
+      "source": "https://commons.wikimedia.org/wiki/File:%E5%B0%8F%E7%85%9C.JPG",
+      "revision": 1232519525,
+      "sha1": "1727206d499dcf050dc200b620e3ac17e106bc7a",
+      "evidence": "own_work",
+      "wikidata": "Q16176634"
+    },
+    "male|陳彥名": {
+      "source": "https://commons.wikimedia.org/wiki/File:%E9%99%B3%E5%BD%A5%E5%90%8D.jpg",
+      "revision": 1085815696,
+      "sha1": "d9617c185ceb14ac1407af5921ceb9b44b62c4bf",
+      "evidence": "own_work",
+      "wikidata": "Q47674168"
+    },
+    "male|王傳一": {
+      "source": "https://commons.wikimedia.org/wiki/File:2008SonyFair_Day2_Kingone_Wang.jpg",
+      "revision": 1249892517,
+      "sha1": "de7f6c9710648b115219f5cbcd4b8d3c5e08cf39",
+      "evidence": "own_work",
+      "wikidata": "Q706675"
+    },
+    "male|邱鋒澤": {
+      "source": "https://commons.wikimedia.org/wiki/File:Kenny_Khoo.jpg",
+      "revision": 1199553114,
+      "sha1": "eb9baf0fbe406f8dafddfebd49efeebc60eceaef",
+      "evidence": "own_work",
+      "wikidata": "Q27888814"
+    },
+    "male|黃偉晉": {
+      "source": "https://commons.wikimedia.org/wiki/File:SpeXial_Wayne01.jpg",
+      "revision": 1156798895,
+      "sha1": "99e676b3d2baa3f4717b9efdc645d54afec51baa",
+      "evidence": "own_work",
+      "wikidata": "Q30941918"
+    },
+    "female|劉詩詩": {
+      "source": "https://commons.wikimedia.org/wiki/File:Liu_ShiShi_in_2024_(cropped).jpg",
+      "revision": 934832201,
+      "sha1": "2e5b8b408c9e5baf524d4fc964cf62873f39b8d8",
+      "evidence": "own_work",
+      "wikidata": "Q703714"
+    },
+    "female|杉咲花": {
+      "source": "https://commons.wikimedia.org/wiki/File:Hana_Sugisaki_2017_at_Cannes.jpg",
+      "revision": 933203768,
+      "sha1": "bc48879b71b669790194d8b61a4c24f84cac825f",
+      "evidence": "own_work",
+      "wikidata": "Q11521804"
+    },
+    "female|葉全真": {
+      "source": "https://commons.wikimedia.org/wiki/File:Aye_elsie.jpg",
+      "revision": 1143435927,
+      "sha1": "e5a1699fccbfa099658b2598d84944062e78aee0",
+      "evidence": "own_work",
+      "wikidata": "Q9334810"
+    },
+    "female|林韋君": {
+      "source": "https://commons.wikimedia.org/wiki/File:Penny_Lin_20160623.jpg",
+      "revision": 1124493105,
+      "sha1": "e90e6d86150316ee401c1083805604beab249809",
+      "evidence": "own_work",
+      "wikidata": "Q8998776"
+    },
+    "female|張文綺": {
+      "source": "https://commons.wikimedia.org/wiki/File:%E8%B6%85%E7%B4%9A%E5%A4%9C%E7%B8%BD%E6%9C%83_%E5%BC%B5%E6%96%87%E7%B6%BA_20151220.jpg",
+      "revision": 1187738804,
+      "sha1": "26bc5c7cfcd9027d3e0591870d8d9206f2379867",
+      "evidence": "own_work",
+      "wikidata": "Q9138460"
+    },
+    "msinger|林宥嘉": {
+      "source": "https://commons.wikimedia.org/wiki/File:Yoga-Lin.jpg",
+      "revision": 1202347005,
+      "sha1": "90047d18f1c69694193822520ec4e3723bd06528",
+      "evidence": "own_work",
+      "wikidata": "Q701532"
+    },
+    "msinger|李玖哲": {
+      "source": "https://commons.wikimedia.org/wiki/File:2ndSRFTaipei_NickyLee.jpg",
+      "revision": 1150169665,
+      "sha1": "00a4ccb3971443da578451565e7ade9bca5b04ae",
+      "evidence": "own_work",
+      "wikidata": "Q9207867"
+    }
+  }
+}
