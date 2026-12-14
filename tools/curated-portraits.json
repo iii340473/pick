@@ -1636,5 +1636,33 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "credit": "Chrisallmeid（原照，Commons 裁切版）",
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Post_Malone_July_2021_%28cropped%29.jpg/500px-Post_Malone_July_2021_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  "male|修杰楷": {
+    "source": "https://commons.wikimedia.org/wiki/File:SAM%206523.JPG",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "Patty Tsai",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/SAM_6523.JPG/500px-SAM_6523.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  "female|蔡淑臻": {
+    "source": "https://commons.wikimedia.org/wiki/File:SONY%20FAIR%2006-Janel.JPG",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "credit": "RINGCHEN",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/SONY_FAIR_06-Janel.JPG/500px-SONY_FAIR_06-Janel.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  "female|蔡黃汝": {
+    "source": "https://commons.wikimedia.org/wiki/File:%E8%94%A1%E9%BB%83%E6%B1%9D.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "Onlymyself65536",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/%E8%94%A1%E9%BB%83%E6%B1%9D.jpg/500px-%E8%94%A1%E9%BB%83%E6%B1%9D.jpg"
+  },
+  "fsinger|蔡黃汝": {
+    "source": "https://commons.wikimedia.org/wiki/File:%E8%94%A1%E9%BB%83%E6%B1%9D.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "Onlymyself65536",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/%E8%94%A1%E9%BB%83%E6%B1%9D.jpg/500px-%E8%94%A1%E9%BB%83%E6%B1%9D.jpg"
   }
 }
