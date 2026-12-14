@@ -82,6 +82,60 @@ with sync_playwright() as runner:
     page.get_by_role("button", name="建立主題").click()
     assert page.evaluate("edit.topic.presentation") == "text"
 
+    # Use the real settings, fetch and error handlers, but intercept the configured test proxy.
+    settings_context = browser.new_context(**profile, service_workers="block")
+    settings = settings_context.new_page()
+    settings.on("dialog", lambda dialog: dialog.accept())
+    proxy = "https://pick-ai.example.workers.dev"
+    calls = []
+    responses = [(429, {"error": "UPSTREAM_429"}), (429, {"error": "PICK_LIMIT"}), (200, {"items": ["測試成功"]})]
+    fake_key = "mock-personal-key-not-real"
+
+    def mock_proxy(route):
+        request = route.request
+        headers = {"Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "content-type,authorization",
+                   "Access-Control-Allow-Methods": "GET,POST,OPTIONS"}
+        if request.method == "OPTIONS":
+            return route.fulfill(status=204, headers=headers)
+        if request.url == proxy + "/health":
+            return route.fulfill(json={"mode": "byok", "version": 2, "ok": True}, headers=headers)
+        calls.append((request.url, request.post_data_json["model"], request.headers.get("authorization")))
+        status, body = responses[len(calls)-1]
+        route.fulfill(status=status, json=body, headers=headers)
+
+    settings_context.route("**/ai-config.json", lambda route: route.fulfill(json={"version": 2, "workerBase": proxy}))
+    settings_context.route(proxy + "/**", mock_proxy)
+    settings.goto(url, wait_until="domcontentloaded")
+    settings.locator("#ai-settings").click()
+    settings.get_by_role("button", name="串接 AI").click()
+    expect(settings.locator("#ai-provider")).to_have_value("gemini")
+    expect(settings.locator("#ai-model")).to_have_value("gemini-3.5-flash-lite")
+    expect(settings.locator("#ai-key")).to_be_enabled()
+    settings.locator("#ai-test").click()
+    expect(settings.locator("#ai-notice")).to_contain_text("請填寫有效")
+    assert not calls
+    settings.locator("#ai-key").fill(fake_key)
+    settings.locator("#ai-test").click()
+    expect(settings.locator("#ai-notice")).to_contain_text("所選服務商的 API 額度或速率")
+    assert len(calls) == 1 and not settings.evaluate("aiConfig.enabled")
+    settings.locator("#ai-test").click()
+    expect(settings.locator("#ai-notice")).to_contain_text("PICK 免費代理已達用量上限")
+    assert len(calls) == 2
+    settings.locator("#ai-provider").select_option("openai")
+    expect(settings.locator("#ai-key")).to_have_value("")
+    expect(settings.locator("#ai-model")).to_have_value("gpt-4.1-mini")
+    settings.locator("#ai-key").fill(fake_key)
+    settings.locator("#ai-test").click()
+    expect(settings.locator("#ai-notice")).to_contain_text("已連線")
+    assert calls == [(proxy + "/gemini/generate", "gemini-3.5-flash-lite", "Bearer " + fake_key)] * 2 + [
+        (proxy + "/openai/generate", "gpt-4.1-mini", "Bearer " + fake_key)]
+    assert not settings.evaluate("(key) => JSON.stringify(localStorage).includes(key) || JSON.stringify(sessionStorage).includes(key)", fake_key)
+    settings.get_by_role("button", name="清除金鑰並關閉 AI").click()
+    assert settings.evaluate("!aiConfig.enabled && !aiConfig.key")
+    settings.get_by_role("button", name="串接 AI").click()
+    expect(settings.locator("#ai-provider")).to_have_value("openai")
+    settings_context.close()
+
     # Test the optional providers without keys, external calls, or charged requests.
     context.set_offline(False)
     page.locator(".brand").click()

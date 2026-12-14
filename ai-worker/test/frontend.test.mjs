@@ -27,7 +27,7 @@ test("only configured official BYOK worker can receive a personal key",async()=>
  assert.equal(calls.length,0);
  for(const provider of ["openai","gemini"]){
   const endpoint=base+"/"+provider+"/generate";
-  const model=provider==="openai"?"gpt-4.1-mini":"gemini-2.5-flash";
+  const model=provider==="openai"?"gpt-4.1-mini":"gemini-3.5-flash-lite";
   assert.deepEqual(await sandbox.callAI({provider,key,endpoint,model},"test"),["OK"]);
   const [u,o]=calls.at(-1);
   assert.equal(u,endpoint);assert.equal(o.headers.Authorization,"Bearer "+key);assert.deepEqual(JSON.parse(o.body),{prompt:"test",model});
