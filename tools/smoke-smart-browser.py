@@ -27,18 +27,22 @@ with sync_playwright() as runner:
     page.locator(".brand").click()
 
     page.locator(".landingactions [data-smart]").click()
-    expect(page.locator("#smart-category")).to_have_value("親友神選擇")
-    expect(page.locator("#smart-group option")).to_have_count(7)
-    page.locator("#smart-group").select_option("family-micro-power")
+    expect(page.locator("#smart-category")).to_have_value("生活有梗")
+    expect(page.locator("#smart-group option")).to_have_count(5)
+    page.locator("#smart-group").select_option("life-power-cost")
     page.get_by_role("button", name="生成題庫").click()
     expect(page.locator("[data-slot]")).to_have_count(16)
-    assert page.evaluate("edit.topic.category") == "親友神選擇"
+    assert page.evaluate("edit.topic.category") == "生活有梗"
     first_family = page.locator("[data-slot]").evaluate_all("(inputs) => inputs.map(x => x.value)")
+    assert all("｜" in choice for choice in first_family), "Every power has a visible drawback"
     page.get_by_role("button", name="智慧換一組").click()
-    assert set(first_family) != set(page.locator("[data-slot]").evaluate_all("(inputs) => inputs.map(x => x.value)"))
+    refreshed = page.locator("[data-slot]").evaluate_all("(inputs) => inputs.map(x => x.value)")
+    assert set(first_family) != set(refreshed)
+    assert all("｜" in choice for choice in refreshed), "Refill stays in the ability-with-drawback topic"
     page.get_by_role("button", name="開始對戰").click()
     expect(page.locator(".choice.choice-text")).to_have_count(2)
     for _ in range(15):
+        assert all("｜" in t for t in page.locator(".choice.choice-text strong").all_text_contents()), (page.locator(".choice.choice-text strong").all_text_contents(), page.evaluate("game?.rounds[game.round][game.index]"))
         page.locator("#choice0").click()
     expect(page.locator(".resulthero h1")).not_to_be_empty()
     page.locator(".brand").click()
