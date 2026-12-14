@@ -1,0 +1,28 @@
+{
+  "baseArtifact": 16712653973,
+  "method": "Preserve the exact existing photos. Verified identifiable lead subject, 500 px image decode, original official Republic of Korea Flickr IDs, live Commons revisions, matching visual source and CC BY-SA 4.0 license with Commons VRT and independent dated Flickr review.",
+  "approvals": {
+    "male|池昌旭": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Ji_Chang-wook.jpg/500px-Ji_Chang-wook.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source": "https://commons.wikimedia.org/wiki/File:Ji%20Chang-wook.jpg",
+      "credit": "Republic of Korea",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "revision": 1291091121,
+      "sha1": "91c78d5fb6098018d9c12a2356bf277efcebe9a4",
+      "original_source": "https://www.flickr.com/photos/koreanet/55283768584/",
+      "evidence": "Official Republic of Korea Flickr photo with matching item number, dated Commons FlickrReview pass, and Commons VRT permission category for Korea.net."
+    },
+    "female|全智賢": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Jun_Ji-hyun.jpg/500px-Jun_Ji-hyun.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source": "https://commons.wikimedia.org/wiki/File:Jun%20Ji-hyun.jpg",
+      "credit": "Republic of Korea",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "revision": 1258694069,
+      "sha1": "c54b707f49c6cece7f996b990a9aaaa325742942",
+      "original_source": "https://www.flickr.com/photos/koreanet/55283943605/",
+      "evidence": "Official Republic of Korea Flickr photo with matching item number, dated Commons FlickrReview pass, and Commons VRT permission category for Korea.net."
+    }
+  }
+}
