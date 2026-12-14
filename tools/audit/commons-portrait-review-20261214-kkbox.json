@@ -1,0 +1,36 @@
+{
+  "baseArtifact": 16704571976,
+  "method": "Exact visible singer, original Flickr item, recorded Wikimedia Commons license review and image decoding were verified. Includes fixed URLs and credit, no binary photographs.",
+  "approvals": {
+    "female|白安": {
+      "source": "https://commons.wikimedia.org/wiki/File:%E7%99%BD%E5%AE%89_(16295352548).jpg",
+      "revision": 1207962535,
+      "sha1": "7d85fdfc20d5ba681ce4f3f0fc6c2df594c442de",
+      "evidence": "Flickr origin exact item 16295352548 and Commons FlickrReview pass on 2022-07-11; stage performance at the 2015 KKBOX Music Awards, file description identifies 白安."
+    },
+    "fsinger|白安": {
+      "source": "https://commons.wikimedia.org/wiki/File:%E7%99%BD%E5%AE%89_(16295352548).jpg",
+      "revision": 1207962535,
+      "sha1": "7d85fdfc20d5ba681ce4f3f0fc6c2df594c442de",
+      "evidence": "Flickr origin exact item 16295352548 and Commons FlickrReview pass on 2022-07-11; stage performance at the 2015 KKBOX Music Awards, file description identifies 白安."
+    },
+    "fsinger|莫文蔚": {
+      "source": "https://commons.wikimedia.org/wiki/File:%E8%8E%AB%E6%96%87%E8%94%9A_(16297184757).jpg",
+      "revision": 1288835168,
+      "sha1": "0f76022ae92916999c3c00d7ab119e921c0f2c1f",
+      "evidence": "Matching original Flickr item and explicit dated Commons Flickr review: {{FlickreviewR|status=passed|author=genewang0123|sourceurl=https://flickr.com/photos/56814157@N03/16297184757|archive=|reviewdate=2022-07-11 07:36:49|reviewlicense=cc-by-2.0|reviewer=FlickreviewR 2}}"
+    },
+    "female|梁文音": {
+      "source": "https://commons.wikimedia.org/wiki/File:%E6%A2%81%E6%96%87%E9%9F%B3_(16482120992).jpg",
+      "revision": 1203239562,
+      "sha1": "ab95fc90354b35b0a5de363852f2f1d02c01c5f7",
+      "evidence": "Matching original Flickr item and explicit dated Commons Flickr review: {{FlickreviewR|status=passed|author=genewang0123|sourceurl=https://flickr.com/photos/56814157@N03/16482120992|archive=|reviewdate=2022-07-11 07:36:47|reviewlicense=cc-by-2.0|reviewer=FlickreviewR 2}}"
+    },
+    "fsinger|梁文音": {
+      "source": "https://commons.wikimedia.org/wiki/File:%E6%A2%81%E6%96%87%E9%9F%B3_(16482120992).jpg",
+      "revision": 1203239562,
+      "sha1": "ab95fc90354b35b0a5de363852f2f1d02c01c5f7",
+      "evidence": "Matching original Flickr item and explicit dated Commons Flickr review: {{FlickreviewR|status=passed|author=genewang0123|sourceurl=https://flickr.com/photos/56814157@N03/16482120992|archive=|reviewdate=2022-07-11 07:36:47|reviewlicense=cc-by-2.0|reviewer=FlickreviewR 2}}"
+    }
+  }
+}
