@@ -1,5 +1,10 @@
 name: PICK - 建立圖片索引及部署
 on:
+  pull_request:
+    paths:
+      - '.github/workflows/pick-pages.yml'
+      - 'tools/review_image_release.py'
+      - 'tools/test_review_image_release.py'
   push:
     branches: [main]
     paths:
@@ -20,7 +25,7 @@ on:
   workflow_dispatch:
     inputs:
       deploy_site:
-        description: "Publish to the production site after complete link and source checks"
+        description: "Publish after required person/anime art and mobile checks"
         type: boolean
         default: false
 permissions:
@@ -31,7 +36,16 @@ concurrency:
   group: pick-image-index
   cancel-in-progress: false
 jobs:
+  release-tests:
+    if: ${{ github.event_name == 'pull_request' }}
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s tools -p 'test_*.py'
   build:
+    if: ${{ github.event_name != 'pull_request' }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -63,7 +77,7 @@ jobs:
           node tools/song-art-coverage.mjs _site/image-map.json _site/original-song-art-coverage.json
           python3 tools/review_image_release.py _site/image-map.json
           cp _site/image-map.json .pick-cache/image-map.json
-          sed -i "s/v17.1.1-smart/v17.${GITHUB_RUN_ID}.${GITHUB_RUN_ATTEMPT}-smart/g" _site/sw.js
+          sed -i "s/^const CACHE=PREFIX+'[^']*';/const CACHE=PREFIX+'v17.${GITHUB_RUN_ID}.${GITHUB_RUN_ATTEMPT}';/" _site/sw.js
       - name: Upload URL index and audit report
         if: always()
         uses: actions/upload-artifact@v4
@@ -81,10 +95,10 @@ jobs:
             _site/rights-pending.csv
           if-no-files-found: warn
       - name: Remove internal reports before packaging Pages
-        run: rm -f _site/smart-image-coverage.json _site/original-song-art-coverage.json _site/rights-summary.json _site/rights-pending.csv
-      - name: Require complete image responses and exact source review before release
+        run: rm -f _site/smart-image-coverage.json _site/original-song-art-coverage.json _site/rights-summary.json _site/rights-pending.csv _site/image-status.csv _site/missing-images.csv _site/unverified-images.csv _site/coverage.json
+      - name: Require reviewed person and anime images and omit unreviewed optional covers
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy_site == true }}
-        run: python3 tools/review_image_release.py --require-release _site/image-map.json
+        run: python3 tools/review_image_release.py --require-release --prepare-production-html _site/index.html _site/image-map.json
       - uses: actions/setup-python@v5
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy_site == true }}
         with:
@@ -119,3 +133,4 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
