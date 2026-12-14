@@ -1,0 +1,23 @@
+{
+  "baseArtifact": 16727789882,
+  "approvals": {
+    "male|吳尊": {
+      "source": "https://commons.wikimedia.org/wiki/File:%E5%90%B3%E5%B0%8A.JPG",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "credit": "Onlymyself65536",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/%E5%90%B3%E5%B0%8A.JPG/960px-%E5%90%B3%E5%B0%8A.JPG",
+      "revision": 1109455667,
+      "evidence": "Photographer self-published an identifiable photo from the 2010 Taichung release signing. The wide preview was inspected and decoded."
+    },
+    "male|新田真劍佑": {
+      "source": "https://commons.wikimedia.org/wiki/File:Mackenyu.jpg",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Ferfive",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Mackenyu.jpg/500px-Mackenyu.jpg",
+      "revision": 1260891269,
+      "evidence": "Photographer self-published an identifiable photo from the 2023 Fun Convention in Mexico City. The portrait preview was inspected and decoded."
+    }
+  }
+}
