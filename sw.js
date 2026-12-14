@@ -1,5 +1,5 @@
 const PREFIX='pick-pwa-'+self.registration.scope+'-';
-const CACHE=PREFIX+'v17.1.3-text-cards';
+const CACHE=PREFIX+'v17.1.4-gemini-first';
 const IMAGES=PREFIX+'fixed-images-v16';
 const MAX=160;
 const APP=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/icon.svg','./image-map.json','./ai-config.json','./smart-engine.js'];
