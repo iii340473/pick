@@ -10,10 +10,17 @@ from urllib.request import Request, urlopen, HTTPRedirectHandler, build_opener
 from urllib.error import HTTPError
 
 HOSTS={'upload.wikimedia.org','thumb.wikimedia.org','cdn.myanimelist.net','coverartarchive.org'}
+def official_still(url):
+ try:
+  u=urlparse(url)
+  return (u.scheme=='https' and u.netloc=='www.ghibli.jp' and not (u.query or u.fragment or u.params)
+          and bool(re.fullmatch(r'/gallery/[a-z]+[0-9]{3}\.jpg',u.path)))
+ except (ValueError,TypeError):return False
+
 def allowed(url,redirect=False):
  try:
   u=urlparse(url);h=u.hostname or ''
-  return u.scheme=='https' and not u.username and not u.password and not u.port and (h in HOSTS or (redirect and (h=='archive.org' or h.endswith('.archive.org'))))
+  return official_still(url) or (u.scheme=='https' and not u.username and not u.password and not u.port and (h in HOSTS or (redirect and (h=='archive.org' or h.endswith('.archive.org')))))
  except ValueError:return False
 class Redirects(HTTPRedirectHandler):
  def redirect_request(self,req,fp,code,msg,headers,newurl):
@@ -104,3 +111,4 @@ def report(path,live=False):
  print(json.dumps(summary,ensure_ascii=False,indent=2));return summary
 if __name__=='__main__':
  a=argparse.ArgumentParser();a.add_argument('map');a.add_argument('--live',action='store_true');args=a.parse_args();report(args.map,args.live)
+

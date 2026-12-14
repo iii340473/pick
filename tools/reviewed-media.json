@@ -1,1 +1,50 @@
-{}
+{
+  "anime|千與千尋(神隱少女)": {
+    "url": "https://www.ghibli.jp/gallery/chihiro002.jpg",
+    "source": "https://www.ghibli.jp/works/chihiro/",
+    "credit": "© 2001 Hayao Miyazaki/Studio Ghibli, NDDTM",
+    "license": "吉卜力工作室官方劇照使用說明（常識範圍）",
+    "license_url": "https://www.ghibli.jp/works/chihiro/",
+    "reuse_evidence": "https://www.ghibli.jp/works/chihiro/"
+  },
+  "anime|霍爾的移動城堡": {
+    "url": "https://www.ghibli.jp/gallery/howl003.jpg",
+    "source": "https://www.ghibli.jp/works/howl/",
+    "credit": "© 2004 Diana Wynne Jones/Hayao Miyazaki/Studio Ghibli, NDDMT",
+    "license": "吉卜力工作室官方劇照使用說明（常識範圍）",
+    "license_url": "https://www.ghibli.jp/works/howl/",
+    "reuse_evidence": "https://www.ghibli.jp/works/howl/"
+  },
+  "anime|崖上的波妞": {
+    "url": "https://www.ghibli.jp/gallery/ponyo003.jpg",
+    "source": "https://www.ghibli.jp/works/ponyo/",
+    "credit": "© 2008 Hayao Miyazaki/Studio Ghibli, NDHDMT",
+    "license": "吉卜力工作室官方劇照使用說明（常識範圍）",
+    "license_url": "https://www.ghibli.jp/works/ponyo/",
+    "reuse_evidence": "https://www.ghibli.jp/works/ponyo/"
+  },
+  "anime|借物少女艾莉緹": {
+    "url": "https://www.ghibli.jp/gallery/karigurashi003.jpg",
+    "source": "https://www.ghibli.jp/works/karigurashi/",
+    "credit": "© 2010 Mary Norton/Keiko Niwa/Studio Ghibli, NDHDMTW",
+    "license": "吉卜力工作室官方劇照使用說明（常識範圍）",
+    "license_url": "https://www.ghibli.jp/works/karigurashi/",
+    "reuse_evidence": "https://www.ghibli.jp/works/karigurashi/"
+  },
+  "anime|風起": {
+    "url": "https://www.ghibli.jp/gallery/kazetachinu001.jpg",
+    "source": "https://www.ghibli.jp/works/kazetachinu/",
+    "credit": "© 2013 Hayao Miyazaki/Studio Ghibli, NDHDMTK",
+    "license": "吉卜力工作室官方劇照使用說明（常識範圍）",
+    "license_url": "https://www.ghibli.jp/works/kazetachinu/",
+    "reuse_evidence": "https://www.ghibli.jp/works/kazetachinu/"
+  },
+  "anime|蒼鷺與少年": {
+    "url": "https://www.ghibli.jp/gallery/kimitachi003.jpg",
+    "source": "https://www.ghibli.jp/works/kimitachi/",
+    "credit": "© 2023 Hayao Miyazaki/Studio Ghibli",
+    "license": "吉卜力工作室官方劇照使用說明（常識範圍）",
+    "license_url": "https://www.ghibli.jp/works/kimitachi/",
+    "reuse_evidence": "https://www.ghibli.jp/works/kimitachi/"
+  }
+}

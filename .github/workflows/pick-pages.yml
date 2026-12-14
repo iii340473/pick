@@ -5,6 +5,9 @@ on:
       - '.github/workflows/pick-pages.yml'
       - 'tools/review_image_release.py'
       - 'tools/test_review_image_release.py'
+      - 'tools/validate_image_map.py'
+      - 'tools/reviewed-media.json'
+      - 'tools/smoke-official-art-browser.py'
   push:
     branches: [main]
     paths:
@@ -44,6 +47,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 -m unittest discover -s tools -p 'test_*.py'
+      - name: Check approved stills load and show credits on mobile
+        run: |
+          python3 -m pip install playwright==1.66.0
+          PICK_BROWSER_PATH="$(command -v google-chrome)" python3 tools/smoke-official-art-browser.py
   build:
     if: ${{ github.event_name != 'pull_request' }}
     runs-on: ubuntu-latest
@@ -72,6 +79,7 @@ jobs:
           cp index.html manifest.webmanifest sw.js ART_NOTICES.txt image-map.json ai-config.json smart-engine.js README.txt _site/
           cp -r icons _site/
           python3 tools/build_image_map.py --previous .pick-cache/image-map.json --output _site/image-map.json
+          python3 tools/review_image_release.py --apply-official-stills _site/image-map.json
           python3 tools/validate_image_map.py _site/image-map.json --live
           node tools/smart-image-coverage.mjs _site/image-map.json _site/smart-image-coverage.json
           node tools/song-art-coverage.mjs _site/image-map.json _site/original-song-art-coverage.json

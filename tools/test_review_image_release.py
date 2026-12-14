@@ -2,7 +2,8 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
-from review_image_release import PLAN, audit, load_reviewed_media, production_entries, release_html, status
+from review_image_release import PLAN, apply_official_stills, audit, load_reviewed_media, production_entries, release_html, status
+from validate_image_map import allowed
 
 
 class ReviewImageReleaseTest(unittest.TestCase):
@@ -80,4 +81,40 @@ class ReviewImageReleaseTest(unittest.TestCase):
             path.write_text(html.replace("ANIME_PACK = {}", 'ANIME_PACK = {"unreviewed":true}'), encoding="utf-8")
             with self.assertRaises(ValueError):
                 release_html(path)
+
+    def test_studio_still_matches_one_work_and_requires_fresh_link_check(self):
+        key = "anime|千與千尋(神隱少女)"
+        work = "https://www.ghibli.jp/works/chihiro/"
+        still = "https://www.ghibli.jp/gallery/chihiro001.jpg"
+        review = dict(url=still, source=work, license_url=work, reuse_evidence=work,
+                      credit="Studio Ghibli", license="Publisher still reuse notice")
+        rows = {key: dict(self.row, id="anime-036", name="千與千尋（神隱少女）", topic="anime")}
+        with TemporaryDirectory() as d:
+            path = Path(d) / "media.json"
+            path.write_text(json.dumps({key: review}), encoding="utf-8")
+            approved = load_reviewed_media(rows, set(), path)
+            apply_official_stills(rows, approved)
+            self.assertEqual(status(key, rows[key], approved), "reviewed_link_pending")
+            rows[key]["http_check"] = "image_response_ok"
+            self.assertEqual(status(key, rows[key], approved), "reviewed")
+            path.write_text(json.dumps({key: dict(review, url=still.replace("chihiro", "howl"))}), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                load_reviewed_media(rows, set(), path)
+        self.assertTrue(allowed(still))
+        self.assertFalse(allowed(still.replace("/gallery/", "/images/")))
+        self.assertFalse(allowed(still + "?other=1"))
+        self.assertFalse(allowed(still.replace("www.ghibli.jp", "www.ghibli.jp.example.com")))
+
+    def test_production_shell_accepts_only_selected_third_party_still(self):
+        art = "https://www.ghibli.jp/gallery/chihiro002.jpg"
+        work = "https://www.ghibli.jp/works/chihiro/"
+        with TemporaryDirectory() as d:
+            # Use the actual checked-in runtime markers, so template changes fail closed.
+            shell = Path(d) / "index.html"
+            shell.write_bytes(Path(__file__).resolve().parents[1].joinpath("index.html").read_bytes())
+            release_html(shell, {"anime": {"url": art, "source": work}})
+            html = shell.read_text(encoding="utf-8")
+            self.assertIn(f'["{art}"].includes(u.href)', html)
+            self.assertIn(f'["{work}"].includes(u.href)', html)
+            self.assertNotIn('https://www.ghibli.jp/gallery/chihiro001.jpg', html)
 
