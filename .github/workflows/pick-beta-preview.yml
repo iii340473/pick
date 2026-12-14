@@ -1,0 +1,54 @@
+name: PICK - 親友測試版部署 (Beta)
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/pick-beta-preview.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pick-image-index
+  cancel-in-progress: false
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the completed image index for this beta
+        uses: actions/download-artifact@v4
+        with:
+          name: PICK-image-index
+          run-id: '49200737147'
+          github-token: ${{ github.token }}
+          path: /tmp/pick-beta-index
+      - name: Package beta without modifying the production release workflow
+        run: |
+          set -eu
+          mkdir -p _site
+          cp index.html manifest.webmanifest sw.js ART_NOTICES.txt ai-config.json smart-engine.js README.txt _site/
+          cp -r icons _site/
+          test -s /tmp/pick-beta-index/image-map.json
+          cp /tmp/pick-beta-index/image-map.json _site/image-map.json
+          python3 tools/validate_image_map.py _site/image-map.json
+          sed -i "s/v17.1.1-smart/v17.beta.${GITHUB_RUN_ID}.${GITHUB_RUN_ATTEMPT}-smart/g" _site/sw.js
+          printf 'User-agent: *\nDisallow: /\n' > _site/robots.txt
+          python3 -c 'from pathlib import Path; p=Path("_site/index.html"); s=p.read_text(encoding="utf-8"); assert "<head>" in s; p.write_text(s.replace("<head>", "<head><meta name=\"robots\" content=\"noindex,nofollow\">", 1), encoding="utf-8")'
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: preview
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy family beta to public Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
