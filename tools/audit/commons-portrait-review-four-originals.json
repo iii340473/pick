@@ -1,0 +1,47 @@
+{
+  "male|王大陸": {
+    "source": "https://commons.wikimedia.org/wiki/File:TaLu.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "credit": "王愛粉",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/TaLu.jpg/500px-TaLu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "commons_revision": 1063316702,
+    "upload_sha1": "c0ab5d352ff1c929c1790f0f0fecc4c6063f9549",
+    "description": "​2016年10月18日 桃園送機 北京拍攝新電影",
+    "verification": "Existing exact image retained; depicted person identified by source and image inspected; creator license and live image checked."
+  },
+  "msinger|tank 呂建忠": {
+    "source": "https://commons.wikimedia.org/wiki/File:2008%20Nike%2B%20Human%20Race%20in%20Taipei%20TANK%20Lu.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "credit": "Rico Shen",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/2008_Nike%2B_Human_Race_in_Taipei_TANK_Lu.jpg/500px-2008_Nike%2B_Human_Race_in_Taipei_TANK_Lu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "commons_revision": 1253654891,
+    "upload_sha1": "1b30623db3766f06e9f974a33c0da32d391641dc",
+    "description": "Chien-chung \"TANK\" Lu, a vocalist from Taiwan.",
+    "verification": "Existing exact image retained; depicted person identified by source and image inspected; creator license and live image checked."
+  },
+  "msinger|吳克群": {
+    "source": "https://commons.wikimedia.org/wiki/File:Kenji%20Wu%40Taipei%20New%20Year%27s%20Eve%20Party%202011.JPG",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "credit": "Tksteven",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Kenji_Wu%40Taipei_New_Year%27s_Eve_Party_2011.JPG/500px-Kenji_Wu%40Taipei_New_Year%27s_Eve_Party_2011.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "commons_revision": 1266637827,
+    "upload_sha1": "5cc72204bd32ba35569a1c55cccd3f639029a83e",
+    "description": "Kenji Wu performed in Taipei New Year's Eve Party 2011",
+    "verification": "Existing exact image retained; depicted person identified by source and image inspected; creator license and live image checked."
+  },
+  "msinger|post malone": {
+    "source": "https://commons.wikimedia.org/wiki/File:Post%20Malone%20July%202021%20%28cropped%29.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "credit": "Chrisallmeid（原照，Commons 裁切版）",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Post_Malone_July_2021_%28cropped%29.jpg/500px-Post_Malone_July_2021_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "commons_revision": 930705836,
+    "upload_sha1": "fb872ba4de1daa8cfdd6324948ab867e4a9563e1",
+    "description": "A live performance shot of Post Malone",
+    "verification": "Existing exact image retained; depicted person identified by source and image inspected; creator license and live image checked.",
+    "original_license_source": "https://commons.wikimedia.org/w/index.php?title=File:Post_Malone_July_2021.jpg&oldid=862139745"
+  }
+}
