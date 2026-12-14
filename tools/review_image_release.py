@@ -3,6 +3,7 @@
 import argparse
 import csv
 import json
+import re
 from collections import Counter
 from pathlib import Path
 
@@ -80,22 +81,68 @@ def audit(entries, reviewed):
     return report, rows
 
 
+def production_entries(entries, reviewed, plan=PLAN):
+    """Require exact photos/art for people and anime; package unreviewed songs without art."""
+    output = {}
+    counts = {}
+    for item in plan:
+        key, kind = item["key"], item["type"]
+        row = entries[key]
+        state = status(key, row, reviewed)
+        counts.setdefault(kind, Counter())
+        if kind in {"person", "anime"}:
+            counts[kind]["ready" if state == "reviewed" and row.get("kind") == kind else "blocked"] += 1
+        elif kind == "song":
+            if state != "reviewed" or row.get("kind") != "song":
+                output[key] = {field: row[field] for field in ("id", "name", "topic")}
+                output[key].update(kind="fallback", status="本題可直接遊玩，封面非必備")
+                counts[kind]["without_art"] += 1
+                continue
+            counts[kind]["ready"] += 1
+        else:
+            counts[kind]["ready" if state == "built_in" else "blocked"] += 1
+        output[key] = row
+    return output, counts
+
+
+def release_html(path):
+    html = path.read_text(encoding="utf-8")
+    for pack in ("ANIME_PACK", "FIXED_IMAGE_PACK"):
+        if not re.search(rf"^const {pack} = \{{\}};", html, re.M):
+            raise ValueError(f"{pack} must be empty in the production shell: use the reviewed index.")
+    html, count = re.subn(r"^const FIXED_REMOTE_SEED = .*?;\s*$",
+                          "const FIXED_REMOTE_SEED = {};", html, flags=re.M)
+    if count != 1:
+        raise ValueError("Expected exactly one embedded remote image seed.")
+    path.write_text(html, encoding="utf-8")
+
+
 def main():
     cli = argparse.ArgumentParser()
     cli.add_argument("image_map", type=Path)
     cli.add_argument("--require-release", action="store_true")
+    cli.add_argument("--prepare-production-html", type=Path)
     args = cli.parse_args()
-    entries = json.loads(args.image_map.read_text(encoding="utf-8"))["entries"]
+    if args.prepare_production_html and not args.require_release:
+        cli.error("--prepare-production-html requires --require-release")
+    data = json.loads(args.image_map.read_text(encoding="utf-8"))
+    entries = data["entries"]
     expected = {r["key"]: r["id"] for r in PLAN}
     if {key: row.get("id") for key, row in entries.items()} != expected:
         raise SystemExit("Catalog IDs do not match the approved release plan.")
     disabled = {r["key"] for r in PLAN if r.get("disabled")}
     reviewed = load_curated(entries, disabled) | load_reviewed_media(entries, disabled)
     report, queue = audit(entries, reviewed)
+    output, counts = production_entries(entries, reviewed)
+    report["production_scope"] = counts
     print(json.dumps(report, ensure_ascii=False, indent=2))
     if args.require_release:
-        if not (report["links_complete"] and report["source_review_complete"]):
-            raise SystemExit("Release blocked: complete checks and source review are required. See the PICK-image-index audit.")
+        if any(count["blocked"] for count in counts.values()):
+            raise SystemExit("Release blocked: verified person/anime images and native icons are required. See the PICK-image-index audit.")
+        if args.prepare_production_html:
+            release_html(args.prepare_production_html)
+            data["entries"] = output
+            args.image_map.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         return
     folder = args.image_map.parent
     (folder / "rights-summary.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -108,3 +155,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
