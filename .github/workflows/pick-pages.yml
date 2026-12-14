@@ -85,6 +85,23 @@ jobs:
       - name: Require complete image responses and exact source review before release
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy_site == true }}
         run: python3 tools/review_image_release.py --require-release _site/image-map.json
+      - uses: actions/setup-python@v5
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy_site == true }}
+        with:
+          python-version: '3.12'
+      - name: Test the ten original topics in the packaged site before deployment
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy_site == true }}
+        run: |
+          set -eu
+          python -m pip install playwright==1.66.0
+          python -m http.server 8716 --bind 127.0.0.1 --directory _site >/tmp/pick-original-release-http.log 2>&1 &
+          for attempt in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8716/ -o /dev/null; then break; fi
+            sleep 1
+          done
+          export PICK_BROWSER_PATH="$(command -v google-chrome)"
+          test -n "$PICK_BROWSER_PATH"
+          python tools/smoke-original-browser.py
       - uses: actions/configure-pages@v5
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy_site == true }}
       - uses: actions/upload-pages-artifact@v3
