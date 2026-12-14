@@ -6,13 +6,20 @@ import json
 import re
 from collections import Counter
 from pathlib import Path
+from urllib.parse import urlparse
 
 from build_image_map import PLAN, load_curated, safe_url
+from validate_image_map import official_still
 
 APPROVAL_FIELDS = ("url", "source", "credit", "license", "license_url")
 NATIVE = {"flag", "illustration"}
 MEDIA = Path(__file__).with_name("reviewed-media.json")
 SUPPORTED_IMAGE_HOSTS = {"upload.wikimedia.org", "thumb.wikimedia.org", "cdn.myanimelist.net", "coverartarchive.org"}
+GHIBLI_WORKS = {
+    "anime|千與千尋(神隱少女)": "chihiro", "anime|霍爾的移動城堡": "howl",
+    "anime|崖上的波妞": "ponyo", "anime|借物少女艾莉緹": "karigurashi",
+    "anime|風起": "kazetachinu", "anime|蒼鷺與少年": "kimitachi",
+}
 
 
 def load_reviewed_media(entries, disabled, path=MEDIA):
@@ -30,14 +37,31 @@ def load_reviewed_media(entries, disabled, path=MEDIA):
         fields = (*APPROVAL_FIELDS, "reuse_evidence")
         if not all(isinstance(row.get(field), str) and row[field].strip() for field in fields):
             raise ValueError("Incomplete reviewed media: " + key)
-        from urllib.parse import urlparse
         rights_host = urlparse(row["reuse_evidence"]).hostname
         if not rights_host or not safe_url(row["reuse_evidence"], {rights_host}):
             raise ValueError("Missing public reuse evidence: " + key)
-        if not safe_url(row["url"], SUPPORTED_IMAGE_HOSTS):
+        if official_still(row["url"]):
+            slug = GHIBLI_WORKS.get(key)
+            work = f"https://www.ghibli.jp/works/{slug}/"
+            if (not slug or not re.fullmatch(rf"/gallery/{slug}[0-9]{{3}}\.jpg", urlparse(row["url"]).path)
+                    or any(row[field] != work for field in ("source", "license_url", "reuse_evidence"))):
+                raise ValueError("Studio still and reuse evidence must match the exact work: " + key)
+        elif not safe_url(row["url"], SUPPORTED_IMAGE_HOSTS):
             raise ValueError("Unsupported reviewed media image URL: " + key)
         output[key] = row
     return output
+
+
+def apply_official_stills(entries, reviewed):
+    """Substitute only approved work stills in the audit/release copy, never in the seed."""
+    for key, row in reviewed.items():
+        if official_still(row["url"]):
+            entry = entries[key]
+            if entry.get("kind") == "anime" and all(entry.get(field) == row[field] for field in APPROVAL_FIELDS):
+                continue
+            entries[key] = {field: entry[field] for field in ("id", "name", "topic")}
+            entries[key].update({field: row[field] for field in APPROVAL_FIELDS},
+                                kind="anime", status="官方劇照已核對；待檢查圖片連線", label="官方劇照")
 
 
 def status(key, row, reviewed):
@@ -105,7 +129,7 @@ def production_entries(entries, reviewed, plan=PLAN):
     return output, counts
 
 
-def release_html(path):
+def release_html(path, entries=None):
     html = path.read_text(encoding="utf-8")
     for pack in ("ANIME_PACK", "FIXED_IMAGE_PACK"):
         if not re.search(rf"^const {pack} = \{{\}};", html, re.M):
@@ -114,6 +138,22 @@ def release_html(path):
                           "const FIXED_REMOTE_SEED = {};", html, flags=re.M)
     if count != 1:
         raise ValueError("Expected exactly one embedded remote image seed.")
+    stills = [row for row in (entries or {}).values()
+              if official_still(row.get("url", ""))]
+    if stills:
+        art = sorted({row["url"] for row in stills})
+        works = sorted({row["source"] for row in stills})
+        if any(work not in {f"https://www.ghibli.jp/works/{slug}/" for slug in GHIBLI_WORKS.values()} for work in works):
+            raise ValueError("Unlisted studio work source.")
+        src = "['commons.wikimedia.org','musicbrainz.org','myanimelist.net','coverartarchive.org','creativecommons.org'].includes(u.hostname)"
+        replacements = {
+            "remoteHosts.has(u.hostname)": f"(remoteHosts.has(u.hostname)||{json.dumps(art)}.includes(u.href))",
+            src: f"({src}||{json.dumps(works)}.includes(u.href))",
+        }
+        for old, new in replacements.items():
+            if html.count(old) != 1:
+                raise ValueError("Expected exactly one image or source validator marker.")
+            html = html.replace(old, new, 1)
     path.write_text(html, encoding="utf-8")
 
 
@@ -121,6 +161,7 @@ def main():
     cli = argparse.ArgumentParser()
     cli.add_argument("image_map", type=Path)
     cli.add_argument("--require-release", action="store_true")
+    cli.add_argument("--apply-official-stills", action="store_true")
     cli.add_argument("--prepare-production-html", type=Path)
     args = cli.parse_args()
     if args.prepare_production_html and not args.require_release:
@@ -132,6 +173,12 @@ def main():
         raise SystemExit("Catalog IDs do not match the approved release plan.")
     disabled = {r["key"] for r in PLAN if r.get("disabled")}
     reviewed = load_curated(entries, disabled) | load_reviewed_media(entries, disabled)
+    if args.apply_official_stills:
+        if args.require_release or args.prepare_production_html:
+            cli.error("--apply-official-stills must run separately before link validation")
+        apply_official_stills(entries, reviewed)
+        args.image_map.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        return
     report, queue = audit(entries, reviewed)
     output, counts = production_entries(entries, reviewed)
     report["production_scope"] = counts
@@ -140,7 +187,7 @@ def main():
         if any(count["blocked"] for count in counts.values()):
             raise SystemExit("Release blocked: verified person/anime images and native icons are required. See the PICK-image-index audit.")
         if args.prepare_production_html:
-            release_html(args.prepare_production_html)
+            release_html(args.prepare_production_html, output)
             data["entries"] = output
             args.image_map.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         return
