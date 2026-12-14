@@ -7,6 +7,7 @@ on:
       - 'tools/test_review_image_release.py'
       - 'tools/validate_image_map.py'
       - 'tools/reviewed-media.json'
+      - 'tools/smoke-official-art-browser.py'
   push:
     branches: [main]
     paths:
@@ -46,6 +47,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 -m unittest discover -s tools -p 'test_*.py'
+      - name: Check approved stills load and show credits on mobile
+        run: |
+          python3 -m pip install playwright==1.66.0
+          PICK_BROWSER_PATH="$(command -v google-chrome)" python3 tools/smoke-official-art-browser.py
   build:
     if: ${{ github.event_name != 'pull_request' }}
     runs-on: ubuntu-latest
