@@ -1,0 +1,43 @@
+name: PICK original topics mobile regression
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'smart-engine.js'
+      - 'tools/image-plan.json'
+      - 'tools/smoke-original-browser.py'
+      - '.github/workflows/pick-original-test.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'smart-engine.js'
+      - 'tools/image-plan.json'
+      - 'tools/smoke-original-browser.py'
+      - '.github/workflows/pick-original-test.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  original-topics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install mobile browser test dependencies
+        run: python -m pip install playwright==1.66.0
+      - name: Play all ten original topics without relying on image CDNs
+        run: |
+          set -eu
+          python -m http.server 8716 --bind 127.0.0.1 >/tmp/pick-original-http.log 2>&1 &
+          for attempt in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8716/ -o /dev/null; then break; fi
+            sleep 1
+          done
+          export PICK_BROWSER_PATH="$(command -v google-chrome)"
+          test -n "$PICK_BROWSER_PATH"
+          python tools/smoke-original-browser.py
