@@ -1,0 +1,15 @@
+{
+  "baseArtifact": 16722647802,
+  "approvals": {
+    "male|王陽明": {
+      "source": "https://commons.wikimedia.org/wiki/File:Sunny_Wang_20120511_1.jpg",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "credit": "Devan Hsu",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Sunny_Wang_20120511_1.jpg/500px-Sunny_Wang_20120511_1.jpg",
+      "original_source": "https://www.flickr.com/photos/devanboy/7177547754",
+      "commons_revision": 1115807336,
+      "evidence": "Creator Flickr photo is titled 王陽明 and displays CC BY-SA 2.0. Commons Flickr review passed 2015-10-11. The original and Commons 500px preview both decoded and their normalized pixel comparison matched. Adds a missing photo without replacing any existing image."
+    }
+  }
+}

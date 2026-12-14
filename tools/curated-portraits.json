@@ -1573,5 +1573,12 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Jun_Ji-hyun.jpg/500px-Jun_Ji-hyun.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  "male|王陽明": {
+    "source": "https://commons.wikimedia.org/wiki/File:Sunny_Wang_20120511_1.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "credit": "Devan Hsu",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Sunny_Wang_20120511_1.jpg/500px-Sunny_Wang_20120511_1.jpg"
   }
 }
