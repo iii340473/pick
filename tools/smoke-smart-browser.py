@@ -26,6 +26,23 @@ with sync_playwright() as runner:
     expect(page.locator(".slot").first.get_by_text("原創插圖", exact=True)).to_have_count(1)
     page.locator(".brand").click()
 
+    page.locator(".landingactions [data-smart]").click()
+    expect(page.locator("#smart-category")).to_have_value("親友神選擇")
+    expect(page.locator("#smart-group option")).to_have_count(7)
+    page.locator("#smart-group").select_option("family-micro-power")
+    page.get_by_role("button", name="生成題庫").click()
+    expect(page.locator("[data-slot]")).to_have_count(16)
+    assert page.evaluate("edit.topic.category") == "親友神選擇"
+    first_family = page.locator("[data-slot]").evaluate_all("(inputs) => inputs.map(x => x.value)")
+    page.get_by_role("button", name="智慧換一組").click()
+    assert set(first_family) != set(page.locator("[data-slot]").evaluate_all("(inputs) => inputs.map(x => x.value)"))
+    page.get_by_role("button", name="開始對戰").click()
+    expect(page.locator(".choice.choice-text")).to_have_count(2)
+    for _ in range(15):
+        page.locator("#choice0").click()
+    expect(page.locator(".resulthero h1")).not_to_be_empty()
+    page.locator(".brand").click()
+
     def generate():
         before = page.evaluate("localStorage.getItem('pick-smart-engine-v1')")
         page.locator(".landingactions [data-smart]").click()
