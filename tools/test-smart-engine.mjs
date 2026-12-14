@@ -77,9 +77,8 @@ test('dedicated song illustrations are offline, labeled and preserve a user-uplo
  sandbox.mediaLocal['jay|發如雪']='custom';
  assert.equal(sandbox.pickOriginalSongImage({id:'jay'},'發如雪',false),'');
 });
-test('family scenarios are the default and preserve concrete, varied choices',()=>{
+test('family scenarios preserve concrete, varied choices',()=>{
  const family=added.filter(g=>g.category==='親友神選擇');
- assert.match(source,/const defaultCategory="親友神選擇"/);
  assert.equal(family.length,6);
  const e=factory(groups,seeded()), rng=factory(family,seeded());
  assert.deepEqual([...new Set(family.flatMap(g=>g.blocks.flat()))].length,192);
@@ -97,4 +96,24 @@ test('family scenarios are the default and preserve concrete, varied choices',()
  assert.equal(first.category,'親友神選擇');
  assert.ok(!family.some(g=>g.id==='hotpot'));
  assert.equal(e.generate({groupId:'hotpot'}).category,'美食');
+});
+
+test('life topics are the default: same-size pools, concrete choices, explicit tradeoffs',()=>{
+ assert.match(source,/const defaultCategory="生活有梗"/);
+ const life=added.filter(g=>g.category==='生活有梗');
+ assert.deepEqual(Array.from(life,g=>g.label),[
+  '職場上最討厭的同事行為','超能力二選一','超強能力但有副作用','男友加分特質'
+ ]);
+ assert.equal(new Set(life.flatMap(g=>g.blocks.flat())).size,128);
+ const e=factory(groups,seeded());
+ for(const g of life){
+  assert.deepEqual(Array.from(g.blocks,b=>b.length),[8,8,8,8]);
+  assert.ok(g.blocks.flat().every(x=>x.length>=4&&x.length<=23));
+  if(g.id==='life-power-cost')assert.ok(g.blocks.flat().every(x=>x.split('｜').length===2 && x.split('｜').every(Boolean)));
+  const d=e.generate({groupId:g.id}),another=e.generate({groupId:g.id,recent:[d]});
+  assert.equal(d.options.length,16);
+  assert.ok(d.options.every(x=>g.blocks.flat().includes(x)));
+  assert.notEqual(d.signature,another.signature);
+  assert.ok(d.options.filter(x=>another.options.includes(x)).length<=10);
+ }
 });
