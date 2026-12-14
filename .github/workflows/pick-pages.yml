@@ -5,6 +5,8 @@ on:
       - '.github/workflows/pick-pages.yml'
       - 'tools/review_image_release.py'
       - 'tools/test_review_image_release.py'
+      - 'tools/validate_image_map.py'
+      - 'tools/reviewed-media.json'
   push:
     branches: [main]
     paths:
@@ -72,6 +74,7 @@ jobs:
           cp index.html manifest.webmanifest sw.js ART_NOTICES.txt image-map.json ai-config.json smart-engine.js README.txt _site/
           cp -r icons _site/
           python3 tools/build_image_map.py --previous .pick-cache/image-map.json --output _site/image-map.json
+          python3 tools/review_image_release.py --apply-official-stills _site/image-map.json
           python3 tools/validate_image_map.py _site/image-map.json --live
           node tools/smart-image-coverage.mjs _site/image-map.json _site/smart-image-coverage.json
           node tools/song-art-coverage.mjs _site/image-map.json _site/original-song-art-coverage.json
