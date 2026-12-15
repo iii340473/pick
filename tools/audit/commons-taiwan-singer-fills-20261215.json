@@ -1,0 +1,42 @@
+[
+  {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/220702_%E9%BB%83%E5%AE%A3_03.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "descriptionurl": "https://commons.wikimedia.org/wiki/File:220702_%E9%BB%83%E5%AE%A3_03.png",
+    "sha1": "ee2244bcd7c2c8d6f96dcec9f6c0ee70feead052",
+    "width": 461,
+    "height": 703,
+    "file": "File:220702 黃宣 03.png",
+    "credit": "Play大明星",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "restrictions": "",
+    "revision": 1000011741,
+    "keys": [
+      "msinger|黃宣 yellow"
+    ],
+    "original_source": "https://www.youtube.com/watch?v=SFlIrNzghBY",
+    "reviewer": "Aurelio Sandoval (2024-06-19)",
+    "visual_match": "verified",
+    "asset_sha1_verified": true
+  },
+  {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/00/JiJiaJia_20121230.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "descriptionurl": "https://commons.wikimedia.org/wiki/File:JiJiaJia_20121230.JPG",
+    "sha1": "4ff0242cac2a174fddcde94237c6f0d56c7c3197",
+    "width": 3448,
+    "height": 4592,
+    "file": "File:JiJiaJia 20121230.JPG",
+    "credit": "Latinboy",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "restrictions": "",
+    "revision": 1186845381,
+    "keys": [
+      "fsinger|家家"
+    ],
+    "original_source": "https://commons.wikimedia.org/wiki/File:JiJiaJia_20121230.JPG",
+    "reviewer": "Photographer original and self-license; EXIF capture date matches event",
+    "visual_match": "verified",
+    "asset_sha1_verified": true
+  }
+]
