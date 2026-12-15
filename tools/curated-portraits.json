@@ -2378,5 +2378,26 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
     "source": "https://commons.wikimedia.org/wiki/File:JiJiaJia_20121230.JPG"
+  },
+  "msinger|太陽": {
+    "source": "https://commons.wikimedia.org/wiki/File:Taeyang_2012_2.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Taeyang_2012_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "Nicole Voon",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "fsinger|全昭彌": {
+    "source": "https://commons.wikimedia.org/wiki/File:Jeon_Somi_2020_(2).png",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Jeon_Somi_2020_%282%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "SBS Radio",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "msinger|charlie puth": {
+    "source": "https://commons.wikimedia.org/wiki/File:Charlie_Puth_2016.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/63/Charlie_Puth_2016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "Jeff Terrell",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0"
   }
 }
