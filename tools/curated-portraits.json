@@ -2644,5 +2644,19 @@
     "credit": "PlayIN",
     "license": "CC BY 3.0",
     "license_url": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "male|亨利・卡維爾": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Henry_Cavill_%2848417913146%29_%28cropped%29.jpg/500px-Henry_Cavill_%2848417913146%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Henry%20Cavill%20%2848417913146%29%20%28cropped%29.jpg",
+    "credit": "Gage Skidmore（Commons 裁切）",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "female|歐陽娜娜": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Nana_Ouyang_%2828524187571%29_%28cropped%29.jpg/500px-Nana_Ouyang_%2828524187571%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Nana%20Ouyang%20%2828524187571%29%20%28cropped%29.jpg",
+    "credit": "Eva Rinaldi（Commons 裁切）",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
   }
 }
