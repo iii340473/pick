@@ -2336,5 +2336,33 @@
     "credit": "Teemeah",
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "male|周興哲": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Eric_Chou_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "source": "https://commons.wikimedia.org/wiki/File:Eric_Chou_(cropped).jpg",
+    "credit": "Gene Wang (Commons crop)",
+    "license": "CC BY 2.5",
+    "license_url": "https://creativecommons.org/licenses/by/2.5"
+  },
+  "msinger|周興哲": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Eric_Chou_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "source": "https://commons.wikimedia.org/wiki/File:Eric_Chou_(cropped).jpg",
+    "credit": "Gene Wang (Commons crop)",
+    "license": "CC BY 2.5",
+    "license_url": "https://creativecommons.org/licenses/by/2.5"
+  },
+  "female|安心亞": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/archive/a/ae/20230328115959%212010-04-17_Amber-Ann.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "source": "https://commons.wikimedia.org/wiki/File:2010-04-17_Amber-Ann.jpg",
+    "credit": "Allen Chen",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "msinger|林志炫": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Terry_Lin_at_Sisy_Chen%27s_Music_Story_20140611.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "source": "https://commons.wikimedia.org/wiki/File:Terry_Lin_at_Sisy_Chen%27s_Music_Story_20140611.jpg",
+    "credit": "GU / 古天熱",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
   }
 }
