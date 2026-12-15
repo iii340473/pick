@@ -1,0 +1,44 @@
+[
+  {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Ko_Shibasaki_2020.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "descriptionurl": "https://commons.wikimedia.org/wiki/File:Ko_Shibasaki_2020.jpg",
+    "sha1": "1fed7511724e251b21178fb0a44fef5b303937ee",
+    "width": 300,
+    "height": 301,
+    "file": "File:Ko Shibasaki 2020.jpg",
+    "credit": "柴咲コウ 公式 Les Trois Graces",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "restrictions": "",
+    "revision": 1314214033,
+    "keys": [
+      "female|柴崎幸"
+    ],
+    "original_source": "https://www.youtube.com/watch?v=7uBnZGmWaks&t=54s",
+    "reviewer": "Puramyun31 (2021-04-24)",
+    "visual_match": "verified",
+    "asset_sha1_verified": true,
+    "reason": "missing portrait"
+  },
+  {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/96/Sia_Furler_in_concert.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "descriptionurl": "https://commons.wikimedia.org/wiki/File:Sia_Furler_in_concert.jpg",
+    "sha1": "cd132cf957825b89d06ce600642b2eb0a03d93e2",
+    "width": 1104,
+    "height": 1528,
+    "file": "File:Sia Furler in concert.jpg",
+    "credit": "AZAdam",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "restrictions": "",
+    "revision": 1305000634,
+    "keys": [
+      "fsinger|sia"
+    ],
+    "original_source": "https://www.flickr.com/photos/azadam/235647779/",
+    "reviewer": "FlickreviewR (2007-04-13)",
+    "visual_match": "verified",
+    "asset_sha1_verified": true,
+    "reason": "existing image obscures the face; replaced with a reviewed close-up"
+  }
+]
