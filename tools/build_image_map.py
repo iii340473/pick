@@ -266,6 +266,14 @@ def song_known_albums(c, rows, entries):
  print('既有專輯曲目比對:',len(out),'/',len(rows),flush=True)
  return out
 
+TAINAN_REVIEWED_PHOTO = {
+ "url": "https://upload.wikimedia.org/wikipedia/commons/b/be/Dino_Lee_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+ "source": "https://www.tainan.gov.tw/News_Content.aspx?n=13370&sms=9748&s=8610146",
+ "credit": "臺南市政府新聞及國際關係處",
+ "license": "臺南市政府網站資料開放宣告",
+ "license_url": "https://www.tainan.gov.tw/cp.aspx?n=13612"
+}
+
 def load_curated(entries,disabled,path=CURATED):
  """Read checked Commons portraits. Require exact topic key and usable credits."""
  records=json.loads(Path(path).read_text(encoding='utf-8'))
@@ -278,14 +286,15 @@ def load_curated(entries,disabled,path=CURATED):
    raise ValueError('Unknown curated portrait: '+key)
   if not isinstance(v,dict) or not all(isinstance(v.get(k),str) and v[k].strip() for k in ('url','source','license','license_url','credit')):
    raise ValueError('Incomplete curated portrait: '+key)
-  if not (safe_url(v['url'],{'upload.wikimedia.org','thumb.wikimedia.org'})
+  exact_tainan_photo = key == 'male|李玉璽' and all(v[k] == value for k,value in TAINAN_REVIEWED_PHOTO.items())
+  if not exact_tainan_photo and not (safe_url(v['url'],{'upload.wikimedia.org','thumb.wikimedia.org'})
           and safe_url(v['source'],{'commons.wikimedia.org'})
           and urlparse(v['source']).path.startswith('/wiki/File:')
           and safe_url(v['license_url'],{'creativecommons.org'})
           and re.fullmatch(r'CC BY(?:-SA)? [0-9]+\.[0-9]+|CC0 1\.0',v['license'])):
    raise ValueError('Unexpected Commons license or URL: '+key)
   out[key]={k:v[k] for k in ('url','source','license','license_url','credit')}
-  out[key].update(kind='person',status='已核對 Commons 檔案、作者與授權；連結仍須定期重驗',label='人物照片')
+  out[key].update(kind='person',status='已核對圖片、作者與公開使用條款；連結仍須定期重驗',label='人物照片')
  return out
 
 def build(output, previous=None, client=None):
