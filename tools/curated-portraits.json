@@ -2567,5 +2567,19 @@
     "credit": "AZAdam",
     "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "msinger|三浦大知": {
+    "source": "https://commons.wikimedia.org/wiki/File:Daichi_Miura_at_MTV_VMAJ_2014.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Daichi_Miura_at_MTV_VMAJ_2014.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "Norio NAKAYAMA",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "fsinger|濱崎步": {
+    "source": "https://commons.wikimedia.org/wiki/File:Ayumi_Hamasaki_in_London_(cropped).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Ayumi_Hamasaki_in_London_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "Laura Cervantes Roura (Commons crop)",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0"
   }
 }
