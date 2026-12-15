@@ -1,0 +1,44 @@
+[
+  {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Daichi_Miura_at_MTV_VMAJ_2014.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "descriptionurl": "https://commons.wikimedia.org/wiki/File:Daichi_Miura_at_MTV_VMAJ_2014.jpg",
+    "sha1": "36afe3e72c86e132c5cc5c65a5cf7df140e7fe4f",
+    "width": 1420,
+    "height": 2014,
+    "file": "File:Daichi Miura at MTV VMAJ 2014.jpg",
+    "credit": "Norio NAKAYAMA",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "restrictions": "",
+    "revision": 1187824693,
+    "keys": [
+      "msinger|三浦大知"
+    ],
+    "original_source": "https://www.flickr.com/photos/norio-nakayama/14234584869/",
+    "reviewer": "Leoboudv (2014-06-17)",
+    "visual_match": "verified",
+    "asset_sha1_verified": true
+  },
+  {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Ayumi_Hamasaki_in_London_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "descriptionurl": "https://commons.wikimedia.org/wiki/File:Ayumi_Hamasaki_in_London_(cropped).jpg",
+    "sha1": "88b630676d418070e00b45fd48e8c520e3603694",
+    "width": 728,
+    "height": 1147,
+    "file": "File:Ayumi Hamasaki in London (cropped).jpg",
+    "credit": "Laura Cervantes Roura (Commons crop)",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "restrictions": "",
+    "revision": 943607183,
+    "keys": [
+      "fsinger|濱崎步"
+    ],
+    "original_source": "https://commons.wikimedia.org/wiki/File:Ayumi_Hamasaki_in_London.jpg",
+    "reviewer": "VRT permission ticket 2010022410000379 for exact parent",
+    "visual_match": "verified",
+    "asset_sha1_verified": true,
+    "parent_file": "https://commons.wikimedia.org/wiki/File:Ayumi_Hamasaki_in_London.jpg",
+    "parent_sha1": "59132f255eb56e6e9aa6bf37785289ca255ff25f"
+  }
+]
