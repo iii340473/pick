@@ -1,0 +1,21 @@
+{
+  "catalog_id": "fsinger-129",
+  "title": "大塚愛",
+  "approved": {
+    "source": "https://commons.wikimedia.org/wiki/File:Ai_JE_2014.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Ai_JE_2014.jpg/500px-Ai_JE_2014.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "Bladd62",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "commons_revision": 1297415695,
+  "original_sha1": "3246de3cfce44f7ab0d512e7640669530c5e73f9",
+  "thumbnail_sha256": "8e76accf8ff6a47f7817c0871a0624d06ca2e74b5c0bccfd1e9b0dfbb57b575a",
+  "thumbnail_dimensions": [
+    500,
+    397
+  ],
+  "review": "Uploader identifies own work and separately labels the performance Japan Expo 2019. The filename and description mistake '2014'; camera capture was 2019-07-06 at the venue. The event video corroborates the distinctive outfit and lighting panels. Decoded original and 500px thumbnail, with subject visually matched.",
+  "event_organizer": "https://www.youtube.com/watch?v=gqfBWf1Bx7o",
+  "event_reference": "https://www.youtube.com/watch?v=ypMoi98rXBM"
+}
