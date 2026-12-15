@@ -1,0 +1,30 @@
+[
+  {
+    "id": "male-152",
+    "title": "敖犬",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Owodog_2009_in_Tainan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "descriptionurl": "https://commons.wikimedia.org/wiki/File:Owodog_2009_in_Tainan.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "revision": 1185008297,
+    "sha1": "a3947e3a5aefe516ea9bd944a76685964e406203",
+    "width": 960,
+    "height": 1280,
+    "credit": "Dessymona",
+    "review": "Photographer Dessymona, own work licensed CC BY-SA 3.0 and uploaded in 2009. Visual match to 敖犬（莊濠全）, solo portrait from a public promotion; decoded exact original."
+  },
+  {
+    "id": "male-212",
+    "title": "陳零九",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/WebTVAsia_%E7%B6%B2%E7%BE%85%E5%A4%A7%E6%98%8E%E6%98%9F_EP25%E3%80%90%E9%99%B3%E9%9B%B6%E4%B9%9D%EF%BD%98%E8%A8%B1%E6%9B%B8%E8%B1%AA%E3%80%9102.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "descriptionurl": "https://commons.wikimedia.org/wiki/File:WebTVAsia_%E7%B6%B2%E7%BE%85%E5%A4%A7%E6%98%8E%E6%98%9F_EP25%E3%80%90%E9%99%B3%E9%9B%B6%E4%B9%9D%EF%BD%98%E8%A8%B1%E6%9B%B8%E8%B1%AA%E3%80%9102.png",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "revision": 1000011635,
+    "sha1": "96796eb3cbefe6299282a7ec753092e0b4d3872d",
+    "width": 629,
+    "height": 943,
+    "credit": "WebTVAsiaTaiwan",
+    "review": "Retain existing same image bytes as accepted msinger-026 in run 49593034213; same solo subject and identical URL/source/credit/license. WebTVAsia interview still 02 confirmed CC BY 3.0 by Chiyako92; see commons-huang-nine-20261216.json."
+  }
+]
