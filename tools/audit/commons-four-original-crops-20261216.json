@@ -1,0 +1,126 @@
+[
+  {
+    "id": "male-044",
+    "title": "金城武",
+    "topic": "male",
+    "source": "https://commons.wikimedia.org/wiki/File:Takeshi_Kaneshiro_at_BIFF_Square,_2011_(cropped).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Takeshi_Kaneshiro_at_BIFF_Square%2C_2011_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "credit": "Jens-Olaf Walter（Wikimedia Commons 裁切版）",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "crop": {
+      "file": "File:Takeshi Kaneshiro at BIFF Square, 2011 (cropped).jpg",
+      "sha1": "8cb2e585e133cc9327e997b9cf1cc0b6371fca4d",
+      "revision": 1166773433
+    },
+    "original": {
+      "file": "File:Takeshi Kaneshiro and Tang Wei at BIFF Square, 2011.jpg",
+      "sha1": "d81584673e83c4302927d3ce475c6382e53bbcbf",
+      "revision": 920090926,
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Takeshi_Kaneshiro_and_Tang_Wei_at_BIFF_Square,_2011.jpg",
+      "source_license_review": "{{FlickreviewR|status=passed|author=Jens-Olaf|sourceurl=https://flickr.com/photos/65817306@N00/6225588347|archive=|reviewdate=2021-08-31 06:16:41|reviewlicense=cc-by-sa-2.0|reviewer=FlickreviewR 2}}"
+    },
+    "verified_runtime": {
+      "size_px": [
+        247,
+        329
+      ],
+      "sha256": "5673f19fc23582f5425da43c9c8aed33833f4dc9e11c687f5391ec08ef61fc7d",
+      "bytes": 66465
+    },
+    "visual_review": "Exact portrait visually checked; existing image URL retained."
+  },
+  {
+    "id": "male-107",
+    "title": "松坂桃李",
+    "topic": "male",
+    "source": "https://commons.wikimedia.org/wiki/File:Winner%27s_ceremony_Tokyo_yushun_(Japanese_derby)_2019_(47946102083)_(cropped).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Winner%27s_ceremony_Tokyo_yushun_%28Japanese_derby%29_2019_%2847946102083%29_%28cropped%29.jpg/500px-Winner%27s_ceremony_Tokyo_yushun_%28Japanese_derby%29_2019_%2847946102083%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "nakashi (Naoki Nakashima)（Wikimedia Commons 裁切版）",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "crop": {
+      "file": "File:Winner's ceremony Tokyo yushun (Japanese derby) 2019 (47946102083) (cropped).jpg",
+      "sha1": "ef0799de118a843fa4799b159e89d75edfbabcb9",
+      "revision": 1288133906
+    },
+    "original": {
+      "file": "File:Winner's ceremony Tokyo yushun (Japanese derby) 2019 (47946102083).jpg",
+      "sha1": "7ccf8ae32967af24887a114564abca4f1cab77f6",
+      "revision": 1288133873,
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Winner%27s_ceremony_Tokyo_yushun_(Japanese_derby)_2019_(47946102083).jpg",
+      "source_license_review": "{{FlickreviewR|status=passed|author=nakashi|sourceurl=https://flickr.com/photos/81497476@N00/47946102083|archive=https://web.archive.org/web/20200814122158/https://www.flickr.com/photos/81497476@N00/47946102083|reviewdate=2019-06-08 05:59:17|reviewlicense=cc-by-sa-2.0|reviewer=FlickreviewR 2}}"
+    },
+    "verified_runtime": {
+      "size_px": [
+        500,
+        667
+      ],
+      "sha256": "7e85a71ca585cdec460466dc4fc96782f1e879d0d49a1a01cdc8820b58183daf",
+      "bytes": 46084
+    },
+    "visual_review": "Exact portrait visually checked; existing image URL retained."
+  },
+  {
+    "id": "female-127",
+    "title": "吉岡里帆",
+    "topic": "female",
+    "source": "https://commons.wikimedia.org/wiki/File:Festival_de_Cinema_de_Sitges_2019_(49500409358)_(cropped).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Festival_de_Cinema_de_Sitges_2019_%2849500409358%29_%28cropped%29.jpg/500px-Festival_de_Cinema_de_Sitges_2019_%2849500409358%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "Moritz Barcelona（Wikimedia Commons 裁切版）",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "crop": {
+      "file": "File:Festival de Cinema de Sitges 2019 (49500409358) (cropped).jpg",
+      "sha1": "6a7e424919e3a9e81e3d4c18c3b678f63139b607",
+      "revision": 1231974306
+    },
+    "original": {
+      "file": "File:Festival de Cinema de Sitges 2019 (49500409358).jpg",
+      "sha1": "4c0ce3e657bff240f09446700d7f6ece10c55a3f",
+      "revision": 1231974310,
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Festival_de_Cinema_de_Sitges_2019_(49500409358).jpg",
+      "source_license_review": "{{FlickreviewR|status=passed|author=MoritzBarcelona|sourceurl=https://flickr.com/photos/54838423@N07/49500409358|archive=|reviewdate=2020-04-23 19:11:35|reviewlicense=cc-by-2.0|reviewer=FlickreviewR 2}}"
+    },
+    "verified_runtime": {
+      "size_px": [
+        500,
+        635
+      ],
+      "sha256": "f05eb21c8cf533d8174635cc65514c4007eae38042162c92c7cb6fa23697d9e6",
+      "bytes": 61135
+    },
+    "visual_review": "Exact portrait visually checked; existing image URL retained."
+  },
+  {
+    "id": "female-145",
+    "title": "莉莉・柯林斯",
+    "topic": "female",
+    "source": "https://commons.wikimedia.org/wiki/File:Tolkien_(33926801908)_(cropped).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Tolkien_%2833926801908%29_%28cropped%29.jpg/500px-Tolkien_%2833926801908%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "Neil Grabowsky / Montclair Film（Wikimedia Commons 裁切版）",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "crop": {
+      "file": "File:Tolkien (33926801908) (cropped).jpg",
+      "sha1": "9cd3c837c336d17ad4e02f3a877f3b091ab76b7d",
+      "revision": 1312966127
+    },
+    "original": {
+      "file": "File:Tolkien (33926801908).jpg",
+      "sha1": "e3e8a552b3e5b15d3e716e4a8bc7efd9950cad9b",
+      "revision": 1238240080,
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Tolkien_(33926801908).jpg",
+      "source_license_review": "{{FlickreviewR|status=passed|author=Montclair Film|sourceurl=https://flickr.com/photos/77549586@N03/33926801908|reviewdate=2019-05-08 19:44:04|reviewlicense=cc-by-2.0|reviewer=FlickreviewR 2}}"
+    },
+    "verified_runtime": {
+      "size_px": [
+        500,
+        818
+      ],
+      "sha256": "f5aaa344a53ccc2588296125c298200aea7bf2aa364e254bf81f722c4b53d8fa",
+      "bytes": 76385
+    },
+    "visual_review": "Exact portrait visually checked; existing image URL retained."
+  }
+]
