@@ -12,7 +12,11 @@ class CuratedPortraitsTest(unittest.TestCase):
         self.assertTrue(records)
         for key, row in records.items():
             self.assertEqual(row['kind'], 'person')
-            self.assertIn(row['source'].split('/')[2], ('commons.wikimedia.org',))
+            if row['source'].split('/')[2] == 'www.tainan.gov.tw':
+                self.assertEqual(key, 'male|李玉璽')
+                self.assertEqual({k: row[k] for k in index.TAINAN_REVIEWED_PHOTO}, index.TAINAN_REVIEWED_PHOTO)
+                continue
+            self.assertEqual(row['source'].split('/')[2], 'commons.wikimedia.org')
             self.assertFalse('http_check' in row)
             self.assertIn(row['license'].split()[0], ('CC', 'CC0'))
 
@@ -30,5 +34,16 @@ class CuratedPortraitsTest(unittest.TestCase):
             with self.subTest(field=field), tempfile.TemporaryDirectory() as folder:
                 p = Path(folder) / 'candidate.json'
                 p.write_text(json.dumps({key: {**row, field: bad}}), encoding='utf-8')
+                with self.assertRaises(ValueError):
+                    index.load_curated(index.SEED['entries'], set(), p)
+
+    def test_tainan_exception_requires_exact_asset_full_credit_and_topic(self):
+        row = index.TAINAN_REVIEWED_PHOTO.copy()
+        for key, candidate in [('male|李玉璽', {**row, 'credit': 'other'}),
+                               ('male|李玉璽', {**row, 'url': row['url'] + '&variant=2'}),
+                               ('male|陳零九', row)]:
+            with self.subTest(key=key, candidate=candidate), tempfile.TemporaryDirectory() as folder:
+                p = Path(folder) / 'candidate.json'
+                p.write_text(json.dumps({key: candidate}), encoding='utf-8')
                 with self.assertRaises(ValueError):
                     index.load_curated(index.SEED['entries'], set(), p)
