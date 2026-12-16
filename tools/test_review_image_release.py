@@ -1,3 +1,4 @@
+from build_image_map import TAINAN_REVIEWED_PHOTO
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -118,3 +119,22 @@ class ReviewImageReleaseTest(unittest.TestCase):
             self.assertIn(f'["{work}"].includes(u.href)', html)
             self.assertNotIn('https://www.ghibli.jp/gallery/chihiro001.jpg', html)
 
+
+
+    def test_production_shell_links_only_the_reviewed_government_source_and_terms(self):
+        row = TAINAN_REVIEWED_PHOTO
+        raw = Path(__file__).resolve().parents[1].joinpath("index.html").read_bytes()
+        with TemporaryDirectory() as d:
+            shell = Path(d) / "index.html"
+            for key, candidate, expected in (
+                ("male|李玉璽", row, True),
+                ("male|李玉璽", {**row, "credit": "wrong author"}, False),
+                ("male|陳零九", row, False),
+            ):
+                with self.subTest(key=key, expected=expected):
+                    shell.write_bytes(raw)
+                    release_html(shell, {key: candidate})
+                    html = shell.read_text(encoding="utf-8")
+                    for field in ("source", "license_url"):
+                        self.assertEqual(row[field] in html, expected)
+                    self.assertNotIn("'www.tainan.gov.tw'", html)
