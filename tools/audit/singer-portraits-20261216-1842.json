@@ -1,0 +1,74 @@
+[
+  {
+    "key": "fsinger|李佳薇",
+    "id": "fsinger-032",
+    "source": "https://commons.wikimedia.org/wiki/File:20190714_jesslee_lee_karwei.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/20190714_jesslee_lee_karwei.jpg/500px-20190714_jesslee_lee_karwei.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "曾禎詮 (Tony31536)",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "original": {
+      "file": "File:20190714 jesslee lee karwei.jpg",
+      "sha1": "abee979e069ee7a3bc2ec288ab0c339139f19a3f",
+      "revision": 1150168421
+    },
+    "source_license_review": "{{FlickreviewR|status=passed|author=tony3153603|sourceurl=https://flickr.com/photos/159790602@N07/48279384537|archive=https://web.archive.org/web/20200329152823/https://flickr.com/photos/159790602@N07/48279384537|reviewdate=2019-09-07 05:49:54|reviewlicense=cc-by-sa-2.0|reviewer=FlickreviewR 2}}",
+    "runtime": {
+      "size_px": [
+        500,
+        333
+      ],
+      "sha256": "fad155daa6694e964e3b8ffbcbb4c1ad7d0e06c86e17ac11012677df72978a22",
+      "bytes": 26544
+    },
+    "visual_review": "Portrait subject visually verified against the named source. Fills a genuinely blank slot."
+  },
+  {
+    "key": "fsinger|閻奕格",
+    "id": "fsinger-079",
+    "source": "https://commons.wikimedia.org/wiki/File:%E9%96%BB%E5%A5%95%E6%A0%BC%E3%80%8A%E4%BD%A0%E7%9A%84%E6%83%85%E6%AD%8C%E3%80%8B%E6%96%B0%E5%B9%B4%E9%99%90%E5%AE%9A%E6%BC%94%E5%94%B1%E6%9C%83.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/%E9%96%BB%E5%A5%95%E6%A0%BC%E3%80%8A%E4%BD%A0%E7%9A%84%E6%83%85%E6%AD%8C%E3%80%8B%E6%96%B0%E5%B9%B4%E9%99%90%E5%AE%9A%E6%BC%94%E5%94%B1%E6%9C%83.jpg/500px-%E9%96%BB%E5%A5%95%E6%A0%BC%E3%80%8A%E4%BD%A0%E7%9A%84%E6%83%85%E6%AD%8C%E3%80%8B%E6%96%B0%E5%B9%B4%E9%99%90%E5%AE%9A%E6%BC%94%E5%94%B1%E6%9C%83.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "Jarron Yang",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "original": {
+      "file": "File:閻奕格《你的情歌》新年限定演唱會.jpg",
+      "sha1": "e8da9ae8e3cb770f973aa89c14e65d7d58d0bec5",
+      "revision": 1019239631
+    },
+    "source_license_review": "Named author declares own photography at the identified event; CC BY-SA 4.0.",
+    "runtime": {
+      "size_px": [
+        500,
+        883
+      ],
+      "sha256": "a8eb9e48bad5042ef2a82d690563e0e704685c5871fc7bb0a07230f2e2b3dbf8",
+      "bytes": 116076
+    },
+    "visual_review": "Portrait subject visually verified against the named source. Fills a genuinely blank slot."
+  },
+  {
+    "key": "fsinger|許哲珮",
+    "id": "fsinger-038",
+    "source": "https://commons.wikimedia.org/wiki/File:Peggy_Hsu_performing_live_in_2026.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Peggy_Hsu_performing_live_in_2026.jpg/500px-Peggy_Hsu_performing_live_in_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "RickWangTW",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "original": {
+      "file": "File:Peggy Hsu performing live in 2026.jpg",
+      "sha1": "622e32c0c2fb9ede91b19ea8bc92d109bd6fd97c",
+      "revision": 1292868978
+    },
+    "source_license_review": "Named author declares own photography at the identified event; CC BY-SA 4.0.",
+    "runtime": {
+      "size_px": [
+        500,
+        749
+      ],
+      "sha256": "4a71c454ac35bb6314379136bd0bd8cfe6b4de3126659a8208e01a14f0a0c290",
+      "bytes": 45860
+    },
+    "visual_review": "Portrait subject visually verified against the named source. Fills a genuinely blank slot."
+  }
+]
