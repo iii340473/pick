@@ -12,9 +12,9 @@ class CuratedPortraitsTest(unittest.TestCase):
         self.assertTrue(records)
         for key, row in records.items():
             self.assertEqual(row['kind'], 'person')
-            if row['source'].split('/')[2] == 'www.tainan.gov.tw':
-                self.assertEqual(key, 'male|李玉璽')
-                self.assertEqual({k: row[k] for k in index.TAINAN_REVIEWED_PHOTO}, index.TAINAN_REVIEWED_PHOTO)
+            if key in index.GOVERNMENT_REVIEWED_PHOTOS:
+                approved = index.GOVERNMENT_REVIEWED_PHOTOS[key]
+                self.assertEqual({field: row[field] for field in approved}, approved)
                 continue
             self.assertEqual(row['source'].split('/')[2], 'commons.wikimedia.org')
             self.assertFalse('http_check' in row)
