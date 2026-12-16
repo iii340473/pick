@@ -1,0 +1,50 @@
+[
+  {
+    "key": "male|吳念軒",
+    "id": "male-133",
+    "source": "https://commons.wikimedia.org/wiki/File:Wunienhsuan-20251105-MaisonKitsune.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Wunienhsuan-20251105-MaisonKitsune.jpg/500px-Wunienhsuan-20251105-MaisonKitsune.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "Chencherry3",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "original": {
+      "file": "File:Wunienhsuan-20251105-MaisonKitsune.jpg",
+      "sha1": "6df8e4d8ea9d142cd1b6f06d0a8a74a9aba5ed24",
+      "revision": 1227093729
+    },
+    "source_license_review": "Named author declares own photography at the identified event; CC BY-SA 4.0.",
+    "runtime": {
+      "size_px": [
+        500,
+        750
+      ],
+      "sha256": "87184b13fcbb219e8b76e56a55954874b2b6e6dea837b9a1becc164260af89eb",
+      "bytes": 61983
+    },
+    "visual_review": "Portrait subject visually verified against the named source. Fills a genuinely blank slot."
+  },
+  {
+    "key": "male|邱以太",
+    "id": "male-178",
+    "source": "https://commons.wikimedia.org/wiki/File:Chiu_Yi_Tai,_the_uniform-biff,_Oct_2024.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Chiu_Yi_Tai%2C_the_uniform-biff%2C_Oct_2024.jpg/500px-Chiu_Yi_Tai%2C_the_uniform-biff%2C_Oct_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "Chencherry3",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "original": {
+      "file": "File:Chiu Yi Tai, the uniform-biff, Oct 2024.jpg",
+      "sha1": "e83572ad7525fd65bfd8fa8e35854f66df9bd86d",
+      "revision": 1123727783
+    },
+    "source_license_review": "Named author declares own photography at the identified event; CC BY-SA 4.0.",
+    "runtime": {
+      "size_px": [
+        500,
+        750
+      ],
+      "sha256": "ca49c828f516bf886fb3a88a757cc3e10f506605f0192039b61060dff7670466",
+      "bytes": 51807
+    },
+    "visual_review": "Portrait subject visually verified against the named source. Fills a genuinely blank slot."
+  }
+]
