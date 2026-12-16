@@ -1,4 +1,4 @@
-from build_image_map import TAINAN_REVIEWED_PHOTO
+from build_image_map import GOVERNMENT_REVIEWED_PHOTOS, TAINAN_REVIEWED_PHOTO, load_curated
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -168,3 +168,26 @@ class ReviewImageReleaseTest(unittest.TestCase):
             shell.write_bytes(raw)
             with self.assertRaises(ValueError):
                 release_html(shell, {alternate: rows[key]})
+
+    def test_taichung_photo_needs_exact_topic_photo_and_terms(self):
+        key = "female|簡嫚書"
+        other = next(r["key"] for r in PLAN if r["type"] == "person" and r["key"] != key)
+        approved = GOVERNMENT_REVIEWED_PHOTOS[key]
+        raw = Path(__file__).resolve().parents[1].joinpath("index.html").read_bytes()
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "curated.json"
+            shell = Path(tmp) / "index.html"
+            for k, row, valid in ((key, approved, True), (other, approved, False),
+                (key, {**approved, "source": "https://www.news.taichung.gov.tw/different"}, False)):
+                with self.subTest(key=k, valid=valid):
+                    path.write_text(json.dumps({k: row}), encoding="utf-8")
+                    if valid:
+                        self.assertEqual(load_curated({k: {}}, set(), path)[k]["url"], approved["url"])
+                    else:
+                        with self.assertRaises(ValueError):
+                            load_curated({k: {}}, set(), path)
+                    shell.write_bytes(raw)
+                    release_html(shell, {k: row})
+                    html = shell.read_text(encoding="utf-8")
+                    self.assertEqual(approved["source"] in html, valid)
+                    self.assertEqual(approved["license_url"] in html, valid)
