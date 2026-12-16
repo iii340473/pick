@@ -11,6 +11,10 @@ from urllib.error import HTTPError
 
 HOSTS={'upload.wikimedia.org','thumb.wikimedia.org','cdn.myanimelist.net','coverartarchive.org'}
 BUNDLED_PORTRAITS = {
+'./icons/verified-portraits/fsinger-072.webp': '3c21419eafe56879a8587f1c10d8f56ecb6a8d9c5171b82c2a45a7e41787099e',
+ './icons/verified-portraits/fsinger-071.webp': 'ec5783ad42713c2217d4159d6d885fd69bbaed06faa8cd1cd4838cfeb23d4dae',
+ './icons/verified-portraits/msinger-036.webp': '3701841bb96700bc4ab5e1806cfb05e5a8d337472bb65d451e5d6f169217e2e7',
+ 
  './icons/verified-portraits/msinger-042.webp': '4262542904007a5bd0b66df7aab2a445286c4585bc269e1f2779122868ea26a4',
  
 './icons/verified-portraits/male-201.webp': 'f3e50d1279dee03510a9b3dafa8ae95f5d02366200eecd9c83f85e28539af075',
