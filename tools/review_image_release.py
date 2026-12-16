@@ -8,7 +8,7 @@ from collections import Counter
 from pathlib import Path
 from urllib.parse import urlparse
 
-from build_image_map import PLAN, load_curated, safe_url
+from build_image_map import PLAN, TAINAN_REVIEWED_PHOTO, load_curated, safe_url
 from validate_image_map import official_still
 
 APPROVAL_FIELDS = ("url", "source", "credit", "license", "license_url")
@@ -138,22 +138,27 @@ def release_html(path, entries=None):
                           "const FIXED_REMOTE_SEED = {};", html, flags=re.M)
     if count != 1:
         raise ValueError("Expected exactly one embedded remote image seed.")
-    stills = [row for row in (entries or {}).values()
-              if official_still(row.get("url", ""))]
+    entries = entries or {}
+    stills = [row for row in entries.values() if official_still(row.get("url", ""))]
+    works = {row["source"] for row in stills}
+    if any(work not in {f"https://www.ghibli.jp/works/{slug}/" for slug in GHIBLI_WORKS.values()} for work in works):
+        raise ValueError("Unlisted studio work source.")
+    # Link to the named government source and its terms only for the exact reviewed portrait.
+    person = entries.get("male|李玉璽", {})
+    if all(person.get(field) == value for field, value in TAINAN_REVIEWED_PHOTO.items()):
+        works.update(TAINAN_REVIEWED_PHOTO[field] for field in ("source", "license_url"))
+    replacements = {}
     if stills:
         art = sorted({row["url"] for row in stills})
-        works = sorted({row["source"] for row in stills})
-        if any(work not in {f"https://www.ghibli.jp/works/{slug}/" for slug in GHIBLI_WORKS.values()} for work in works):
-            raise ValueError("Unlisted studio work source.")
+        replacements["remoteHosts.has(u.hostname)"] = (
+            f"(remoteHosts.has(u.hostname)||{json.dumps(art)}.includes(u.href))")
+    if works:
         src = "['commons.wikimedia.org','musicbrainz.org','myanimelist.net','coverartarchive.org','creativecommons.org'].includes(u.hostname)"
-        replacements = {
-            "remoteHosts.has(u.hostname)": f"(remoteHosts.has(u.hostname)||{json.dumps(art)}.includes(u.href))",
-            src: f"({src}||{json.dumps(works)}.includes(u.href))",
-        }
-        for old, new in replacements.items():
-            if html.count(old) != 1:
-                raise ValueError("Expected exactly one image or source validator marker.")
-            html = html.replace(old, new, 1)
+        replacements[src] = f"({src}||{json.dumps(sorted(works))}.includes(u.href))"
+    for old, new in replacements.items():
+        if html.count(old) != 1:
+            raise ValueError("Expected exactly one image or source validator marker.")
+        html = html.replace(old, new, 1)
     path.write_text(html, encoding="utf-8")
 
 
