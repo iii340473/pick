@@ -275,6 +275,11 @@ TAINAN_REVIEWED_PHOTO = {
 }
 
 GOVERNMENT_REVIEWED_PHOTOS = {
+'msinger|持修': {'url': './icons/verified-portraits/msinger-042.webp',
+                'source': 'https://www.taichung.gov.tw/2469322/post',
+                'credit': '臺中市政府新聞局（已裁切）',
+                'license': '臺中市政府網站資料開放宣告',
+                'license_url': 'https://www.taichung.gov.tw/13599/post'},
 'male|謝承均': {'url': './icons/verified-portraits/male-201.webp',
               'source': 'https://www.kff.tw/content/_kffforest',
               'credit': '高雄市政府文化局（高雄電影節；已裁切）',
