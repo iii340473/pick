@@ -1,0 +1,98 @@
+[
+  {
+    "id": "female-232",
+    "title": "蔡依林",
+    "topic": "female",
+    "source": "https://commons.wikimedia.org/wiki/File:JolinTsai.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/01/JolinTsai.jpg",
+    "credit": "Yong Xin",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "commons": {
+      "file": "File:JolinTsai.jpg",
+      "sha1": "85639d4590b48b2e4e7f59954472a8326924a706",
+      "revision": 1018345440
+    },
+    "reviewed_source": {
+      "file": "File:JolinTsai.jpg",
+      "sha1": "85639d4590b48b2e4e7f59954472a8326924a706",
+      "revision": 1018345440,
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:JolinTsai.jpg"
+    },
+    "flickr": "https://www.flickr.com/photos/85301506@N00/449586893",
+    "source_license_review": "|Permission\t= {{User:Flickr upload bot/upload|date=00:45, 15 August 2008 (UTC)|reviewer=Atlaslin}}",
+    "verified_runtime": {
+      "size_px": [
+        1833,
+        3067
+      ],
+      "sha256": "b72cc771e8e2a88dd9024fa0e25e615e44c4c02c9cf27cf70e30f6e250d73301",
+      "bytes": 2387723
+    },
+    "visual_review": "Exact stage or event portrait visually checked; existing image URL retained."
+  },
+  {
+    "id": "fsinger-001",
+    "title": "蔡依林",
+    "topic": "fsinger",
+    "source": "https://commons.wikimedia.org/wiki/File:JolinTsai.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/01/JolinTsai.jpg",
+    "credit": "Yong Xin",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "commons": {
+      "file": "File:JolinTsai.jpg",
+      "sha1": "85639d4590b48b2e4e7f59954472a8326924a706",
+      "revision": 1018345440
+    },
+    "reviewed_source": {
+      "file": "File:JolinTsai.jpg",
+      "sha1": "85639d4590b48b2e4e7f59954472a8326924a706",
+      "revision": 1018345440,
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:JolinTsai.jpg"
+    },
+    "flickr": "https://www.flickr.com/photos/85301506@N00/449586893",
+    "source_license_review": "|Permission\t= {{User:Flickr upload bot/upload|date=00:45, 15 August 2008 (UTC)|reviewer=Atlaslin}}",
+    "verified_runtime": {
+      "size_px": [
+        1833,
+        3067
+      ],
+      "sha256": "b72cc771e8e2a88dd9024fa0e25e615e44c4c02c9cf27cf70e30f6e250d73301",
+      "bytes": 2387723
+    },
+    "visual_review": "Exact stage or event portrait visually checked; existing image URL retained."
+  },
+  {
+    "id": "female-071",
+    "title": "隋棠",
+    "topic": "female",
+    "source": "https://commons.wikimedia.org/wiki/File:%E9%9A%8B%E6%A3%A02009-2.JPG",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/%E9%9A%8B%E6%A3%A02009-2.JPG/500px-%E9%9A%8B%E6%A3%A02009-2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "Hardworking（Wikimedia Commons 裁切版）",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "commons": {
+      "file": "File:隋棠2009-2.JPG",
+      "sha1": "4520fcf35d7deef20b6788d6916500fe896ffb01",
+      "revision": 1121290584
+    },
+    "reviewed_source": {
+      "file": "File:Sonia Sui at VOGUE Fashion's Night Out 20090910.jpg",
+      "sha1": "23c5c0a5562a88d75c45e97851806eeb7fbe7f17",
+      "revision": 1115651528,
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Sonia_Sui_at_VOGUE_Fashion%27s_Night_Out_20090910.jpg"
+    },
+    "flickr": "https://www.flickr.com/photos/likephoto/3907368745",
+    "source_license_review": "{{cc-by-sa-2.0}}{{User:FlickreviewR/reviewed-pass|Hardworking|https://www.flickr.com/photos/7163440@N04/3907368745|18:16, 26 April 2010 (UTC)|cc-by-sa-2.0|}}",
+    "verified_runtime": {
+      "size_px": [
+        500,
+        850
+      ],
+      "sha256": "ff26a619dd0d516a5bec24f5e7125110ebe1457e3841a0e4e3bbd5d1efb1049f",
+      "bytes": 77464
+    },
+    "visual_review": "Exact stage or event portrait visually checked; existing image URL retained."
+  }
+]
