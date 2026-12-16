@@ -1,0 +1,50 @@
+[
+  {
+    "key": "female|章子怡",
+    "id": "female-045",
+    "source": "https://commons.wikimedia.org/wiki/File:Zhang_Ziyi_the_Jury_President_at_Opening_Ceremony_of_the_Tokyo_International_Film_Festival_2019_(49014179142).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Zhang_Ziyi_the_Jury_President_at_Opening_Ceremony_of_the_Tokyo_International_Film_Festival_2019_%2849014179142%29.jpg/500px-Zhang_Ziyi_the_Jury_President_at_Opening_Ceremony_of_the_Tokyo_International_Film_Festival_2019_%2849014179142%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "Dick Thomas Johnson",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "original": {
+      "file": "File:Zhang Ziyi the Jury President at Opening Ceremony of the Tokyo International Film Festival 2019 (49014179142).jpg",
+      "sha1": "f04ed7d748716d2479288e2359f65a35403eafb8",
+      "revision": 1236406005
+    },
+    "source_license_review": "{{FlickreviewR|status=passed|author=Dick Thomas Johnson|sourceurl=https://flickr.com/photos/31029865@N06/49014179142|reviewdate=2019-11-05 05:04:59|reviewlicense=cc-by-2.0|reviewer=FlickreviewR 2}}",
+    "runtime": {
+      "size_px": [
+        500,
+        750
+      ],
+      "sha256": "77e1caaaeeec273f2a6ba6212809a21ddbb8b1e72cef725d67f80548b708a676",
+      "bytes": 64305
+    },
+    "visual_review": "Portrait subject visually verified against the named source. Fills a genuinely blank slot."
+  },
+  {
+    "key": "msinger|阿信(五月天)",
+    "id": "msinger-013",
+    "source": "https://commons.wikimedia.org/wiki/File:%E4%BA%94%E6%9C%88%E5%A4%A9-%E9%98%BF%E4%BF%A1_(5247928809).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/%E4%BA%94%E6%9C%88%E5%A4%A9-%E9%98%BF%E4%BF%A1_%285247928809%29.jpg/500px-%E4%BA%94%E6%9C%88%E5%A4%A9-%E9%98%BF%E4%BF%A1_%285247928809%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "音樂雯 (musicwen)",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "original": {
+      "file": "File:五月天-阿信 (5247928809).jpg",
+      "sha1": "398efd7e1d1ac66ebd4b0f0a8cdf585e374a4ed9",
+      "revision": 1056955294
+    },
+    "source_license_review": "{{FlickreviewR|status=passed|author=musicwen|sourceurl=https://flickr.com/photos/30001391@N05/5247928809|archive=|reviewdate=2021-04-29 03:11:30|reviewlicense=cc-by-sa-2.0|reviewer=FlickreviewR 2}}",
+    "runtime": {
+      "size_px": [
+        500,
+        695
+      ],
+      "sha256": "e3530e217fd972cbb42b7407db640c6c1d87d2ad5c64954aff33b83a6cbd5112",
+      "bytes": 78166
+    },
+    "visual_review": "Portrait subject visually verified against the named source. Fills a genuinely blank slot."
+  }
+]
