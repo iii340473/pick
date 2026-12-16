@@ -1,0 +1,21 @@
+{
+  "id": "female-206",
+  "key": "female|林辰唏",
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/%E6%9E%97%E8%BE%B0%E5%94%8F_2022.jpg/500px-%E6%9E%97%E8%BE%B0%E5%94%8F_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://www.kff.tw/content/_kffevent09",
+    "credit": "高雄市政府文化局（高雄電影節）",
+    "license": "高雄電影節網站資料開放宣告",
+    "license_url": "https://www.kff.tw/about/copyright-clearance"
+  },
+  "official_image": "https://www.kff.tw/storage/photos/shares/2022-News/%E5%BD%B1%E5%8A%87%E8%AC%9B%E5%BA%A7/%E6%9E%97%E8%BE%B0%E5%94%8F.jpg",
+  "original_sha1": "4c1e4a59d2550ecaa4a3767f21d57abf1c8367b1",
+  "official_sha256": "2da5583a01f1d8188e37ed7a74070a0e93aed7e445b5462c5b863eb0cd1f3748",
+  "thumbnail_sha256": "f9c37898ab37ac75125774af7b753eb1f4ee92bcf90b0d6b043272774d4c9122",
+  "thumbnail_size": [
+    500,
+    333
+  ],
+  "commons_revision": 1288478567,
+  "scope_note": "Official 2022 festival news article names 林辰唏 in the solo-photo caption. The exact event photo is byte-identical to the Wikimedia original, no special reservation apparent on that work photo; use under linked same-site open-data terms with credit, no claim of endorsement."
+}
