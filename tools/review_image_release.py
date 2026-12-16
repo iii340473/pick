@@ -8,7 +8,7 @@ from collections import Counter
 from pathlib import Path
 from urllib.parse import urlparse
 
-from build_image_map import PLAN, TAINAN_REVIEWED_PHOTO, load_curated, safe_url
+from build_image_map import PLAN, GOVERNMENT_REVIEWED_PHOTOS, load_curated, safe_url
 from validate_image_map import CHIZU_STILLS, official_still
 
 APPROVAL_FIELDS = ("url", "source", "credit", "license", "license_url")
@@ -159,9 +159,10 @@ def release_html(path, entries=None):
             works.add(work)
         stills.append(row)
     # Link to the named government source and its terms only for the exact reviewed portrait.
-    person = entries.get("male|李玉璽", {})
-    if all(person.get(field) == value for field, value in TAINAN_REVIEWED_PHOTO.items()):
-        works.update(TAINAN_REVIEWED_PHOTO[field] for field in ("source", "license_url"))
+    for key, approved in GOVERNMENT_REVIEWED_PHOTOS.items():
+        person = entries.get(key, {})
+        if all(person.get(field) == value for field, value in approved.items()):
+            works.update(approved[field] for field in ("source", "license_url"))
     replacements = {}
     if stills:
         art = sorted({row["url"] for row in stills})
