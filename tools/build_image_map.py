@@ -275,6 +275,11 @@ TAINAN_REVIEWED_PHOTO = {
 }
 
 GOVERNMENT_REVIEWED_PHOTOS = {
+'male|牧森': {'url': './icons/verified-portraits/male-179.webp',
+             'source': 'https://www.kff.tw/content/2026kff-news031',
+             'credit': '高雄市政府文化局（高雄電影節；已裁切）',
+             'license': '高雄電影節網站資料開放宣告',
+             'license_url': 'https://www.kff.tw/about/copyright-clearance'},
 'female|王渝萱': {'url': './icons/verified-portraits/female-152.webp',
                 'source': 'https://www.kff.tw/content/2026kff-news042',
                 'credit': '高雄市政府文化局（高雄電影節；已裁切）',
