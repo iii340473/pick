@@ -4,7 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 from review_image_release import PLAN, apply_official_stills, audit, load_reviewed_media, production_entries, release_html, status
-from validate_image_map import allowed
+from validate_image_map import CHIZU_STILLS, allowed
 
 
 class ReviewImageReleaseTest(unittest.TestCase):
@@ -138,3 +138,33 @@ class ReviewImageReleaseTest(unittest.TestCase):
                     for field in ("source", "license_url"):
                         self.assertEqual(row[field] in html, expected)
                     self.assertNotIn("'www.tainan.gov.tw'", html)
+
+
+    def test_chizu_exact_work_post_and_image_only(self):
+        key, alternate = tuple(CHIZU_STILLS)[:2]
+        review = CHIZU_STILLS[key]
+        raw = Path(__file__).resolve().parents[1].joinpath("index.html").read_bytes()
+        self.assertTrue(allowed(review["url"]))
+        self.assertFalse(allowed(review["url"] + "&other=1"))
+        self.assertFalse(allowed("https://pbs.twimg.com/media/unlisted?format=jpg&name=small"))
+        with TemporaryDirectory() as d:
+            path = Path(d) / "media.json"
+            shell = Path(d) / "index.html"
+            path.write_text(json.dumps({key: review}), encoding="utf-8")
+            rows = {k: {"id": "test", "name": k, "topic": "anime"} for k in CHIZU_STILLS}
+            approved = load_reviewed_media(rows, set(), path)
+            apply_official_stills(rows, approved)
+            self.assertEqual(status(key, rows[key], approved), "reviewed_link_pending")
+            shell.write_bytes(raw)
+            release_html(shell, {key: rows[key]})
+            html = shell.read_text(encoding="utf-8")
+            self.assertIn(review["url"], html)
+            self.assertIn(review["source"], html)
+            self.assertNotIn(CHIZU_STILLS[alternate]["url"], html)
+            for k, row in ((alternate, review), (key, dict(review, reuse_evidence=CHIZU_STILLS[alternate]["source"])), (key, dict(review, credit="wrong"))):
+                path.write_text(json.dumps({k: row}), encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    load_reviewed_media(rows, set(), path)
+            shell.write_bytes(raw)
+            with self.assertRaises(ValueError):
+                release_html(shell, {alternate: rows[key]})

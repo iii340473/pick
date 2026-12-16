@@ -9,7 +9,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from build_image_map import PLAN, TAINAN_REVIEWED_PHOTO, load_curated, safe_url
-from validate_image_map import official_still
+from validate_image_map import CHIZU_STILLS, official_still
 
 APPROVAL_FIELDS = ("url", "source", "credit", "license", "license_url")
 NATIVE = {"flag", "illustration"}
@@ -40,7 +40,10 @@ def load_reviewed_media(entries, disabled, path=MEDIA):
         rights_host = urlparse(row["reuse_evidence"]).hostname
         if not rights_host or not safe_url(row["reuse_evidence"], {rights_host}):
             raise ValueError("Missing public reuse evidence: " + key)
-        if official_still(row["url"]):
+        if key in CHIZU_STILLS:
+            if any(row[field] != CHIZU_STILLS[key][field] for field in fields):
+                raise ValueError("Studio Chizu still must match the exact reviewed work and post: " + key)
+        elif official_still(row["url"]):
             slug = GHIBLI_WORKS.get(key)
             work = f"https://www.ghibli.jp/works/{slug}/"
             if (not slug or not re.fullmatch(rf"/gallery/{slug}[0-9]{{3}}\.jpg", urlparse(row["url"]).path)
@@ -139,10 +142,22 @@ def release_html(path, entries=None):
     if count != 1:
         raise ValueError("Expected exactly one embedded remote image seed.")
     entries = entries or {}
-    stills = [row for row in entries.values() if official_still(row.get("url", ""))]
-    works = {row["source"] for row in stills}
-    if any(work not in {f"https://www.ghibli.jp/works/{slug}/" for slug in GHIBLI_WORKS.values()} for work in works):
-        raise ValueError("Unlisted studio work source.")
+    stills = []
+    works = set()
+    for key, row in entries.items():
+        if not official_still(row.get("url", "")):
+            continue
+        if row["url"] in {record["url"] for record in CHIZU_STILLS.values()}:
+            approved = CHIZU_STILLS.get(key, {})
+            if any(row.get(field) != approved.get(field) for field in APPROVAL_FIELDS):
+                raise ValueError("Unlisted Studio Chizu work, image or source.")
+            works.add(approved["source"])
+        else:
+            work = row["source"]
+            if work not in {f"https://www.ghibli.jp/works/{slug}/" for slug in GHIBLI_WORKS.values()}:
+                raise ValueError("Unlisted studio work source.")
+            works.add(work)
+        stills.append(row)
     # Link to the named government source and its terms only for the exact reviewed portrait.
     person = entries.get("male|李玉璽", {})
     if all(person.get(field) == value for field, value in TAINAN_REVIEWED_PHOTO.items()):
