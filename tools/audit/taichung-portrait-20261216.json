@@ -1,0 +1,58 @@
+[
+  {
+    "id": "female-074",
+    "key": "female|簡嫚書",
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/%E9%9B%BB%E5%BD%B1%E3%80%8C%E8%8F%9C%E9%B3%A5%E3%80%8D%E5%8F%B0%E4%B8%AD%E5%AE%A3%E5%82%B3%E8%A8%98%E8%80%85%E6%9C%83-%E7%B0%A1%E5%AB%9A%E6%9B%B8.jpg/500px-%E9%9B%BB%E5%BD%B1%E3%80%8C%E8%8F%9C%E9%B3%A5%E3%80%8D%E5%8F%B0%E4%B8%AD%E5%AE%A3%E5%82%B3%E8%A8%98%E8%80%85%E6%9C%83-%E7%B0%A1%E5%AB%9A%E6%9B%B8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source": "https://www.news.taichung.gov.tw/260244/post",
+      "credit": "臺中市政府新聞局",
+      "license": "臺中市政府新聞局網站資料開放宣告",
+      "license_url": "https://www.news.taichung.gov.tw/679415/post"
+    },
+    "commons_original": {
+      "file": "File:電影「菜鳥」台中宣傳記者會-簡嫚書.jpg",
+      "sha1": "b4f8824521218a0208d8ec6b8b54ee30beb9d3e9",
+      "revision": 1134395995,
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:%E9%9B%BB%E5%BD%B1%E3%80%8C%E8%8F%9C%E9%B3%A5%E3%80%8D%E5%8F%B0%E4%B8%AD%E5%AE%A3%E5%82%B3%E8%A8%98%E8%80%85%E6%9C%83-%E7%B0%A1%E5%AB%9A%E6%9B%B8.jpg"
+    },
+    "official_original": {
+      "url": "https://www.news.taichung.gov.tw/media/137009/511612283777.jpg",
+      "sha256": "410993124259df16a4c5611b2066300bb5c9fc3c44f5b778da6bf8bf0fd36707",
+      "sha1": "b4f8824521218a0208d8ec6b8b54ee30beb9d3e9"
+    },
+    "thumbnail_sha256": "215ad3b5999e1ca2947c561332c8b048ffd645ca15b93caea8e175e5ce658e46",
+    "size": [
+      500,
+      333
+    ],
+    "scope_note": "News Bureau gallery publishes this official press-conference photo with no special rights restriction indicated; exact primary original equals Commons by SHA-1. The linked Bureau declaration allows reproduction and public transmission with attribution for agency-copyrighted material; does not grant logos or other rights. Non-promotional attribution only."
+  },
+  {
+    "id": "male-163",
+    "key": "male|鄭人碩",
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Cheng_Jen-Shuo.jpg/500px-Cheng_Jen-Shuo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source": "https://www.news.taichung.gov.tw/1656342/post",
+      "credit": "臺中市政府新聞局",
+      "license": "臺中市政府新聞局網站資料開放宣告",
+      "license_url": "https://www.news.taichung.gov.tw/679415/post"
+    },
+    "commons_original": {
+      "file": "File:Cheng Jen-Shuo.jpg",
+      "sha1": "8c8aba23cf36419c7de2cd51b7e1329a8628e2ed",
+      "revision": 1247647054,
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Cheng_Jen-Shuo.jpg"
+    },
+    "official_original": {
+      "url": "https://www.news.taichung.gov.tw/media/617768/1a6a2889.jpg",
+      "sha256": "a47ba485c09de08670534bcdb685324b574e34e0896eb2a946921ceda828a924",
+      "sha1": "8c8aba23cf36419c7de2cd51b7e1329a8628e2ed"
+    },
+    "thumbnail_sha256": "50528a7baab3f0bd734b139d4116761af46d3714ebf00e5538a34bf314d923c0",
+    "size": [
+      500,
+      750
+    ],
+    "scope_note": "News Bureau gallery publishes this official press-conference photo with no special rights restriction indicated; exact primary original equals Commons by SHA-1. The linked Bureau declaration allows reproduction and public transmission with attribution for agency-copyrighted material; does not grant logos or other rights. Non-promotional attribution only."
+  }
+]
