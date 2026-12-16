@@ -1,0 +1,66 @@
+[
+  {
+    "id": "male-057",
+    "title": "鄭元暢",
+    "topic": "male",
+    "source": "https://commons.wikimedia.org/wiki/File:Joseph_Cheng_2009.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Joseph_Cheng_2009.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "credit": "o2news；P1340 裁切",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "commons": {
+      "file": "File:Joseph Cheng 2009.jpg",
+      "sha1": "a6f03b988d16e61ab5dea5e65c85cfc0b9c2caaf",
+      "revision": 1268092319
+    },
+    "reviewed_source": {
+      "file": "File:2009 아시아모델 페스티벌 어워즈 - 정원창 05.jpg",
+      "sha1": "824d1a36bec20f2096eb18a53893c40f6386306f",
+      "revision": 750391954,
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:2009_%EC%95%84%EC%8B%9C%EC%95%84%EB%AA%A8%EB%8D%B8_%ED%8E%98%EC%8A%A4%ED%8B%B0%EB%B2%8C_%EC%96%B4%EC%9B%8C%EC%A6%88_-_%EC%A0%95%EC%9B%90%EC%B0%BD_05.jpg"
+    },
+    "primary_source": "http://o2news.tistory.com/3",
+    "source_license_review": "{{LicenseReview|site=http://o2news.tistory.com/3|user=Explicit|date=2017-12-11}}",
+    "verified_runtime": {
+      "size_px": [
+        404,
+        462
+      ],
+      "sha256": "1b764c581cb5492c0f7ee9dff65c9e1afffc232df4bd84e0c56671409e0f761b",
+      "bytes": 45456
+    },
+    "visual_review": "Exact stage or event portrait visually checked; existing image URL retained."
+  },
+  {
+    "id": "fsinger-100",
+    "title": "太妍",
+    "topic": "fsinger",
+    "source": "https://commons.wikimedia.org/wiki/File:250807_%ED%83%9C%EC%97%B0_%27%EC%95%85%EB%A7%88%EA%B0%80_%EC%9D%B4%EC%82%AC%EC%99%94%EB%8B%A4%27_VIP_Premiere_04_(cropped).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/250807_%ED%83%9C%EC%97%B0_%27%EC%95%85%EB%A7%88%EA%B0%80_%EC%9D%B4%EC%82%AC%EC%99%94%EB%8B%A4%27_VIP_Premiere_04_%28cropped%29.jpg/500px-250807_%ED%83%9C%EC%97%B0_%27%EC%95%85%EB%A7%88%EA%B0%80_%EC%9D%B4%EC%82%AC%EC%99%94%EB%8B%A4%27_VIP_Premiere_04_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "sublimitas_spes（Wikimedia Commons 裁切版）",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "commons": {
+      "file": "File:250807 태연 '악마가 이사왔다' VIP Premiere 04 (cropped).jpg",
+      "sha1": "76d24be122e029ac6297bad770ac7f8de9fccf24",
+      "revision": 1266892228
+    },
+    "reviewed_source": {
+      "file": "File:250807 태연 '악마가 이사왔다' VIP Premiere 04.jpg",
+      "sha1": "30bd862920e49e9d2fc1d440ac2ce49b5f813376",
+      "revision": 1270688605,
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:250807_%ED%83%9C%EC%97%B0_%27%EC%95%85%EB%A7%88%EA%B0%80_%EC%9D%B4%EC%82%AC%EC%99%94%EB%8B%A4%27_VIP_Premiere_04.jpg"
+    },
+    "primary_source": "https://flickr.com/photos/200274192@N05/54784017031",
+    "source_license_review": "{{cc-by-sa-4.0}}{{FlickreviewR|status=passed|author=sublimitas_spes|sourceurl=https://flickr.com/photos/200274192@N05/54784017031|archive=|reviewdate=2025-09-18 05:44:52|reviewlicense=cc-by-sa-4.0|reviewer=FlickreviewR 2}}",
+    "verified_runtime": {
+      "size_px": [
+        500,
+        666
+      ],
+      "sha256": "937365a3c60a1f42fea2276c90b794e0034b92cc2bbc17c0fdc2b7afd1fd4850",
+      "bytes": 84785
+    },
+    "visual_review": "Exact stage or event portrait visually checked; existing image URL retained."
+  }
+]
