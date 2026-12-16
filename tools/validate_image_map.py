@@ -10,7 +10,9 @@ from urllib.request import Request, urlopen, HTTPRedirectHandler, build_opener
 from urllib.error import HTTPError
 
 HOSTS={'upload.wikimedia.org','thumb.wikimedia.org','cdn.myanimelist.net','coverartarchive.org'}
-BUNDLED_PORTRAITS = {'./icons/verified-portraits/female-021.webp': 'f3bc9196f4c431c2e38f341459513484c78836545d7debb26e1b45b97f2252e6',
+BUNDLED_PORTRAITS = {
+ './icons/verified-portraits/male-179.webp': '0c800b99447905525ad2a5d69be749613c4d6e97db4dd7ea8fc82e3ed1a5f28f',
+ './icons/verified-portraits/female-021.webp': 'f3bc9196f4c431c2e38f341459513484c78836545d7debb26e1b45b97f2252e6',
  './icons/verified-portraits/female-152.webp': '20bec528fdaca76174a29fddeea68c8519a990bbad10f572df9f7c3c6513137c'}
 
 def bundled_portrait_check(url, root):
