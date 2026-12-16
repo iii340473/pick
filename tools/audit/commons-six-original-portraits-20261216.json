@@ -1,0 +1,194 @@
+[
+  {
+    "id": "male-025",
+    "title": "井柏然",
+    "topic": "male",
+    "source": "https://commons.wikimedia.org/wiki/File:20200111%E5%BE%AE%E5%8D%9A%E4%B9%8B%E5%A4%9C_%E4%BA%95%E6%9F%8F%E7%84%B6.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/20200111%E5%BE%AE%E5%8D%9A%E4%B9%8B%E5%A4%9C_%E4%BA%95%E6%9F%8F%E7%84%B6.jpg/500px-20200111%E5%BE%AE%E5%8D%9A%E4%B9%8B%E5%A4%9C_%E4%BA%95%E6%9F%8F%E7%84%B6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "晴心向云深（Wikimedia Commons 裁切版）",
+    "license": "CC BY 2.5",
+    "license_url": "https://creativecommons.org/licenses/by/2.5",
+    "commons": {
+      "file": "File:20200111微博之夜 井柏然.jpg",
+      "sha1": "64056c11bc5baa2756c8ccb40ce5872ea1e2e663",
+      "revision": 759833196
+    },
+    "reviewed_source": {
+      "file": "File:20200111微博之夜 井柏然&王一博&张艺兴.jpg",
+      "sha1": "2d56e32f8490789c206635951e21ba6fe3279de8",
+      "revision": 759833195,
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:20200111%E5%BE%AE%E5%8D%9A%E4%B9%8B%E5%A4%9C_%E4%BA%95%E6%9F%8F%E7%84%B6%26%E7%8E%8B%E4%B8%80%E5%8D%9A%26%E5%BC%A0%E8%89%BA%E5%85%B4.jpg"
+    },
+    "primary_source": "https://lovej2jc18.lofter.com/post/1dbf6c25_1c7635a12",
+    "source_license_review": "{{LicenseReview|site=https://lovej2jc18.lofter.com/post/1dbf6c25_1c7635a12|user=Puramyun31|date=2020-01-17}}",
+    "verified_runtime": {
+      "size_px": [
+        500,
+        675
+      ],
+      "sha256": "1e29c6d9ad6e46500ada657a37c840ddce605a00894e2abfd755520165592e86",
+      "bytes": 46747
+    },
+    "visual_review": "Exact stage or event portrait visually checked; existing image URL retained."
+  },
+  {
+    "id": "male-075",
+    "title": "黃景瑜",
+    "topic": "male",
+    "source": "https://commons.wikimedia.org/wiki/File:Huang_Jingyu.png",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Huang_Jingyu.png/500px-Huang_Jingyu.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "Jingyu yam",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "commons": {
+      "file": "File:Huang Jingyu.png",
+      "sha1": "743c99344970e4be527cad77d7f5887a70bd2b5d",
+      "revision": 1015376679
+    },
+    "reviewed_source": {
+      "file": "File:Huang Jingyu.png",
+      "sha1": "743c99344970e4be527cad77d7f5887a70bd2b5d",
+      "revision": 1015376679,
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Huang_Jingyu.png"
+    },
+    "primary_source": "https://commons.wikimedia.org/wiki/File:Huang_Jingyu.png",
+    "source_license_review": "Photographer declares own work at the 2016 fan meeting; explicit CC BY-SA 4.0.",
+    "verified_runtime": {
+      "size_px": [
+        500,
+        750
+      ],
+      "sha256": "39eb1a84d56c564aac687c1c5b7228f05ab7d9a4101c62d8785eb8cb2e1e31ae",
+      "bytes": 433641
+    },
+    "visual_review": "Exact stage or event portrait visually checked; existing image URL retained."
+  },
+  {
+    "id": "female-054",
+    "title": "周也",
+    "topic": "female",
+    "source": "https://commons.wikimedia.org/wiki/File:%E5%92%8C%E4%B9%9F%E5%AD%90%E4%B8%80%E8%B5%B7%E6%B5%81%E6%B3%AA_20210503_%EF%BC%881%EF%BC%89.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/%E5%92%8C%E4%B9%9F%E5%AD%90%E4%B8%80%E8%B5%B7%E6%B5%81%E6%B3%AA_20210503_%EF%BC%881%EF%BC%89.jpg/500px-%E5%92%8C%E4%B9%9F%E5%AD%90%E4%B8%80%E8%B5%B7%E6%B5%81%E6%B3%AA_20210503_%EF%BC%881%EF%BC%89.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "饮时起居",
+    "license": "CC BY 2.5",
+    "license_url": "https://creativecommons.org/licenses/by/2.5",
+    "commons": {
+      "file": "File:和也子一起流泪 20210503 （1）.jpg",
+      "sha1": "f516fc9fa9bb24b3510d96bdf5b0ac3a87fb46c7",
+      "revision": 1112670967
+    },
+    "reviewed_source": {
+      "file": "File:和也子一起流泪 20210503 （1）.jpg",
+      "sha1": "f516fc9fa9bb24b3510d96bdf5b0ac3a87fb46c7",
+      "revision": 1112670967,
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:%E5%92%8C%E4%B9%9F%E5%AD%90%E4%B8%80%E8%B5%B7%E6%B5%81%E6%B3%AA_20210503_%EF%BC%881%EF%BC%89.jpg"
+    },
+    "primary_source": "http://yinshiqiju76174.lofter.com/post/4c5ba2b2_1cc06a286",
+    "source_license_review": "{{LicenseReview|site=http://yinshiqiju76174.lofter.com/post/4c5ba2b2_1cc06a286|user=Puramyun31|date=2021-05-12}}",
+    "verified_runtime": {
+      "size_px": [
+        500,
+        888
+      ],
+      "sha256": "762d7c153963cedfd8fd148df0c78c20c6d869f6322a3478defd1f8c58e282d1",
+      "bytes": 116514
+    },
+    "visual_review": "Exact stage or event portrait visually checked; existing image URL retained."
+  },
+  {
+    "id": "msinger-004",
+    "title": "王力宏",
+    "topic": "msinger",
+    "source": "https://commons.wikimedia.org/wiki/File:%E4%B8%80%E4%BA%BA%C2%B7%E4%B8%80%E5%BC%A0%EF%BD%9CNO.150_%E7%8E%8B%E5%8A%9B%E5%AE%8F.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/%E4%B8%80%E4%BA%BA%C2%B7%E4%B8%80%E5%BC%A0%EF%BD%9CNO.150_%E7%8E%8B%E5%8A%9B%E5%AE%8F.jpg/500px-%E4%B8%80%E4%BA%BA%C2%B7%E4%B8%80%E5%BC%A0%EF%BD%9CNO.150_%E7%8E%8B%E5%8A%9B%E5%AE%8F.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "吕海强",
+    "license": "CC BY 2.5",
+    "license_url": "https://creativecommons.org/licenses/by/2.5",
+    "commons": {
+      "file": "File:一人·一张｜NO.150 王力宏.jpg",
+      "sha1": "7edfeee960b3afc02c21c56c680f2f40e1247b98",
+      "revision": 1315445167
+    },
+    "reviewed_source": {
+      "file": "File:一人·一张｜NO.150 王力宏.jpg",
+      "sha1": "7edfeee960b3afc02c21c56c680f2f40e1247b98",
+      "revision": 1315445167,
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:%E4%B8%80%E4%BA%BA%C2%B7%E4%B8%80%E5%BC%A0%EF%BD%9CNO.150_%E7%8E%8B%E5%8A%9B%E5%AE%8F.jpg"
+    },
+    "primary_source": "https://lvhaiqiang.lofter.com/post/1dc13280_ec8a8f6",
+    "source_license_review": "{{LicenseReview|site=https://lvhaiqiang.lofter.com/post/1dc13280_ec8a8f6|user=Puramyun31|date=2019-12-14}}",
+    "verified_runtime": {
+      "size_px": [
+        500,
+        750
+      ],
+      "sha256": "104356b01c20b3f7451be86a3f7436f4591c9902e2ed663bb92bdba2dd2d0758",
+      "bytes": 69134
+    },
+    "visual_review": "Exact stage or event portrait visually checked; existing image URL retained."
+  },
+  {
+    "id": "msinger-094",
+    "title": "鹿晗",
+    "topic": "msinger",
+    "source": "https://commons.wikimedia.org/wiki/File:%E9%B9%BF%E6%99%97%E5%90%88%E8%82%A5%E8%B7%AF%E6%BC%94_(1).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/%E9%B9%BF%E6%99%97%E5%90%88%E8%82%A5%E8%B7%AF%E6%BC%94_%281%29.jpg/500px-%E9%B9%BF%E6%99%97%E5%90%88%E8%82%A5%E8%B7%AF%E6%BC%94_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "GEM_Ady (GEM_brilliant)",
+    "license": "CC BY 2.5",
+    "license_url": "https://creativecommons.org/licenses/by/2.5",
+    "commons": {
+      "file": "File:鹿晗合肥路演 (1).jpg",
+      "sha1": "db7f5f3f89bfe64210a59d58df7eead466a7bcfa",
+      "revision": 1313298345
+    },
+    "reviewed_source": {
+      "file": "File:鹿晗合肥路演 (1).jpg",
+      "sha1": "db7f5f3f89bfe64210a59d58df7eead466a7bcfa",
+      "revision": 1313298345,
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:%E9%B9%BF%E6%99%97%E5%90%88%E8%82%A5%E8%B7%AF%E6%BC%94_(1).jpg"
+    },
+    "primary_source": "http://huiziady.lofter.com/post/1d2ac5a6_1c65cc35f",
+    "source_license_review": "{{LicenseReview|site=http://huiziady.lofter.com/post/1d2ac5a6_1c65cc35f|user=廣九直通車|date=2020-07-22}}",
+    "verified_runtime": {
+      "size_px": [
+        500,
+        881
+      ],
+      "sha256": "ffa664bb47098fe76f9313e0c8d7f7b9e0f8d7cd27ff6e7699c86dcce1834351",
+      "bytes": 120400
+    },
+    "visual_review": "Exact stage or event portrait visually checked; existing image URL retained."
+  },
+  {
+    "id": "fsinger-021",
+    "title": "蕭亞軒",
+    "topic": "fsinger",
+    "source": "https://commons.wikimedia.org/wiki/File:%E5%85%88%E7%94%9F%E5%8A%9B%E9%87%8F%E6%BC%94%E5%94%B1%E4%BC%9A_-%E8%90%A7%E4%BA%9A%E8%BD%A9_(2)_(cropped).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/%E5%85%88%E7%94%9F%E5%8A%9B%E9%87%8F%E6%BC%94%E5%94%B1%E4%BC%9A_-%E8%90%A7%E4%BA%9A%E8%BD%A9_%282%29_%28cropped%29.jpg/500px-%E5%85%88%E7%94%9F%E5%8A%9B%E9%87%8F%E6%BC%94%E5%94%B1%E4%BC%9A_-%E8%90%A7%E4%BA%9A%E8%BD%A9_%282%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "摄影师俊熙（Wikimedia Commons 裁切版）",
+    "license": "CC BY 2.5",
+    "license_url": "https://creativecommons.org/licenses/by/2.5",
+    "commons": {
+      "file": "File:先生力量演唱会 -萧亚轩 (2) (cropped).jpg",
+      "sha1": "1e74985962c8b355384c108de9ccfc5dd81a46f5",
+      "revision": 1200227520
+    },
+    "reviewed_source": {
+      "file": "File:先生力量演唱会 -萧亚轩 (2).jpg",
+      "sha1": "f89f13c9993873ef3f130a4af2fffdc70600c9cb",
+      "revision": 1200222853,
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:%E5%85%88%E7%94%9F%E5%8A%9B%E9%87%8F%E6%BC%94%E5%94%B1%E4%BC%9A_-%E8%90%A7%E4%BA%9A%E8%BD%A9_(2).jpg"
+    },
+    "primary_source": "http://sheyingshijunxi.lofter.com/post/1cb14cbe_7bd6596",
+    "source_license_review": "{{LicenseReview|site=http://sheyingshijunxi.lofter.com/post/1cb14cbe_7bd6596|user=Majora|date=2018-07-20}}",
+    "verified_runtime": {
+      "size_px": [
+        500,
+        751
+      ],
+      "sha256": "960bd826534a62bee56946d36334811f5a444c013205a1874b07e3bc46acd8fa",
+      "bytes": 47821
+    },
+    "visual_review": "Exact stage or event portrait visually checked; existing image URL retained."
+  }
+]
