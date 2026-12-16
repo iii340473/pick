@@ -9,7 +9,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from build_image_map import PLAN, GOVERNMENT_REVIEWED_PHOTOS, load_curated, safe_url
-from validate_image_map import CHIZU_STILLS, official_still
+from validate_image_map import BUNDLED_PORTRAITS, CHIZU_STILLS, bundled_portrait_check, official_still
 
 APPROVAL_FIELDS = ("url", "source", "credit", "license", "license_url")
 NATIVE = {"flag", "illustration"}
@@ -143,6 +143,7 @@ def release_html(path, entries=None):
         raise ValueError("Expected exactly one embedded remote image seed.")
     entries = entries or {}
     stills = []
+    local = set()
     works = set()
     for key, row in entries.items():
         if not official_still(row.get("url", "")):
@@ -163,11 +164,17 @@ def release_html(path, entries=None):
         person = entries.get(key, {})
         if all(person.get(field) == value for field, value in approved.items()):
             works.update(approved[field] for field in ("source", "license_url"))
+            if approved["url"] in BUNDLED_PORTRAITS:
+                local.add(approved["url"])
     replacements = {}
     if stills:
         art = sorted({row["url"] for row in stills})
         replacements["remoteHosts.has(u.hostname)"] = (
             f"(remoteHosts.has(u.hostname)||{json.dumps(art)}.includes(u.href))")
+    if local:
+        marker = "function remoteURL(s){try{let u=new URL(s);"
+        replacements[marker] = (f"function remoteURL(s){{try{{if({json.dumps(sorted(local))}.includes(s))"
+                                "return new URL(s,location.href).href;let u=new URL(s);")
     if works:
         src = "['commons.wikimedia.org','musicbrainz.org','myanimelist.net','coverartarchive.org','creativecommons.org'].includes(u.hostname)"
         replacements[src] = f"({src}||{json.dumps(sorted(works))}.includes(u.href))"
@@ -200,6 +207,10 @@ def main():
         apply_official_stills(entries, reviewed)
         args.image_map.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         return
+    for row in entries.values():
+        url = row.get("url", "")
+        if url in BUNDLED_PORTRAITS:
+            row["http_check"] = bundled_portrait_check(url, args.image_map.parent)
     report, queue = audit(entries, reviewed)
     output, counts = production_entries(entries, reviewed)
     report["production_scope"] = counts

@@ -4,7 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 from review_image_release import PLAN, apply_official_stills, audit, load_reviewed_media, production_entries, release_html, status
-from validate_image_map import CHIZU_STILLS, allowed
+from validate_image_map import BUNDLED_PORTRAITS, CHIZU_STILLS, allowed, bundled_portrait_check
 
 
 class ReviewImageReleaseTest(unittest.TestCase):
@@ -14,6 +14,21 @@ class ReviewImageReleaseTest(unittest.TestCase):
                              credit="Author", license="CC BY 4.0",
                              license_url="https://creativecommons.org/licenses/by/4.0")
         self.row = {**self.reviewed, "kind": "person", "http_check": "image_response_ok"}
+
+    def test_bundled_portraits_require_exact_files_and_hashes(self):
+        root = Path(__file__).resolve().parents[1]
+        with TemporaryDirectory() as d:
+            tmp = Path(d)
+            for url in BUNDLED_PORTRAITS:
+                target = tmp / url[2:]
+                target.parent.mkdir(parents=True, exist_ok=True)
+                self.assertEqual(bundled_portrait_check(url, tmp), "missing_bundled_image")
+                data = (root / url[2:]).read_bytes()
+                target.write_bytes(data + b"change")
+                self.assertEqual(bundled_portrait_check(url, tmp), "invalid_bundled_image")
+                target.write_bytes(data)
+                self.assertEqual(bundled_portrait_check(url, tmp), "image_response_ok")
+                self.assertIsNone(bundled_portrait_check(url + "?different=1", tmp))
 
     def test_complete_verified_sample(self):
         report, pending = audit({"person": self.row, "flag": {"kind": "flag"}}, {"person": self.reviewed})
