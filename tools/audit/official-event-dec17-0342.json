@@ -1,0 +1,43 @@
+[
+  {
+    "id": "male-201",
+    "name": "謝承均",
+    "source": "https://www.kff.tw/content/_kffforest",
+    "url": "https://www.kff.tw/storage/photos/shares/2022-%E5%BD%B1%E5%B1%95%E6%9C%9F%E9%96%93%E6%96%B0%E8%81%9E%E7%A8%BF/1030/IMG_8847-3.jpg",
+    "corroboration": "https://news.tvbs.com.tw/entertainment/1948146",
+    "original_sha256": "d36c4608414324418b20343dea2f4d9c5fa2ef7d1bc2a3a446bd904aacb0a4d7",
+    "crop_px": [
+      631,
+      272,
+      818,
+      552
+    ],
+    "size": [
+      187,
+      280
+    ],
+    "crop_sha256": "f3e50d1279dee03510a9b3dafa8ae95f5d02366200eecd9c83f85e28539af075",
+    "terms": "https://www.kff.tw/about/copyright-clearance",
+    "identification": "同場主辦單位提供媒體的附名獨照與團體照交叉核對，為官方活動照左數第三人。"
+  },
+  {
+    "id": "female-225",
+    "name": "連俞涵",
+    "source": "https://www.taichung.gov.tw/2755503/post",
+    "url": "https://www.taichung.gov.tw/media/1127471/%E9%87%8D%E9%87%8F%E7%B4%9A%E5%8B%95%E7%95%AB%E5%BD%B1%E4%BA%BA%E9%82%B1%E7%AB%8B%E5%81%89%E5%B0%8E%E6%BC%94%E5%8F%8A%E6%BC%94%E5%93%A1%E9%80%A3%E4%BF%9E%E6%B6%B5-%E4%B8%80%E5%90%8C%E7%82%BA%E5%BD%B1%E5%B1%95%E5%8D%81%E9%80%B1%E5%B9%B4%E6%9A%96%E8%BA%AB%E5%AE%A3%E5%82%B3.jpg",
+    "original_sha256": "7d08023fec317aafd64e3f1b770d55d5aa0abe200e7f5321bae55d2d9a905a04",
+    "crop_px": [
+      665,
+      735,
+      1515,
+      1990
+    ],
+    "size": [
+      488,
+      720
+    ],
+    "crop_sha256": "047b0f54f89b0ef00f522af25e03dfdba0729900c93a5b6d9d230d639c81d19a",
+    "terms": "https://www.taichung.gov.tw/13599/post",
+    "identification": "臺中市政府新聞局新聞圖說列名邱立偉與連俞涵，雙人活動照左方為連俞涵。"
+  }
+]
