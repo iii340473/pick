@@ -275,6 +275,21 @@ TAINAN_REVIEWED_PHOTO = {
 }
 
 GOVERNMENT_REVIEWED_PHOTOS = {
+'fsinger|陳華': {'url': './icons/verified-portraits/fsinger-072.webp',
+                'source': 'https://www.ntpc.gov.tw/ch/home.jsp?dataserno=efed58d7f1f01d016eb81caa45b9db7f&id=e8ca970cde5c00e1',
+                'credit': '新北市政府觀光旅遊局（已裁切）',
+                'license': '政府資料開放授權條款第1版',
+                'license_url': 'https://www.ntpc.gov.tw/ch/home.jsp?id=a1e9c949d23835d7'},
+ 'fsinger|陳忻玥': {'url': './icons/verified-portraits/fsinger-071.webp',
+                 'source': 'https://www.ntpc.gov.tw/ch/home.jsp?dataserno=efed58d7f1f01d016eb81caa45b9db7f&id=e8ca970cde5c00e1',
+                 'credit': '新北市政府觀光旅遊局（已裁切）',
+                 'license': '政府資料開放授權條款第1版',
+                 'license_url': 'https://www.ntpc.gov.tw/ch/home.jsp?id=a1e9c949d23835d7'},
+ 'msinger|品冠': {'url': './icons/verified-portraits/msinger-036.webp',
+                'source': 'https://www.ntpc.gov.tw/ch/home.jsp?dataserno=efed58d7f1f01d016eb81caa45b9db7f&id=e8ca970cde5c00e1',
+                'credit': '新北市政府觀光旅遊局（已裁切）',
+                'license': '政府資料開放授權條款第1版',
+                'license_url': 'https://www.ntpc.gov.tw/ch/home.jsp?id=a1e9c949d23835d7'},
 'msinger|持修': {'url': './icons/verified-portraits/msinger-042.webp',
                 'source': 'https://www.taichung.gov.tw/2469322/post',
                 'credit': '臺中市政府新聞局（已裁切）',
