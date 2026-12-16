@@ -274,6 +274,20 @@ TAINAN_REVIEWED_PHOTO = {
  "license_url": "https://www.tainan.gov.tw/cp.aspx?n=13612"
 }
 
+GOVERNMENT_REVIEWED_PHOTOS = {
+   "male|李玉璽": TAINAN_REVIEWED_PHOTO,
+   'male|鄭人碩': {'url': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Cheng_Jen-Shuo.jpg/500px-Cheng_Jen-Shuo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+ 'source': 'https://www.news.taichung.gov.tw/1656342/post',
+ 'credit': '臺中市政府新聞局',
+ 'license': '臺中市政府新聞局網站資料開放宣告',
+ 'license_url': 'https://www.news.taichung.gov.tw/679415/post'},
+   'female|簡嫚書': {'url': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/%E9%9B%BB%E5%BD%B1%E3%80%8C%E8%8F%9C%E9%B3%A5%E3%80%8D%E5%8F%B0%E4%B8%AD%E5%AE%A3%E5%82%B3%E8%A8%98%E8%80%85%E6%9C%83-%E7%B0%A1%E5%AB%9A%E6%9B%B8.jpg/500px-%E9%9B%BB%E5%BD%B1%E3%80%8C%E8%8F%9C%E9%B3%A5%E3%80%8D%E5%8F%B0%E4%B8%AD%E5%AE%A3%E5%82%B3%E8%A8%98%E8%80%85%E6%9C%83-%E7%B0%A1%E5%AB%9A%E6%9B%B8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+ 'source': 'https://www.news.taichung.gov.tw/260244/post',
+ 'credit': '臺中市政府新聞局',
+ 'license': '臺中市政府新聞局網站資料開放宣告',
+ 'license_url': 'https://www.news.taichung.gov.tw/679415/post'},
+}
+
 def load_curated(entries,disabled,path=CURATED):
  """Read checked Commons portraits. Require exact topic key and usable credits."""
  records=json.loads(Path(path).read_text(encoding='utf-8'))
@@ -286,8 +300,9 @@ def load_curated(entries,disabled,path=CURATED):
    raise ValueError('Unknown curated portrait: '+key)
   if not isinstance(v,dict) or not all(isinstance(v.get(k),str) and v[k].strip() for k in ('url','source','license','license_url','credit')):
    raise ValueError('Incomplete curated portrait: '+key)
-  exact_tainan_photo = key == 'male|李玉璽' and all(v[k] == value for k,value in TAINAN_REVIEWED_PHOTO.items())
-  if not exact_tainan_photo and not (safe_url(v['url'],{'upload.wikimedia.org','thumb.wikimedia.org'})
+  exact_government_photo = key in GOVERNMENT_REVIEWED_PHOTOS and all(
+      v[k] == value for k,value in GOVERNMENT_REVIEWED_PHOTOS[key].items())
+  if not exact_government_photo and not (safe_url(v['url'],{'upload.wikimedia.org','thumb.wikimedia.org'})
           and safe_url(v['source'],{'commons.wikimedia.org'})
           and urlparse(v['source']).path.startswith('/wiki/File:')
           and safe_url(v['license_url'],{'creativecommons.org'})
