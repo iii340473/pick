@@ -275,6 +275,16 @@ TAINAN_REVIEWED_PHOTO = {
 }
 
 GOVERNMENT_REVIEWED_PHOTOS = {
+'female|王渝萱': {'url': './icons/verified-portraits/female-152.webp',
+                'source': 'https://www.kff.tw/content/2026kff-news042',
+                'credit': '高雄市政府文化局（高雄電影節；已裁切）',
+                'license': '高雄電影節網站資料開放宣告',
+                'license_url': 'https://www.kff.tw/about/copyright-clearance'},
+ 'female|李沐': {'url': './icons/verified-portraits/female-021.webp',
+               'source': 'https://www.kff.tw/content/2026kff-news028',
+               'credit': '高雄市政府文化局（高雄電影節；已裁切）',
+               'license': '高雄電影節網站資料開放宣告',
+               'license_url': 'https://www.kff.tw/about/copyright-clearance'},
    "male|李玉璽": TAINAN_REVIEWED_PHOTO,
 'female|林辰唏': {'url': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/%E6%9E%97%E8%BE%B0%E5%94%8F_2022.jpg/500px-%E6%9E%97%E8%BE%B0%E5%94%8F_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
  'source': 'https://www.kff.tw/content/_kffevent09',

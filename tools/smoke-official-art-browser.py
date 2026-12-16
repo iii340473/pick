@@ -11,7 +11,8 @@ from threading import Thread
 
 from playwright.sync_api import sync_playwright
 from review_image_release import apply_official_stills, load_reviewed_media, release_html
-from validate_image_map import official_still
+from build_image_map import load_curated
+from validate_image_map import BUNDLED_PORTRAITS, bundled_portrait_check, official_still
 
 ROOT = Path(__file__).resolve().parents[1]
 PIXEL = base64.b64decode("R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==")
@@ -28,6 +29,11 @@ def smoke():
     for key in approved:
         entries[key]["http_check"] = "image_response_ok"  # Fixture only; not the live URL audit.
     urls = {row["url"] for row in approved.values()}
+    portraits = {k: row for k, row in load_curated(entries, set()).items()
+                 if row["url"] in BUNDLED_PORTRAITS}
+    for key, row in portraits.items():
+        assert bundled_portrait_check(row["url"], ROOT) == "image_response_ok"
+        entries[key].update(row, http_check="image_response_ok")
     with tempfile.TemporaryDirectory() as folder:
         for name in ("index.html", "manifest.webmanifest", "ai-config.json", "smart-engine.js"):
             shutil.copyfile(ROOT / name, Path(folder) / name)
@@ -56,26 +62,27 @@ def smoke():
                     page = context.new_page()
                     page.goto(origin, wait_until="domcontentloaded")
                     page.evaluate("() => readRemoteIndex()")
-                    for key, row in approved.items():
+                    for key, row in (approved | portraits).items():
                         actual = page.evaluate("""key => {
                             const value=remoteIndex[key];
                             if (!value) return null;
                             document.querySelector('#still-probe')?.remove();
                             const test=document.createElement('div');
                             test.id='still-probe';
-                            test.innerHTML=mediaImage(get('anime'),value.name,'fixture');
+                            test.innerHTML=mediaImage(get(value.topic),value.name,'fixture');
                             document.body.append(test);
                             enqueueRemote(test.querySelector('.mediaframe'),true);
                             return [remoteURL(value.url),sourceURL(value.source),sourceURL(value.license_url)];
                         }""", key)
-                        assert actual == [row["url"], row["source"], row["license_url"]], (key, actual)
+                        expected_url = origin + row["url"][1:] if key in portraits else row["url"]
+                        assert actual == [expected_url, row["source"], row["license_url"]], (key, actual)
                         page.wait_for_function("document.querySelector('#still-probe img')?.naturalWidth > 0")
                         assert page.locator('#still-probe .mediaframe').get_attribute('data-credit') == row['credit']
                         assert not page.evaluate("url => remoteURL(url+'?changed=1')", row["url"])
                     browser.close()
             finally:
                 server.shutdown()
-    print(f"{len(approved)} reviewed studio stills displayed and credited (phone profile).")
+    print(f"{len(approved)} reviewed stills and {len(portraits)} bundled portraits displayed and credited (phone profile).")
 
 
 if __name__ == "__main__":

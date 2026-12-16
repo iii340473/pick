@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Check fixed URL availability without saving image files; never equate HTTP success with visual or rights approval."""
-import argparse, csv, json, os, re, time
+import argparse, csv, hashlib, json, os, re, time
 from collections import defaultdict
 from email.utils import parsedate_to_datetime
 from concurrent.futures import ThreadPoolExecutor
@@ -10,6 +10,19 @@ from urllib.request import Request, urlopen, HTTPRedirectHandler, build_opener
 from urllib.error import HTTPError
 
 HOSTS={'upload.wikimedia.org','thumb.wikimedia.org','cdn.myanimelist.net','coverartarchive.org'}
+BUNDLED_PORTRAITS = {'./icons/verified-portraits/female-021.webp': 'f3bc9196f4c431c2e38f341459513484c78836545d7debb26e1b45b97f2252e6',
+ './icons/verified-portraits/female-152.webp': '20bec528fdaca76174a29fddeea68c8519a990bbad10f572df9f7c3c6513137c'}
+
+def bundled_portrait_check(url, root):
+ expected=BUNDLED_PORTRAITS.get(url)
+ if not expected:return None
+ try:
+  f=root / url[2:]
+  if f.is_symlink() or f.stat().st_size>2_000_000:return 'invalid_bundled_image'
+  data=f.read_bytes()
+ except OSError:return 'missing_bundled_image'
+ return 'image_response_ok' if signature(data) and hashlib.sha256(data).hexdigest()==expected else 'invalid_bundled_image'
+
 CHIZU_STILLS = {'anime|穿越時空的少女': {'url': 'https://pbs.twimg.com/media/E3CYLP4VkAM_ahy?format=jpg&name=small',
                    'source': 'https://x.com/studio_chizu/status/1400788589634473985',
                    'license_url': 'https://x.com/studio_chizu/status/1400788589634473985',
@@ -115,12 +128,14 @@ def report(path,live=False):
  if live:
   # Serialize each provider; only independent providers run in parallel.
   byhost=defaultdict(list)
-  for u in urls:byhost[provider(u)].append(u)
+  for u in urls:
+   if u not in BUNDLED_PORTRAITS:byhost[provider(u)].append(u)
   with ThreadPoolExecutor(max_workers=4) as ex:
    for result in ex.map(live_batch,byhost.values()):checked.update(result)
  for e in entries.values():
   if e.get('url'):
-   if live:e['http_check']=checked[e['url']]
+   if e['url'] in BUNDLED_PORTRAITS:e['http_check']=bundled_portrait_check(e['url'],p.parent)
+   elif live:e['http_check']=checked[e['url']]
    else:e.setdefault('http_check','not_tested')
   else:e['http_check']='native' if e['kind'] in ('flag','illustration') else 'missing_url'
  native=[e for e in entries.values() if e['kind'] in ('flag','illustration')]
