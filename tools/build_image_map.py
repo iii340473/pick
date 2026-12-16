@@ -276,6 +276,11 @@ TAINAN_REVIEWED_PHOTO = {
 
 GOVERNMENT_REVIEWED_PHOTOS = {
    "male|李玉璽": TAINAN_REVIEWED_PHOTO,
+'female|林辰唏': {'url': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/%E6%9E%97%E8%BE%B0%E5%94%8F_2022.jpg/500px-%E6%9E%97%E8%BE%B0%E5%94%8F_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+ 'source': 'https://www.kff.tw/content/_kffevent09',
+ 'credit': '高雄市政府文化局（高雄電影節）',
+ 'license': '高雄電影節網站資料開放宣告',
+ 'license_url': 'https://www.kff.tw/about/copyright-clearance'},
    'male|鄭人碩': {'url': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Cheng_Jen-Shuo.jpg/500px-Cheng_Jen-Shuo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
  'source': 'https://www.news.taichung.gov.tw/1656342/post',
  'credit': '臺中市政府新聞局',
