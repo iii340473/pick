@@ -1,0 +1,25 @@
+{
+  "url": "./icons/verified-portraits/male-215.webp",
+  "source": "https://www.ntpc.gov.tw/ch/home.jsp?dataserno=98cbf53fc7c0b8d69bd949dd4115de35&id=e8ca970cde5c00e1",
+  "credit": "新北市政府觀光旅遊局（已裁切）",
+  "license": "政府資料開放授權條款第1版",
+  "license_url": "https://www.ntpc.gov.tw/ch/home.jsp?id=a1e9c949d23835d7",
+  "id": "male-215",
+  "name": "婁峻碩",
+  "image_source": "https://www.ntpc.gov.tw/uploaddowndoc?file=news/2026121223230614.jpg&filedisplay=%E9%A5%92%E8%88%8C%E6%AD%8C%E6%89%8B%E3%80%8C%E5%A9%81%E5%B3%BB%E7%A2%A9SHOU%E3%80%8D%E4%B8%80%E4%B8%8A%E8%87%BA%E4%BE%BF%E5%BC%95%E7%88%86%E5%85%A8%E5%A0%B4%E8%BA%81%E5%8B%95%EF%BC%8C%E6%9B%B2%E7%9B%AE%E4%B8%B2%E9%80%A3%E8%B1%90%E5%AF%8C%E9%9F%B3%E6%A8%82%E5%B1%A4%E6%AC%A1%EF%BC%8C%E5%B8%B6%E5%8B%95%E5%85%A8%E5%A0%B4%E6%B0%A3%E6%B0%9B%E3%80%82.jpg&flag=pic",
+  "caption": "饒舌歌手「婁峻碩SHOU」一上臺便引爆全場躁動，曲目串連豐富音樂層次，帶動全場氣氛。",
+  "original_sha256": "f03c1c52936970b630aee5655e9274ec8c59fbbeae62fb31ef7ea6a6ba657327",
+  "crop_px": [
+    1610,
+    310,
+    4210,
+    3760
+  ],
+  "size": [
+    550,
+    730
+  ],
+  "crop_sha256": "3bbef2f5c30502a543159a387574551f6569369f73c74a81b88d158af8b63870",
+  "previous_candidate": "https://commons.wikimedia.org/wiki/File:ShouLou.png",
+  "reason": "原圖人物正確，來源頁標有 CC BY 4.0，但未發現獨立授權查核，來源影片授權未直接確認。保留原候選，改選有可核對資料開放宣告之新北市政府觀光旅遊局具名單人演出照。"
+}
