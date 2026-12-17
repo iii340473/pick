@@ -275,6 +275,10 @@ TAINAN_REVIEWED_PHOTO = {
 }
 
 GOVERNMENT_REVIEWED_PHOTOS = {
+ 'male|高爾宣': {'url': './icons/verified-portraits/male-211.webp', 'source': 'https://www.ntpc.gov.tw/ch/home.jsp?dataserno=202512140003&id=28', 'credit': '新北市政府觀光旅遊局（已裁切）', 'license': '政府資料開放授權條款第1版', 'license_url': 'https://www.ntpc.gov.tw/ch/home.jsp?id=a1e9c949d23835d7'},
+ 'msinger|高爾宣 osn': {'url': './icons/verified-portraits/male-211.webp', 'source': 'https://www.ntpc.gov.tw/ch/home.jsp?dataserno=202512140003&id=28', 'credit': '新北市政府觀光旅遊局（已裁切）', 'license': '政府資料開放授權條款第1版', 'license_url': 'https://www.ntpc.gov.tw/ch/home.jsp?id=a1e9c949d23835d7'},
+ 'msinger|j.sheon': {'url': './icons/verified-portraits/msinger-040.webp', 'source': 'https://www.ntpc.gov.tw/ch/home.jsp?dataserno=202512140003&id=28', 'credit': '新北市政府觀光旅遊局（已裁切）', 'license': '政府資料開放授權條款第1版', 'license_url': 'https://www.ntpc.gov.tw/ch/home.jsp?id=a1e9c949d23835d7'},
+ 'msinger|熊仔': {'url': './icons/verified-portraits/msinger-079.webp', 'source': 'https://www.ntpc.gov.tw/ch/home.jsp?dataserno=202512140003&id=28', 'credit': '新北市政府觀光旅遊局（已裁切）', 'license': '政府資料開放授權條款第1版', 'license_url': 'https://www.ntpc.gov.tw/ch/home.jsp?id=a1e9c949d23835d7'},
  'male|婁峻碩': {'url': './icons/verified-portraits/male-215.webp', 'source': 'https://www.ntpc.gov.tw/ch/home.jsp?dataserno=98cbf53fc7c0b8d69bd949dd4115de35&id=e8ca970cde5c00e1', 'credit': '新北市政府觀光旅遊局（已裁切）', 'license': '政府資料開放授權條款第1版', 'license_url': 'https://www.ntpc.gov.tw/ch/home.jsp?id=a1e9c949d23835d7'},
  'msinger|陳勢安': {'url': './icons/verified-portraits/msinger-038.webp', 'source': 'https://www.ntpc.gov.tw/ch/home.jsp?dataserno=efed58d7f1f01d016eb81caa45b9db7f&id=e8ca970cde5c00e1', 'credit': '新北市政府觀光旅遊局（已裁切）', 'license': '政府資料開放授權條款第1版', 'license_url': 'https://www.ntpc.gov.tw/ch/home.jsp?id=a1e9c949d23835d7'},
  'male|納豆': {'url': './icons/verified-portraits/male-206.webp', 'source': 'https://www.ntpc.gov.tw/ch/home.jsp?dataserno=efed58d7f1f01d016eb81caa45b9db7f&id=e8ca970cde5c00e1', 'credit': '新北市政府觀光旅遊局（已裁切）', 'license': '政府資料開放授權條款第1版', 'license_url': 'https://www.ntpc.gov.tw/ch/home.jsp?id=a1e9c949d23835d7'},

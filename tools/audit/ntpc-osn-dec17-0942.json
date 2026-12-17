@@ -1,0 +1,88 @@
+[
+  {
+    "url": "./icons/verified-portraits/male-211.webp",
+    "source": "https://www.ntpc.gov.tw/ch/home.jsp?dataserno=202512140003&id=28",
+    "credit": "新北市政府觀光旅遊局（已裁切）",
+    "license": "政府資料開放授權條款第1版",
+    "license_url": "https://www.ntpc.gov.tw/ch/home.jsp?id=a1e9c949d23835d7",
+    "image_source": "https://www.ntpc.gov.tw/uploaddowndoc?file=news/202512151021246.jpg&filedisplay=%E9%AB%98%E7%88%BE%E5%AE%A3OSN%E7%86%B1%E5%8A%9B%E6%8E%A5%E7%BA%8C%EF%BC%8C%E4%BB%A5%E3%80%88Do%20it%20all%20again%E3%80%89%E5%8F%8A%E3%80%88Good%20Evening%E3%80%89%E7%99%BB%E5%A0%B4%EF%BC%8C%E6%8E%80%E8%B5%B7%E6%96%B0%E4%B8%80%E6%B3%A2%E9%AB%98%E6%BD%AE%E3%80%82.jpg&flag=pic",
+    "caption": "高爾宣OSN熱力接續，以〈Do it all again〉及〈Good Evening〉登場，掀起新一波高潮。",
+    "ids": [
+      "male-211",
+      "msinger-028"
+    ],
+    "keys": [
+      "male|高爾宣",
+      "msinger|高爾宣 osn"
+    ],
+    "original_sha256": "a8fa47aeed3857517a874b67fc4578b2b4fc7545dbc50c47fceb6e87dd8d5c31",
+    "crop_px": [
+      2260,
+      970,
+      3280,
+      2410
+    ],
+    "size": [
+      517,
+      730
+    ],
+    "crop_sha256": "fd434330b63de6f0b520b247168ac5f515c8eb00fd9e3597b809f1d18bd0aa55",
+    "identification": "新北市政府觀光旅遊局現場照片，圖說具名，單人主體。"
+  },
+  {
+    "url": "./icons/verified-portraits/msinger-040.webp",
+    "source": "https://www.ntpc.gov.tw/ch/home.jsp?dataserno=202512140003&id=28",
+    "credit": "新北市政府觀光旅遊局（已裁切）",
+    "license": "政府資料開放授權條款第1版",
+    "license_url": "https://www.ntpc.gov.tw/ch/home.jsp?id=a1e9c949d23835d7",
+    "image_source": "https://www.ntpc.gov.tw/uploaddowndoc?file=news/202512151021279.jpg&filedisplay=J.Sheon%E6%9C%80%E5%BE%8C%E4%BB%A5%E3%80%88%E8%BC%B8%E6%83%85%E6%AD%8C%E3%80%89%E9%99%AA%E6%AD%8C%E8%BF%B7%E5%BA%A6%E9%81%8E%E4%B8%80%E5%80%8B%E6%BA%AB%E6%9A%96%E5%8F%88%E7%8D%A8%E7%89%B9%E7%9A%84%E5%86%AC%E5%A4%9C%E6%99%82%E5%85%89%E3%80%82-2.jpg&flag=pic",
+    "caption": " J.Sheon最後以〈輸情歌〉陪歌迷度過一個溫暖又獨特的冬夜時光。",
+    "ids": [
+      "msinger-040"
+    ],
+    "keys": [
+      "msinger|j.sheon"
+    ],
+    "original_sha256": "69a2ddc925600076fee9dc29c37b987497ca58f1544508083249cdb9608ae7ef",
+    "crop_px": [
+      2220,
+      660,
+      4100,
+      3160
+    ],
+    "size": [
+      549,
+      730
+    ],
+    "crop_sha256": "218eef2e2c9067b3357f39ff305da77d5904b1355becdabb3a75f33d23b7340a",
+    "identification": "新北市政府觀光旅遊局現場照片，圖說具名，單人主體。"
+  },
+  {
+    "url": "./icons/verified-portraits/msinger-079.webp",
+    "source": "https://www.ntpc.gov.tw/ch/home.jsp?dataserno=202512140003&id=28",
+    "credit": "新北市政府觀光旅遊局（已裁切）",
+    "license": "政府資料開放授權條款第1版",
+    "license_url": "https://www.ntpc.gov.tw/ch/home.jsp?id=a1e9c949d23835d7",
+    "image_source": "https://www.ntpc.gov.tw/uploaddowndoc?file=news/202512151021181.jpg&filedisplay=%E3%80%8C%E5%98%BB%E5%93%88%E5%89%B5%E4%BD%9C%E6%AD%8C%E6%89%8B%E3%80%8D%E7%86%8A%E4%BB%94%E5%B8%B6%E8%91%97%E5%85%B7%E5%BC%B7%E7%83%88%E7%AF%80%E5%A5%8F%E6%84%9F%E7%9A%84%E6%AD%8C%E6%9B%B2%E6%8E%A5%E5%8A%9B%EF%BC%8C%E4%BB%A5%E3%80%88%E5%85%87%E5%AE%85%E2%86%920%E3%80%89%E3%80%81%E3%80%88ABC%E3%80%89%E3%80%81%E3%80%88%E5%B0%8F%E9%9B%A8%E2%86%920.jpg&flag=pic",
+    "caption": "「嘻哈創作歌手」熊仔帶著具強烈節奏感的歌曲接力，以〈兇宅→0〉、〈ABC〉、〈小雨→0〉、〈十字路口→0〉到氣勢十足的〈88BARS〉。",
+    "ids": [
+      "msinger-079"
+    ],
+    "keys": [
+      "msinger|熊仔"
+    ],
+    "original_sha256": "014f1c874211a0aa0555f886d86a210a2312f2d4c92da9435d56fb56b9dd0d65",
+    "crop_px": [
+      1630,
+      460,
+      3640,
+      3140
+    ],
+    "size": [
+      547,
+      730
+    ],
+    "crop_sha256": "13750a6e480c33f59bb1c2d395a822553ba24a86609a642ce41f30caf667fb09",
+    "identification": "新北市政府觀光旅遊局現場照片，圖說具名，單人主體。"
+  }
+]
