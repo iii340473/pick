@@ -1,0 +1,32 @@
+{
+  "female|生田繪梨花": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Erika_Ikuta_2022_House_of_Councillors_Election_Enlightment_Poster.jpg/500px-Erika_Ikuta_2022_House_of_Councillors_Election_Enlightment_Poster.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Erika%20Ikuta%202022%20House%20of%20Councillors%20Election%20Enlightment%20Poster.jpg",
+    "credit": "総務省（日本；Wikimedia Commons 裁切版）",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "observed_sha256": "80e681318583a6d5628abd29e5f12f6d4708c5e5f862139938bba25f3d388e69",
+    "primary_source": "https://www.soumu.go.jp/main_content/000820088.pdf",
+    "review": "總務省發布 PDF 第 2 頁具名附圖左側，本裁切與該人物姿勢及服飾相符。"
+  },
+  "female|魏如萱": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Waa.jpg/500px-Waa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Waa.jpg",
+    "credit": "Hacker chou（攝影）",
+    "license": "Public domain",
+    "license_url": "https://commons.wikimedia.org/wiki/File:Waa.jpg#Licensing",
+    "observed_sha256": "8c4ccab7365c40bd2f4a8f88f733966cb1db55936eec5396e103847e0c56f985",
+    "primary_source": "https://commons.wikimedia.org/wiki/File:Waa.jpg#Licensing",
+    "review": "上傳者 Hacker chou 原拍，檔頁明確釋出公有領域及附替代授權；說明標示 Hide&Seek 小巡迴，分類與具名圖像均核對為魏如萱。沿用原圖。"
+  },
+  "fsinger|魏如萱": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Waa.jpg/500px-Waa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Waa.jpg",
+    "credit": "Hacker chou（攝影）",
+    "license": "Public domain",
+    "license_url": "https://commons.wikimedia.org/wiki/File:Waa.jpg#Licensing",
+    "observed_sha256": "8c4ccab7365c40bd2f4a8f88f733966cb1db55936eec5396e103847e0c56f985",
+    "primary_source": "https://commons.wikimedia.org/wiki/File:Waa.jpg#Licensing",
+    "review": "上傳者 Hacker chou 原拍，檔頁明確釋出公有領域及附替代授權；說明標示 Hide&Seek 小巡迴，分類與具名圖像均核對為魏如萱。沿用原圖。"
+  }
+}
