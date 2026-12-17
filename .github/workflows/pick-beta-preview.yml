@@ -1,4 +1,4 @@
-name: PICK - 親友測試版部署 (Beta)
+name: PICK - 現有配圖最終快照部署
 on:
   push:
     branches: [main]
@@ -18,23 +18,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Download the completed image index for this beta
+      - name: Download the unchanged image index from the existing public build
         uses: actions/download-artifact@v4
         with:
           name: PICK-image-index
           run-id: '49200737147'
           github-token: ${{ github.token }}
           path: /tmp/pick-beta-index
-      - name: Package beta without modifying the production release workflow
+      - name: Package the final snapshot without changing the public images
         run: |
           set -eu
           mkdir -p _site
           cp index.html manifest.webmanifest sw.js ART_NOTICES.txt ai-config.json smart-engine.js README.txt _site/
           cp -r icons _site/
           test -s /tmp/pick-beta-index/image-map.json
+          echo '4099a6e96005fdd1ea6133145a654c75cc1394d788f10f32b6c91a126308a7b6  /tmp/pick-beta-index/image-map.json' | sha256sum -c -
           cp /tmp/pick-beta-index/image-map.json _site/image-map.json
           python3 tools/validate_image_map.py _site/image-map.json
-          sed -i "s/v17.1.1-smart/v17.beta.${GITHUB_RUN_ID}.${GITHUB_RUN_ATTEMPT}-smart/g" _site/sw.js
+          sed -Ei "s/^(const CACHE=PREFIX\+).*/\1'v17-final-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}';/" _site/sw.js
+          grep -F "v17-final-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" _site/sw.js >/dev/null
           printf 'User-agent: *\nDisallow: /\n' > _site/robots.txt
           python3 -c 'from pathlib import Path; p=Path("_site/index.html"); s=p.read_text(encoding="utf-8"); assert "<head>" in s; p.write_text(s.replace("<head>", "<head><meta name=\"robots\" content=\"noindex,nofollow\">", 1), encoding="utf-8")'
           touch _site/.nojekyll
@@ -49,6 +51,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy family beta to public Pages
+      - name: Deploy the final snapshot to the existing public Pages link
         id: deployment
         uses: actions/deploy-pages@v4
