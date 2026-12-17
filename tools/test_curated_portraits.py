@@ -16,6 +16,9 @@ class CuratedPortraitsTest(unittest.TestCase):
                 approved = index.GOVERNMENT_REVIEWED_PHOTOS[key]
                 self.assertEqual({field: row[field] for field in approved}, approved)
                 continue
+            if key in index.WAA_WEI_PD_KEYS:
+                self.assertEqual({field: row[field] for field in index.WAA_WEI_PD_PHOTO}, index.WAA_WEI_PD_PHOTO)
+                continue
             self.assertEqual(row['source'].split('/')[2], 'commons.wikimedia.org')
             self.assertFalse('http_check' in row)
             self.assertIn(row['license'].split()[0], ('CC', 'CC0'))
@@ -59,3 +62,15 @@ class CuratedPortraitsTest(unittest.TestCase):
                 self.assertEqual(verified[key]['source'], record['source'])
                 self.assertEqual(verified[key]['license'], 'CC BY 4.0')
                 self.assertIn('総務省', verified[key]['credit'])
+
+    def test_waa_pd_exception_requires_exact_image_attribution_and_scope(self):
+        row = index.WAA_WEI_PD_PHOTO
+        self.assertIn('female|魏如萱', index.load_curated(index.SEED['entries'], set()))
+        for key, candidate in [('female|魏如萱', {**row, 'url': row['url'] + '&other=1'}),
+                               ('fsinger|魏如萱', {**row, 'credit': 'other'}),
+                               ('female|生田繪梨花', row)]:
+            with self.subTest(key=key), tempfile.TemporaryDirectory() as folder:
+                p = Path(folder) / 'candidate.json'
+                p.write_text(json.dumps({key: candidate}), encoding='utf-8')
+                with self.assertRaises(ValueError):
+                    index.load_curated(index.SEED['entries'], set(), p)

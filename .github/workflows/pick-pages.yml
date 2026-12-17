@@ -2,6 +2,8 @@ name: PICK - 建立圖片索引及部署
 on:
   pull_request:
     paths:
+      - 'tools/curated-portraits.json'
+      - 'tools/audit/**'
       - 'tools/build_image_map.py'
       - 'tools/test_curated_portraits.py'
       - '.github/workflows/pick-pages.yml'

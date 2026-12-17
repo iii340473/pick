@@ -346,6 +346,9 @@ GOVERNMENT_REVIEWED_PHOTOS = {
  'license_url': 'https://www.news.taichung.gov.tw/679415/post'},
 }
 
+WAA_WEI_PD_PHOTO = {'url': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Waa.jpg/500px-Waa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail', 'source': 'https://commons.wikimedia.org/wiki/File:Waa.jpg', 'credit': 'Hacker chou（攝影）', 'license': 'Public domain', 'license_url': 'https://commons.wikimedia.org/wiki/File:Waa.jpg#Licensing'}
+WAA_WEI_PD_KEYS = frozenset(("female|魏如萱", "fsinger|魏如萱"))
+
 def load_curated(entries,disabled,path=CURATED):
  """Read checked Commons portraits. Require exact topic key and usable credits."""
  records=json.loads(Path(path).read_text(encoding='utf-8'))
@@ -360,7 +363,8 @@ def load_curated(entries,disabled,path=CURATED):
    raise ValueError('Incomplete curated portrait: '+key)
   exact_government_photo = key in GOVERNMENT_REVIEWED_PHOTOS and all(
       v[k] == value for k,value in GOVERNMENT_REVIEWED_PHOTOS[key].items())
-  if not exact_government_photo and not (safe_url(v['url'],{'upload.wikimedia.org','thumb.wikimedia.org'})
+  exact_pd_photo = key in WAA_WEI_PD_KEYS and all(v[k] == value for k,value in WAA_WEI_PD_PHOTO.items())
+  if not exact_government_photo and not exact_pd_photo and not (safe_url(v['url'],{'upload.wikimedia.org','thumb.wikimedia.org'})
           and safe_url(v['source'],{'commons.wikimedia.org'})
           and urlparse(v['source']).path.startswith('/wiki/File:')
           and safe_url(v['license_url'],{'creativecommons.org'})
