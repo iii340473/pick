@@ -34,7 +34,7 @@ def main():
         page.on("dialog", lambda dialog: dialog.accept())
         page.goto(URL, wait_until="domcontentloaded")
         page.get_by_role("button", name="選擇主題").click()
-        expect(page.locator("#topiclist .topicpick")).to_have_count(10)
+        expect(page.locator("#topiclist .topicpick")).to_have_count(14)
 
         catalog = page.evaluate("""plan => {
           const seen = new Set(), ids = new Set(), counts = {}, failures = [];
@@ -104,6 +104,35 @@ def main():
             page.reload(wait_until="domcontentloaded")
             assert page.evaluate("id => state.history[0].topicId === id && state.history[0].done === 15", topic)
             print(f"{browser_name}: {topic} {catalog['counts'][topic]} options, save/reload, round-boundary undo and final result passed", flush=True)
+
+        for topic in ['life-coworkers','life-powers','life-dating','life-workplace']:
+            for size in (8,16):
+                page.reload(wait_until="domcontentloaded")
+                select_topic(topic)
+                expect(page.locator("#app .art")).to_have_count(0)
+                roster = page.locator("[data-slot]").evaluate_all("(rows) => rows.map(x => x.value)")
+                assert len(set(roster)) == 16
+                page.get_by_role("button", name=f"{size} 進 1", exact=False).click()
+                expect(progress).to_have_attribute("aria-valuemax", str(size-1))
+                expect(page.locator(".choice.choice-text")).to_have_count(2)
+                expect(page.locator(".choice .art")).to_have_count(0)
+                first = page.evaluate("game.rounds[0].flatMap(m => [m.a,m.b])")
+                assert set(first) == set(roster[:size])
+                for turn in range(1, size):
+                    page.locator("#choice0").click()
+                    if turn < size-1:
+                        expect(progress).to_have_attribute("aria-valuenow", str(turn))
+                    if turn == size//2:
+                        page.get_by_role("button", name="上一步").click()
+                        expect(progress).to_have_attribute("aria-valuenow", str(turn-1))
+                        page.locator("#choice1").click()
+                        expect(progress).to_have_attribute("aria-valuenow", str(turn))
+                expect(page.locator(".resulthero h1")).not_to_be_empty()
+                expect(page.locator(".resulthero .champart")).to_have_count(0)
+                expect(page.get_by_role("img", name=f"從 {size} 強到冠軍的淘汰賽樹狀圖")).to_be_visible()
+                page.reload(wait_until="domcontentloaded")
+                assert page.evaluate("([id, size]) => state.history[0].topicId === id && state.history[0].done === size-1 && validResult(state.history[0])", [topic,size])
+                print(f"{browser_name}: {topic} {size}-choice text bracket, round-boundary undo and history passed", flush=True)
 
         assert not errors, errors
         print(f"{browser_name}: ten original themes and 150 finalized match decisions passed in the iPhone 13 browser profile.")
