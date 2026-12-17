@@ -1,0 +1,24 @@
+{
+  "url": "./icons/verified-portraits/female-211.webp",
+  "source": "https://www.taichung.gov.tw/1407672/post",
+  "credit": "臺中市政府新聞局（已裁切）",
+  "license": "臺中市政府網站資料開放宣告",
+  "license_url": "https://www.taichung.gov.tw/13599/post",
+  "image_source": "https://www.taichung.gov.tw/media/488115/%E5%A4%A7%E9%A4%93-1115%E5%85%A8%E5%8F%B0%E4%B8%8A%E6%98%A0-%E4%B8%AD%E5%B8%82%E5%BA%9C%E9%A0%90%E7%A5%9D%E9%87%91%E9%A6%AC%E6%97%97%E9%96%8B%E5%BE%97%E5%8B%9D.jpg",
+  "id": "female-211",
+  "name": "蔡嘉茵",
+  "original_sha256": "d153de1078807cc64b78fe84b820418adc65511ad26954c747a1d3047c2b8066",
+  "crop_px": [
+    520,
+    466,
+    677,
+    626
+  ],
+  "size": [
+    157,
+    160
+  ],
+  "crop_sha256": "477ec12d066fe6527752bfe765de1ae4f2cf79f5817906141ff855c3947fdbcf",
+  "identification": "臺中市政府新聞局公開首映會現場團體照，內文明確列席，蔡嘉茵為前排左起第二位。與高雄電影節具名人物照片確認。僅裁切人物臉部，不使用電影海報或其他觀眾照片。",
+  "corroborating_source": "https://www.kff.tw/content/kff-award"
+}

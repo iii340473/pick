@@ -275,6 +275,7 @@ TAINAN_REVIEWED_PHOTO = {
 }
 
 GOVERNMENT_REVIEWED_PHOTOS = {
+ 'female|蔡嘉茵': {'url': './icons/verified-portraits/female-211.webp', 'source': 'https://www.taichung.gov.tw/1407672/post', 'credit': '臺中市政府新聞局（已裁切）', 'license': '臺中市政府網站資料開放宣告', 'license_url': 'https://www.taichung.gov.tw/13599/post'},
  'male|高爾宣': {'url': './icons/verified-portraits/male-211.webp', 'source': 'https://www.ntpc.gov.tw/ch/home.jsp?dataserno=202512140003&id=28', 'credit': '新北市政府觀光旅遊局（已裁切）', 'license': '政府資料開放授權條款第1版', 'license_url': 'https://www.ntpc.gov.tw/ch/home.jsp?id=a1e9c949d23835d7'},
  'msinger|高爾宣 osn': {'url': './icons/verified-portraits/male-211.webp', 'source': 'https://www.ntpc.gov.tw/ch/home.jsp?dataserno=202512140003&id=28', 'credit': '新北市政府觀光旅遊局（已裁切）', 'license': '政府資料開放授權條款第1版', 'license_url': 'https://www.ntpc.gov.tw/ch/home.jsp?id=a1e9c949d23835d7'},
  'msinger|j.sheon': {'url': './icons/verified-portraits/msinger-040.webp', 'source': 'https://www.ntpc.gov.tw/ch/home.jsp?dataserno=202512140003&id=28', 'credit': '新北市政府觀光旅遊局（已裁切）', 'license': '政府資料開放授權條款第1版', 'license_url': 'https://www.ntpc.gov.tw/ch/home.jsp?id=a1e9c949d23835d7'},
