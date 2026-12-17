@@ -50,9 +50,12 @@ class CuratedPortraitsTest(unittest.TestCase):
 
     def test_reviewed_japanese_portraits_preserve_original_assets(self):
         verified = index.load_curated(index.SEED['entries'], set())
+        audit = Path(__file__).parent / 'audit' / 'japan-mic-dec17-1142.json'
+        reviewed = {row['id']: row for row in json.loads(audit.read_text(encoding='utf-8'))}
         for key in ('female|上白石萌歌', 'female|深田恭子'):
             with self.subTest(key=key):
-                original = index.SEED['entries'][key]
-                self.assertEqual(verified[key]['url'], original['url'])
+                record = reviewed[index.SEED['entries'][key]['id']]
+                self.assertEqual(verified[key]['url'], record['url'])
+                self.assertEqual(verified[key]['source'], record['source'])
                 self.assertEqual(verified[key]['license'], 'CC BY 4.0')
                 self.assertIn('総務省', verified[key]['credit'])
